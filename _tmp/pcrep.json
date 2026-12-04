@@ -1,0 +1,5 @@
+[["const cap1=s=>s?s.charAt(0).toLocaleUpperCase(LOC)+s.slice(1):s;","const cap1=s=>s?s.charAt(0).toLocaleUpperCase(LOC)+s.slice(1):s; const pc=n=>{try{return new Intl.NumberFormat(LOC,{style:\"percent\",maximumFractionDigits:0}).format(n/100)}catch(e){return \"%\"+n}};"],
+["<div class=\"v num\">%${Math.round(tn/tc*100)}</div>","<div class=\"v num\">${pc(Math.round(tn/tc*100))}</div>"],
+["${money(v)} · %${Math.round(v/R.o*100)}","${money(v)} · ${pc(Math.round(v/R.o*100))}"],
+["chk.length?\"%\"+Math.round(pos/chk.length*100):\"—\"","chk.length?pc(Math.round(pos/chk.length*100)):\"—\""],
+["(herdM?\" · %\"+Math.round(MA.L/herdM*100):\"\")","(herdM?\" · \"+pc(Math.round(MA.L/herdM*100)):\"\")"]]
