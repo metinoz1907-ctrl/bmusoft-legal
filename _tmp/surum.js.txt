@@ -1,0 +1,33 @@
+/* Yönetim paneli — Özet: iPhone uygulaması sürüm kapısı (en düşük sürüm ve kip). Yalnız Mera Online'a giriş yapmış kullanıcılara uygulanır. */
+(function () {
+  "use strict";
+  var KEY = "mera-online";
+  function sess() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+  function api(body) { var s = sess();
+    return fetch("../api.php?r=admin_ver", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + (s && s.token || "") }, body: JSON.stringify(body || {}), credentials: "omit", cache: "no-store" })
+      .then(function (x) { return x.json().catch(function () { return { ok: false, error: "server" }; }); }); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var M = { kapali: "Kapalı", oneri: "Öneri (kapatılabilir kart)", zorunlu: "Zorunlu (güncellemeden devam edilmez)" };
+  function draw(r) {
+    var host = document.querySelector('main[data-tab="ozet"]'); if (!host) return;
+    var box = document.getElementById("verCard");
+    if (!box) { box = document.createElement("section"); box.id = "verCard"; box.className = "card"; box.style.marginBottom = "16px"; host.appendChild(box); }
+    box.innerHTML = '<div class="ch"><h2>iPhone sürüm kapısı</h2><span class="muted">yalnız Mera Online\'a giriş yapmış kullanıcılar</span></div>' +
+      '<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">' +
+      '<label style="display:flex;flex-direction:column;gap:4px;font-size:13px">En düşük sürüm<input id="verMin" value="' + esc(r.ios_min) + '" placeholder="ör. 1.4.0" style="padding:8px 10px;border-radius:10px;border:1px solid #d6d3d1;width:120px"></label>' +
+      '<label style="display:flex;flex-direction:column;gap:4px;font-size:13px">Kip<select id="verMode" style="padding:8px 10px;border-radius:10px;border:1px solid #d6d3d1">' +
+      Object.keys(M).map(function (k) { return '<option value="' + k + '"' + (r.mode === k ? " selected" : "") + ">" + M[k] + "</option>"; }).join("") + "</select></label>" +
+      '<button id="verSave" class="btn" style="padding:9px 16px">Kaydet</button><span id="verMsg" class="muted" style="font-size:13px"></span></div>' +
+      '<p class="note" style="margin-top:10px">Telefonundaki Mera sürümü bu sürümün altında olan Online kullanıcıya, açılışta "Yeni sürüm var" kartı (Öneri) ya da tam ekran "Güncelle" ekranı (Zorunlu) gösterilir. Hesapsız (yalnız telefonda) kullananlar etkilenmez. Bu özellik iPhone 1.4.0 ve sonrasında çalışır.</p>';
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.id !== "verSave") return;
+    var m = document.getElementById("verMsg"); m.textContent = "Kaydediliyor…";
+    api({ op: "save", ios_min: document.getElementById("verMin").value.trim(), mode: document.getElementById("verMode").value }).then(function (r) {
+      if (r.ok) { draw(r); document.getElementById("verMsg").textContent = "Kaydedildi ✓"; }
+      else m.textContent = "Kaydedilemedi: " + (r.error === "bad_version" ? "sürüm 1.4.0 biçiminde olmalı" : (r.error || ""));
+    });
+  });
+  function load() { api({}).then(function (r) { if (r.ok) draw(r); }); }
+  setTimeout(load, 800);
+})();
