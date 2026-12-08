@@ -1,0 +1,25 @@
+  /* Abonelikler ve Özet'teki abonelik kartları canlı: 20 sn'de bir sessizce yenilenir; değişen kartın sayısı yukarı sayar, kart parlar */
+  function numOf(s) { var m = String(s).match(/-?\d[\d.]*(,\d+)?/); return m ? { t: m[0], v: parseFloat(m[0].replace(/\./g, "").replace(",", ".")) } : null; }
+  function countUpText(elm, a, b) {
+    var x = numOf(a), y = numOf(b); if (!x || !y || a.replace(x.t, "#") !== b.replace(y.t, "#") || !(y.v > x.v)) return;
+    var dec = (y.t.split(",")[1] || "").length, t0 = performance.now(), d = 900;
+    (function f(t) { var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3), v = x.v + (y.v - x.v) * e; elm.textContent = b.replace(y.t, v.toLocaleString("tr-TR", { minimumFractionDigits: dec, maximumFractionDigits: dec })); if (k < 1) requestAnimationFrame(f); else elm.textContent = b; })(t0);
+  }
+  function kpiSnap(box) { return box ? [].map.call(box.children, function (c) { var n = c.querySelector(".n"); return n ? n.textContent : ""; }) : []; }
+  function kpiDiff(box, before) {
+    if (!box) return; [].forEach.call(box.children, function (c, i) { var n = c.querySelector(".n"); if (!n || before[i] === undefined || n.textContent === before[i]) return; var to = n.textContent; countUpText(n, before[i], to); c.classList.remove("liveup"); void c.offsetWidth; c.classList.add("liveup"); });
+  }
+  function subsDots() { var b = $("subKpi"); if (!b || !subs || !(subs.month || {}).cur) return; [].forEach.call(b.children, function (c) { var l = c.querySelector(".l"); if (l && !l.querySelector(".livedot")) { var d = document.createElement("span"); d.className = "livedot"; d.title = "Canlı · 20 saniyede bir yenilenir"; l.appendChild(d); } }); }
+  function subsTick() {
+    var sb = $("subKpi"), tb = $("today"), onSubs = sb && sb.offsetParent !== null && !subM, onOzet = tb && tb.offsetParent !== null && data;
+    if (document.hidden || !subs || !(onSubs || onOzet)) return;
+    api("admin_subs", { live: "1" }).then(function (r) {
+      if (!r || !r.ok) return;
+      var strip = function (o) { var c = JSON.parse(JSON.stringify(o)); delete c.at; return JSON.stringify(c); };
+      if (strip(r) === strip(subs)) return;
+      var b1 = kpiSnap($("subKpi")), b2 = kpiSnap($("today"));
+      subs = r; renderSubs(); subsDots(); if (data) renderOzet();
+      if (onSubs) kpiDiff($("subKpi"), b1); if (onOzet) kpiDiff($("today"), b2);
+    }).catch(function () {});
+  }
+  setInterval(subsTick, 20000); document.addEventListener("visibilitychange", function () { if (!document.hidden) subsTick(); });

@@ -1,0 +1,8 @@
+/** Canlı yenileme için sessiz yönetici kontrolü: oturum ve yetki aynı, erişim kaydına yazmaz. */
+function admin_quiet(): array {
+    $u = auth_user(); if (!is_admin($u)) fail(403, 'forbidden');
+    $s = db()->prepare('SELECT created_at FROM tokens WHERE hash = ?'); $s->execute([th(bearer())]); $t = $s->fetch(); $s->closeCursor();
+    if (!$t || now_ms() - (int) $t['created_at'] > (defined('ADMIN_SESSION_MS') ? ADMIN_SESSION_MS : 43200000)) fail(401, 'admin_reauth');
+    limit('admin_quiet:' . $u['id'], 600, 3600);
+    return $u;
+}
