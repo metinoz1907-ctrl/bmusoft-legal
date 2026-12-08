@@ -1,0 +1,525 @@
+{
+ "app": "Emanet",
+ "site": "emanetapp.net.tr",
+ "base": "https://emanetapp.net.tr",
+ "info": "info@emanetapp.net.tr",
+ "langs": [
+  "tr",
+  "en",
+  "de",
+  "fr",
+  "it",
+  "es",
+  "nl",
+  "pl"
+ ],
+ "color": {
+  "p": "#047857",
+  "g1": "#111827",
+  "g2": "#0B4636",
+  "hl": "#6EE7B7",
+  "soft": "#CDEBDD",
+  "bg": "#F6FAF8",
+  "page": "#EAF2EE",
+  "chip": "#E3F3EC",
+  "bd": "#DDEBE4"
+ },
+ "plans": {
+  "online": {
+   "rank": 1,
+   "name": {
+    "tr": "Emanet Online",
+    "en": "Emanet Online",
+    "de": "Emanet Online",
+    "fr": "Emanet Online",
+    "it": "Emanet Online",
+    "es": "Emanet Online",
+    "nl": "Emanet Online",
+    "pl": "Emanet Online"
+   },
+   "feats": {
+    "tr": [
+     "Sınırsız emanet, belgelerde logo, rapor PDF'i",
+     "Verilerin sunucuda saklanır; ayrı yedek gerekmez",
+     "iPhone, iPad ve bilgisayardan (web) aynı dükkân",
+     "Otomatik senkron, arka planda bile",
+     "50 ürün çeşidine kadar (stok adedi sayılmaz; 10 adetlik sandalye tek ürün)"
+    ],
+    "en": [
+     "Unlimited rentals, logo on documents, report PDF",
+     "Your data is stored on the server; no separate backup needed",
+     "The same shop on iPhone, iPad and computer (web)",
+     "Automatic sync, even in the background",
+     "Up to 50 items (stock quantity doesn't count; 10 chairs are one item)"
+    ],
+    "de": [
+     "Unbegrenzte Vermietungen, Logo auf Belegen, Berichts-PDF",
+     "Deine Daten liegen auf dem Server; keine separate Sicherung nötig",
+     "Derselbe Laden auf iPhone, iPad und Computer (Web)",
+     "Automatische Synchronisierung, auch im Hintergrund",
+     "Bis zu 50 Artikel (Stückzahl zählt nicht; 10 Stühle sind ein Artikel)"
+    ],
+    "fr": [
+     "Locations illimitées, logo sur les documents, rapport PDF",
+     "Vos données sont sur le serveur ; pas besoin de sauvegarde séparée",
+     "La même boutique sur iPhone, iPad et ordinateur (web)",
+     "Synchronisation automatique, même en arrière-plan",
+     "Jusqu'à 50 articles (la quantité ne compte pas ; 10 chaises = un article)"
+    ],
+    "it": [
+     "Noleggi illimitati, logo sui documenti, report PDF",
+     "I tuoi dati sono sul server; nessun backup separato necessario",
+     "Lo stesso negozio su iPhone, iPad e computer (web)",
+     "Sincronizzazione automatica, anche in background",
+     "Fino a 50 articoli (la quantità non conta; 10 sedie sono un articolo)"
+    ],
+    "es": [
+     "Alquileres ilimitados, logo en documentos, PDF de informes",
+     "Tus datos se guardan en el servidor; no hace falta otra copia",
+     "La misma tienda en iPhone, iPad y ordenador (web)",
+     "Sincronización automática, incluso en segundo plano",
+     "Hasta 50 artículos (la cantidad en stock no cuenta; 10 sillas son un artículo)"
+    ],
+    "nl": [
+     "Onbeperkt verhuren, logo op documenten, rapport-pdf",
+     "Je gegevens staan op de server; geen aparte back-up nodig",
+     "Dezelfde winkel op iPhone, iPad en computer (web)",
+     "Automatische synchronisatie, ook op de achtergrond",
+     "Tot 50 artikelen (voorraadaantal telt niet; 10 stoelen zijn één artikel)"
+    ],
+    "pl": [
+     "Nielimitowane wypożyczenia, logo na dokumentach, PDF raportów",
+     "Dane są na serwerze; osobna kopia nie jest potrzebna",
+     "Ten sam sklep na iPhonie, iPadzie i komputerze (web)",
+     "Automatyczna synchronizacja, także w tle",
+     "Do 50 przedmiotów (ilość na stanie się nie liczy; 10 krzeseł to jeden przedmiot)"
+    ]
+   }
+  },
+  "plus": {
+   "rank": 2,
+   "name": {
+    "tr": "Emanet Online+",
+    "en": "Emanet Online+",
+    "de": "Emanet Online+",
+    "fr": "Emanet Online+",
+    "it": "Emanet Online+",
+    "es": "Emanet Online+",
+    "nl": "Emanet Online+",
+    "pl": "Emanet Online+"
+   },
+   "feats": {
+    "tr": [
+     "Online'daki her şey",
+     "Sınırsız ürün çeşidi",
+     "Öncelikli destek"
+    ],
+    "en": [
+     "Everything in Online",
+     "Unlimited items",
+     "Priority support"
+    ],
+    "de": [
+     "Alles aus Online",
+     "Unbegrenzte Artikel",
+     "Bevorzugter Support"
+    ],
+    "fr": [
+     "Tout ce qu'offre Online",
+     "Articles illimités",
+     "Assistance prioritaire"
+    ],
+    "it": [
+     "Tutto ciò che c'è in Online",
+     "Articoli illimitati",
+     "Assistenza prioritaria"
+    ],
+    "es": [
+     "Todo lo de Online",
+     "Artículos ilimitados",
+     "Soporte prioritario"
+    ],
+    "nl": [
+     "Alles van Online",
+     "Onbeperkt artikelen",
+     "Voorrang bij ondersteuning"
+    ],
+    "pl": [
+     "Wszystko z Online",
+     "Nielimitowane przedmioty",
+     "Wsparcie priorytetowe"
+    ]
+   }
+  }
+ },
+ "intro": {
+  "tr": "Kiralamalarınız, ürünleriniz ve müşterileriniz artık güvende ve her cihazınızda yanınızda. Aşağıdaki adımlarla birkaç dakikada başlayabilirsiniz.",
+  "en": "Your rentals, items and customers are now safe and with you on every device. The steps below get you going in a few minutes.",
+  "de": "Ihre Vermietungen, Artikel und Kunden sind jetzt sicher und auf jedem Gerät dabei. Mit den folgenden Schritten starten Sie in wenigen Minuten.",
+  "fr": "Vos locations, articles et clients sont désormais en sécurité et avec vous sur chaque appareil. Les étapes ci-dessous vous lancent en quelques minutes.",
+  "it": "Noleggi, articoli e clienti ora sono al sicuro e con te su ogni dispositivo. Con i passi qui sotto parti in pochi minuti.",
+  "es": "Tus alquileres, artículos y clientes están ahora a salvo y contigo en cada dispositivo. Con estos pasos empiezas en pocos minutos.",
+  "nl": "Je verhuur, artikelen en klanten zijn nu veilig en op elk apparaat bij de hand. Met de stappen hieronder ben je in een paar minuten op weg.",
+  "pl": "Twoje wypożyczenia, przedmioty i klienci są teraz bezpieczni i dostępni na każdym urządzeniu. Dzięki poniższym krokom zaczniesz w kilka minut."
+ },
+ "steps": [
+  {
+   "git": "urun-ekle",
+   "t": {
+    "tr": "Kiralık ürünlerinizi ekleyin",
+    "en": "Add your rental items",
+    "de": "Mietartikel anlegen",
+    "fr": "Ajoutez vos articles de location",
+    "it": "Aggiungi gli articoli a noleggio",
+    "es": "Añade tus artículos de alquiler",
+    "nl": "Voeg je verhuurartikelen toe",
+    "pl": "Dodaj przedmioty do wypożyczenia"
+   },
+   "d": {
+    "tr": "Fotoğraf, beden ve fiyatla ekleyin; takvimde hangi gün boşta olduğu görünür.",
+    "en": "Add them with photo, size and price; the calendar shows which days they're free.",
+    "de": "Mit Foto, Größe und Preis anlegen; im Kalender sehen Sie, an welchen Tagen sie frei sind.",
+    "fr": "Avec photo, taille et prix ; le calendrier montre les jours où ils sont libres.",
+    "it": "Con foto, taglia e prezzo; il calendario mostra i giorni in cui sono liberi.",
+    "es": "Con foto, talla y precio; el calendario muestra qué días están libres.",
+    "nl": "Met foto, maat en prijs; de agenda toont op welke dagen ze vrij zijn.",
+    "pl": "Ze zdjęciem, rozmiarem i ceną; kalendarz pokaże, w które dni są wolne."
+   },
+   "b": {
+    "tr": "Ürün ekle",
+    "en": "Add item",
+    "de": "Artikel anlegen",
+    "fr": "Ajouter un article",
+    "it": "Aggiungi articolo",
+    "es": "Añadir artículo",
+    "nl": "Artikel toevoegen",
+    "pl": "Dodaj przedmiot"
+   }
+  },
+  {
+   "git": "kiralama",
+   "t": {
+    "tr": "İlk kiralamayı yapın",
+    "en": "Create your first rental",
+    "de": "Erste Vermietung anlegen",
+    "fr": "Créez votre première location",
+    "it": "Crea il primo noleggio",
+    "es": "Crea tu primer alquiler",
+    "nl": "Maak je eerste verhuur",
+    "pl": "Utwórz pierwsze wypożyczenie"
+   },
+   "d": {
+    "tr": "Teslim ve iade tarihlerini, kapora ve depozitoyu girin; teslim tutanağı hazır gelir.",
+    "en": "Enter pickup and return dates, down payment and security deposit; the handover form is ready to share.",
+    "de": "Abhol- und Rückgabedatum, Anzahlung und Kaution eintragen; das Übergabeprotokoll ist sofort fertig.",
+    "fr": "Saisissez les dates de retrait et de retour, l'acompte et la caution ; le bon de remise est prêt.",
+    "it": "Inserisci date di ritiro e reso, acconto e cauzione; il verbale di consegna è subito pronto.",
+    "es": "Indica fechas de entrega y devolución, señal y fianza; el acta de entrega sale lista.",
+    "nl": "Vul ophaal- en retourdatum, aanbetaling en borg in; het overdrachtsformulier staat meteen klaar.",
+    "pl": "Wpisz daty wydania i zwrotu, zaliczkę i kaucję; protokół wydania jest od razu gotowy."
+   },
+   "b": {
+    "tr": "Kiralama yap",
+    "en": "New rental",
+    "de": "Neue Vermietung",
+    "fr": "Nouvelle location",
+    "it": "Nuovo noleggio",
+    "es": "Nuevo alquiler",
+    "nl": "Nieuwe verhuur",
+    "pl": "Nowe wypożyczenie"
+   }
+  },
+  {
+   "git": "takvim",
+   "t": {
+    "tr": "Takvimi kontrol edin",
+    "en": "Check your calendar",
+    "de": "Kalender prüfen",
+    "fr": "Consultez le calendrier",
+    "it": "Controlla il calendario",
+    "es": "Revisa el calendario",
+    "nl": "Bekijk je agenda",
+    "pl": "Sprawdź kalendarz"
+   },
+   "d": {
+    "tr": "Bugün teslim edilecekler, iadesi gecikenler ve rezervasyonlar tek ekranda.",
+    "en": "Today's pickups, overdue returns and bookings on one screen.",
+    "de": "Heutige Übergaben, überfällige Rückgaben und Reservierungen auf einen Blick.",
+    "fr": "Remises du jour, retours en retard et réservations sur un seul écran.",
+    "it": "Consegne di oggi, resi in ritardo e prenotazioni in una sola schermata.",
+    "es": "Entregas de hoy, devoluciones atrasadas y reservas en una sola pantalla.",
+    "nl": "Uitgiftes van vandaag, te late retouren en reserveringen op één scherm.",
+    "pl": "Dzisiejsze wydania, spóźnione zwroty i rezerwacje na jednym ekranie."
+   },
+   "b": {
+    "tr": "Takvim",
+    "en": "Calendar",
+    "de": "Kalender",
+    "fr": "Calendrier",
+    "it": "Calendario",
+    "es": "Calendario",
+    "nl": "Agenda",
+    "pl": "Kalendarz"
+   }
+  },
+  {
+   "git": "ayarlar",
+   "t": {
+    "tr": "İşletme bilgilerinizi ve logonuzu girin",
+    "en": "Add your business details and logo",
+    "de": "Firmendaten und Logo eintragen",
+    "fr": "Renseignez votre entreprise et votre logo",
+    "it": "Inserisci i dati dell'attività e il logo",
+    "es": "Añade los datos de tu negocio y tu logo",
+    "nl": "Vul je bedrijfsgegevens en logo in",
+    "pl": "Uzupełnij dane firmy i logo"
+   },
+   "d": {
+    "tr": "Teslim tutanaklarında, makbuzlarda ve raporlarda sizin adınız ve logonuz görünür.",
+    "en": "Your name and logo appear on handover forms, receipts and reports.",
+    "de": "Ihr Name und Logo erscheinen auf Übergabeprotokollen, Quittungen und Berichten.",
+    "fr": "Votre nom et votre logo apparaissent sur les bons de remise, reçus et rapports.",
+    "it": "Nome e logo compaiono su verbali di consegna, ricevute e report.",
+    "es": "Tu nombre y tu logo aparecen en actas de entrega, recibos e informes.",
+    "nl": "Je naam en logo staan op overdrachtsformulieren, bonnen en rapporten.",
+    "pl": "Twoja nazwa i logo pojawią się na protokołach, pokwitowaniach i raportach."
+   },
+   "b": {
+    "tr": "Ayarlar",
+    "en": "Settings",
+    "de": "Einstellungen",
+    "fr": "Réglages",
+    "it": "Impostazioni",
+    "es": "Ajustes",
+    "nl": "Instellingen",
+    "pl": "Ustawienia"
+   }
+  },
+  {
+   "git": "giris",
+   "t": {
+    "tr": "Bilgisayardan da girin",
+    "en": "Sign in on your computer too",
+    "de": "Auch am Computer anmelden",
+    "fr": "Connectez-vous aussi sur ordinateur",
+    "it": "Accedi anche dal computer",
+    "es": "Entra también desde el ordenador",
+    "nl": "Log ook in op je computer",
+    "pl": "Zaloguj się też na komputerze"
+   },
+   "d": {
+    "tr": "{site} adresinde aynı hesapla giriş yapın; telefonda girdiğiniz her şey orada da görünür.",
+    "en": "Sign in at {site} with the same account; everything you enter on your phone shows up there too.",
+    "de": "Melden Sie sich auf {site} mit demselben Konto an; alles, was Sie am Handy erfassen, sehen Sie dort auch.",
+    "fr": "Connectez-vous sur {site} avec le même compte ; tout ce que vous saisissez sur le téléphone y apparaît aussi.",
+    "it": "Accedi su {site} con lo stesso account; tutto ciò che inserisci sul telefono compare anche lì.",
+    "es": "Entra en {site} con la misma cuenta; todo lo que registras en el teléfono aparece también allí.",
+    "nl": "Log in op {site} met hetzelfde account; alles wat je op je telefoon invoert, zie je daar ook.",
+    "pl": "Zaloguj się na {site} tym samym kontem; wszystko, co wpiszesz w telefonie, zobaczysz też tam."
+   },
+   "b": {
+    "tr": "Web'de aç",
+    "en": "Open on the web",
+    "de": "Im Web öffnen",
+    "fr": "Ouvrir sur le web",
+    "it": "Apri sul web",
+    "es": "Abrir en la web",
+    "nl": "Openen op het web",
+    "pl": "Otwórz w przeglądarce"
+   }
+  }
+ ],
+ "src": {
+  "parts": [
+   {
+    "file": "app/index.html",
+    "start": "const PROD_LIMIT = ",
+    "end": "\n"
+   },
+   {
+    "file": "app/index.html",
+    "start": "const TIERS = {",
+    "end": "const tierOf"
+   }
+  ],
+  "hash": "TBD"
+ },
+ "txt": {
+  "tr": {
+   "subj": "Tebrikler, artık {plan} abonesisiniz",
+   "subj_up": "Planınız yükseltildi: {plan}",
+   "pre": "Aboneliğiniz başladı. Birkaç adımda hemen başlayın.",
+   "active": "aktif",
+   "hi_name": "Tebrikler {name},",
+   "hi": "Tebrikler,",
+   "now": "artık {plan} abonesisiniz.",
+   "now_up": "artık {plan} planındasınız.",
+   "intro_up": "Yeni planınızın özellikleri hemen açıldı. Aşağıda nereden başlayacağınızı bulabilirsiniz.",
+   "start": "{n} adımda başla",
+   "planq": "{plan} planında neler var?",
+   "help_t": "Takıldığınız bir yer mi var?",
+   "help_d": "Uygulamadaki Yardım bölümünde her işin nasıl yapıldığı adım adım anlatılıyor. Aradığınızı bulamazsanız destek talebi açın; size uygulama içinden yanıt verelim.",
+   "help_b": "Yardımı aç",
+   "sup_b": "Destek talebi aç",
+   "man_apple": "Aboneliğiniz App Store üzerinden. iPhone'da Ayarlar › Apple Kimliği › Abonelikler bölümünden yönetebilirsiniz.",
+   "man_iyz": "Aboneliğinizi {site} adresinde Ayarlar bölümünden yönetebilir ya da iptal edebilirsiniz.",
+   "man_bank": "Aboneliğiniz banka havalesi/EFT ile tanımlandı.",
+   "rights": "Tüm hakları saklıdır.",
+   "why": "Bu e-postayı {site} hesabınızda abonelik başladığı için aldınız."
+  },
+  "en": {
+   "subj": "You're now a {plan} subscriber",
+   "subj_up": "Your plan has been upgraded: {plan}",
+   "pre": "Your subscription has started. Get going in a few steps.",
+   "active": "active",
+   "hi_name": "Congratulations {name},",
+   "hi": "Congratulations,",
+   "now": "you're now a {plan} subscriber.",
+   "now_up": "you're now on {plan}.",
+   "intro_up": "Your new plan's features are already unlocked. Here's where to start.",
+   "start": "Get started in {n} steps",
+   "planq": "What's included in {plan}?",
+   "help_t": "Stuck somewhere?",
+   "help_d": "The in-app Help section explains every task step by step. If you can't find what you need, open a support request and we'll reply inside the app.",
+   "help_b": "Open Help",
+   "sup_b": "Contact support",
+   "man_apple": "Your subscription is billed through the App Store. You can manage it on your iPhone in Settings › Apple ID › Subscriptions.",
+   "man_iyz": "You can manage or cancel your subscription in Settings at {site}.",
+   "man_bank": "Your subscription was set up by bank transfer.",
+   "rights": "All rights reserved.",
+   "why": "You're receiving this email because a subscription started on your {site} account."
+  },
+  "de": {
+   "subj": "Ihr {plan}-Abo ist aktiv",
+   "subj_up": "Ihr Tarif wurde hochgestuft: {plan}",
+   "pre": "Ihr Abo ist aktiv. Starten Sie in wenigen Schritten.",
+   "active": "aktiv",
+   "hi_name": "Glückwunsch, {name}!",
+   "hi": "Herzlichen Glückwunsch!",
+   "now": "Ihr {plan}-Abo ist jetzt aktiv.",
+   "now_up": "Sie nutzen jetzt {plan}.",
+   "intro_up": "Die Funktionen Ihres neuen Tarifs sind sofort freigeschaltet. Hier sehen Sie, wo Sie beginnen.",
+   "start": "In {n} Schritten loslegen",
+   "planq": "Was ist in {plan} enthalten?",
+   "help_t": "Kommen Sie irgendwo nicht weiter?",
+   "help_d": "Die Hilfe in der App erklärt jede Aufgabe Schritt für Schritt. Finden Sie dort nichts, eröffnen Sie eine Supportanfrage – wir antworten direkt in der App.",
+   "help_b": "Hilfe öffnen",
+   "sup_b": "Support kontaktieren",
+   "man_apple": "Ihr Abo läuft über den App Store. Verwalten können Sie es auf dem iPhone unter Einstellungen › Apple-ID › Abonnements.",
+   "man_iyz": "Sie können Ihr Abo auf {site} in den Einstellungen verwalten oder kündigen.",
+   "man_bank": "Ihr Abo wurde per Banküberweisung eingerichtet.",
+   "rights": "Alle Rechte vorbehalten.",
+   "why": "Sie erhalten diese E-Mail, weil in Ihrem Konto bei {site} ein Abo begonnen hat."
+  },
+  "fr": {
+   "subj": "Votre abonnement {plan} est actif",
+   "subj_up": "Votre formule passe à {plan}",
+   "pre": "Votre abonnement a commencé. Lancez-vous en quelques étapes.",
+   "active": "actif",
+   "hi_name": "Félicitations {name},",
+   "hi": "Félicitations,",
+   "now": "votre abonnement {plan} est actif.",
+   "now_up": "vous êtes désormais sur {plan}.",
+   "intro_up": "Les fonctions de votre nouvelle formule sont déjà disponibles. Voici par où commencer.",
+   "start": "Démarrez en {n} étapes",
+   "planq": "Que comprend {plan} ?",
+   "help_t": "Besoin d'un coup de main ?",
+   "help_d": "La section Aide de l'application explique chaque tâche pas à pas. Si vous ne trouvez pas votre réponse, ouvrez une demande d'assistance : nous vous répondrons dans l'application.",
+   "help_b": "Ouvrir l'aide",
+   "sup_b": "Contacter l'assistance",
+   "man_apple": "Votre abonnement est géré par l'App Store. Sur iPhone : Réglages › identifiant Apple › Abonnements.",
+   "man_iyz": "Vous pouvez gérer ou résilier votre abonnement dans les Réglages sur {site}.",
+   "man_bank": "Votre abonnement a été activé par virement bancaire.",
+   "rights": "Tous droits réservés.",
+   "why": "Vous recevez cet e-mail car un abonnement a commencé sur votre compte {site}."
+  },
+  "it": {
+   "subj": "Il tuo abbonamento {plan} è attivo",
+   "subj_up": "Il tuo piano è passato a {plan}",
+   "pre": "Il tuo abbonamento è iniziato. Parti in pochi passi.",
+   "active": "attivo",
+   "hi_name": "Congratulazioni {name},",
+   "hi": "Congratulazioni,",
+   "now": "il tuo abbonamento {plan} è attivo.",
+   "now_up": "ora hai {plan}.",
+   "intro_up": "Le funzioni del nuovo piano sono già attive. Ecco da dove iniziare.",
+   "start": "Inizia in {n} passi",
+   "planq": "Cosa include {plan}?",
+   "help_t": "Ti sei bloccato?",
+   "help_d": "Nella sezione Aiuto dell'app ogni operazione è spiegata passo per passo. Se non trovi ciò che cerchi, apri una richiesta di assistenza: ti risponderemo nell'app.",
+   "help_b": "Apri l'Aiuto",
+   "sup_b": "Contatta l'assistenza",
+   "man_apple": "L'abbonamento è gestito dall'App Store. Su iPhone: Impostazioni › ID Apple › Abbonamenti.",
+   "man_iyz": "Puoi gestire o annullare l'abbonamento nelle Impostazioni su {site}.",
+   "man_bank": "L'abbonamento è stato attivato con bonifico bancario.",
+   "rights": "Tutti i diritti riservati.",
+   "why": "Ricevi questa e-mail perché sul tuo account {site} è iniziato un abbonamento."
+  },
+  "es": {
+   "subj": "Tu suscripción a {plan} está activa",
+   "subj_up": "Tu plan ha subido a {plan}",
+   "pre": "Tu suscripción ha empezado. Empieza en pocos pasos.",
+   "active": "activo",
+   "hi_name": "¡Enhorabuena, {name}!",
+   "hi": "¡Enhorabuena!",
+   "now": "Tu suscripción a {plan} está activa.",
+   "now_up": "Ahora tienes {plan}.",
+   "intro_up": "Las funciones de tu nuevo plan ya están activas. Aquí tienes por dónde empezar.",
+   "start": "Empieza en {n} pasos",
+   "planq": "¿Qué incluye {plan}?",
+   "help_t": "¿Te has atascado?",
+   "help_d": "La sección Ayuda de la app explica cada tarea paso a paso. Si no encuentras lo que buscas, abre una solicitud de soporte y te responderemos dentro de la app.",
+   "help_b": "Abrir Ayuda",
+   "sup_b": "Contactar con soporte",
+   "man_apple": "Tu suscripción se gestiona en el App Store. En el iPhone: Ajustes › ID de Apple › Suscripciones.",
+   "man_iyz": "Puedes gestionar o cancelar tu suscripción en Ajustes, en {site}.",
+   "man_bank": "Tu suscripción se activó mediante transferencia bancaria.",
+   "rights": "Todos los derechos reservados.",
+   "why": "Recibes este correo porque se inició una suscripción en tu cuenta de {site}."
+  },
+  "nl": {
+   "subj": "Je {plan}-abonnement is actief",
+   "subj_up": "Je abonnement is geüpgraded naar {plan}",
+   "pre": "Je abonnement is gestart. Begin in een paar stappen.",
+   "active": "actief",
+   "hi_name": "Gefeliciteerd, {name}!",
+   "hi": "Gefeliciteerd!",
+   "now": "Je {plan}-abonnement is actief.",
+   "now_up": "Je hebt nu {plan}.",
+   "intro_up": "De functies van je nieuwe abonnement zijn meteen beschikbaar. Hier zie je waar je begint.",
+   "start": "Begin in {n} stappen",
+   "planq": "Wat zit er in {plan}?",
+   "help_t": "Kom je ergens niet uit?",
+   "help_d": "In de Help van de app staat elke taak stap voor stap uitgelegd. Vind je het niet, open dan een supportverzoek; we antwoorden in de app.",
+   "help_b": "Help openen",
+   "sup_b": "Support vragen",
+   "man_apple": "Je abonnement loopt via de App Store. Beheren doe je op je iPhone via Instellingen › Apple ID › Abonnementen.",
+   "man_iyz": "Je kunt je abonnement beheren of opzeggen via Instellingen op {site}.",
+   "man_bank": "Je abonnement is via een bankoverschrijving ingesteld.",
+   "rights": "Alle rechten voorbehouden.",
+   "why": "Je ontvangt deze e-mail omdat er een abonnement is gestart op je {site}-account."
+  },
+  "pl": {
+   "subj": "Twoja subskrypcja {plan} jest aktywna",
+   "subj_up": "Twój plan zmieniono na {plan}",
+   "pre": "Subskrypcja się rozpoczęła. Zacznij w kilku krokach.",
+   "active": "aktywny",
+   "hi_name": "Gratulacje, {name}!",
+   "hi": "Gratulacje!",
+   "now": "Twoja subskrypcja {plan} jest aktywna.",
+   "now_up": "Masz teraz plan {plan}.",
+   "intro_up": "Funkcje nowego planu są już dostępne. Zobacz, od czego zacząć.",
+   "start": "Zacznij w {n} krokach",
+   "planq": "Co obejmuje {plan}?",
+   "help_t": "Potrzebujesz pomocy?",
+   "help_d": "W sekcji Pomoc w aplikacji każda czynność jest opisana krok po kroku. Jeśli nie znajdziesz odpowiedzi, wyślij zgłoszenie do wsparcia — odpowiemy w aplikacji.",
+   "help_b": "Otwórz Pomoc",
+   "sup_b": "Napisz do wsparcia",
+   "man_apple": "Subskrypcją zarządza App Store. Na iPhonie: Ustawienia › Apple ID › Subskrypcje.",
+   "man_iyz": "Subskrypcją możesz zarządzać lub ją anulować w Ustawieniach na {site}.",
+   "man_bank": "Subskrypcja została aktywowana przelewem bankowym.",
+   "rights": "Wszelkie prawa zastrzeżone.",
+   "why": "Otrzymujesz tę wiadomość, ponieważ na Twoim koncie {site} rozpoczęła się subskrypcja."
+  }
+ }
+}

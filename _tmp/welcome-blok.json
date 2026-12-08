@@ -1,0 +1,466 @@
+{
+ "app": "Blok",
+ "site": "blokapp.com.tr",
+ "base": "https://blokapp.com.tr",
+ "info": "info@blokapp.com.tr",
+ "langs": [
+  "tr",
+  "en",
+  "de",
+  "fr",
+  "it"
+ ],
+ "color": {
+  "p": "#C2410C",
+  "g1": "#111827",
+  "g2": "#5A2410",
+  "hl": "#FDBA74",
+  "soft": "#F5D5C3",
+  "bg": "#FBF7F4",
+  "page": "#F1E4DB",
+  "chip": "#FBE7DC",
+  "bd": "#EEDFD5"
+ },
+ "plans": {
+  "xs": {
+   "rank": 1,
+   "name": {
+    "tr": "Blok Online-XS",
+    "en": "Blok Online-XS",
+    "de": "Blok Online-XS",
+    "fr": "Blok Online-XS",
+    "it": "Blok Online-XS"
+   },
+   "feats": {
+    "tr": [
+     "10 daireye kadar",
+     "Sakin uygulaması: borç, makbuz, ödeme bildirimi",
+     "Duyuru, sorun bildirimi, gizli / açık anket",
+     "Rapor yayınlama ve yönetim devri",
+     "Sakinler için ücretsiz, sınırsız hesap"
+    ],
+    "en": [
+     "Up to 10 units",
+     "Resident app: balance, receipts, payment reports",
+     "Announcements, issue reports, secret / open polls",
+     "Report publishing and management handover",
+     "Free, unlimited accounts for residents"
+    ],
+    "de": [
+     "Bis 10 Wohnungen",
+     "Bewohner-App: Saldo, Quittungen, Zahlungsmeldungen",
+     "Ankündigungen, Problemmeldungen, geheime / offene Umfragen",
+     "Berichte veröffentlichen und Verwaltung übergeben",
+     "Kostenlose, unbegrenzte Konten für Bewohner"
+    ],
+    "fr": [
+     "Jusqu’à 10 lots",
+     "App résident : solde, reçus, déclarations de paiement",
+     "Annonces, signalements, sondages secrets / ouverts",
+     "Publication des rapports et passation de gestion",
+     "Comptes résidents gratuits et illimités"
+    ],
+    "it": [
+     "Fino a 10 unità",
+     "App residenti: saldo, ricevute, segnalazioni di pagamento",
+     "Avvisi, segnalazioni, sondaggi segreti / aperti",
+     "Pubblicazione rapporti e passaggio di amministrazione",
+     "Account gratuiti e illimitati per i residenti"
+    ]
+   }
+  },
+  "s": {
+   "rank": 2,
+   "name": {
+    "tr": "Blok Online-S",
+    "en": "Blok Online-S",
+    "de": "Blok Online-S",
+    "fr": "Blok Online-S",
+    "it": "Blok Online-S"
+   },
+   "feats": {
+    "tr": [
+     "11–40 daire",
+     "2 görevli / güvenlik hesabı",
+     "Sakin uygulaması: borç, makbuz, ödeme bildirimi",
+     "Duyuru, sorun bildirimi, gizli / açık anket",
+     "Rapor yayınlama ve yönetim devri",
+     "Sakinler için ücretsiz, sınırsız hesap"
+    ],
+    "en": [
+     "11–40 units",
+     "2 caretaker / security accounts",
+     "Resident app: balance, receipts, payment reports",
+     "Announcements, issue reports, secret / open polls",
+     "Report publishing and management handover",
+     "Free, unlimited accounts for residents"
+    ],
+    "de": [
+     "11–40 Wohnungen",
+     "2 Hausmeister-/Sicherheitskonten",
+     "Bewohner-App: Saldo, Quittungen, Zahlungsmeldungen",
+     "Ankündigungen, Problemmeldungen, geheime / offene Umfragen",
+     "Berichte veröffentlichen und Verwaltung übergeben",
+     "Kostenlose, unbegrenzte Konten für Bewohner"
+    ],
+    "fr": [
+     "11–40 lots",
+     "2 comptes gardien / sécurité",
+     "App résident : solde, reçus, déclarations de paiement",
+     "Annonces, signalements, sondages secrets / ouverts",
+     "Publication des rapports et passation de gestion",
+     "Comptes résidents gratuits et illimités"
+    ],
+    "it": [
+     "11–40 unità",
+     "2 account custode / sicurezza",
+     "App residenti: saldo, ricevute, segnalazioni di pagamento",
+     "Avvisi, segnalazioni, sondaggi segreti / aperti",
+     "Pubblicazione rapporti e passaggio di amministrazione",
+     "Account gratuiti e illimitati per i residenti"
+    ]
+   }
+  },
+  "m": {
+   "rank": 3,
+   "name": {
+    "tr": "Blok Online-M",
+    "en": "Blok Online-M",
+    "de": "Blok Online-M",
+    "fr": "Blok Online-M",
+    "it": "Blok Online-M"
+   },
+   "feats": {
+    "tr": [
+     "41–120 daire",
+     "5 görevli / güvenlik hesabı",
+     "Sakin uygulaması: borç, makbuz, ödeme bildirimi",
+     "Duyuru, sorun bildirimi, gizli / açık anket",
+     "Rapor yayınlama ve yönetim devri",
+     "Sakinler için ücretsiz, sınırsız hesap"
+    ],
+    "en": [
+     "41–120 units",
+     "5 caretaker / security accounts",
+     "Resident app: balance, receipts, payment reports",
+     "Announcements, issue reports, secret / open polls",
+     "Report publishing and management handover",
+     "Free, unlimited accounts for residents"
+    ],
+    "de": [
+     "41–120 Wohnungen",
+     "5 Hausmeister-/Sicherheitskonten",
+     "Bewohner-App: Saldo, Quittungen, Zahlungsmeldungen",
+     "Ankündigungen, Problemmeldungen, geheime / offene Umfragen",
+     "Berichte veröffentlichen und Verwaltung übergeben",
+     "Kostenlose, unbegrenzte Konten für Bewohner"
+    ],
+    "fr": [
+     "41–120 lots",
+     "5 comptes gardien / sécurité",
+     "App résident : solde, reçus, déclarations de paiement",
+     "Annonces, signalements, sondages secrets / ouverts",
+     "Publication des rapports et passation de gestion",
+     "Comptes résidents gratuits et illimités"
+    ],
+    "it": [
+     "41–120 unità",
+     "5 account custode / sicurezza",
+     "App residenti: saldo, ricevute, segnalazioni di pagamento",
+     "Avvisi, segnalazioni, sondaggi segreti / aperti",
+     "Pubblicazione rapporti e passaggio di amministrazione",
+     "Account gratuiti e illimitati per i residenti"
+    ]
+   }
+  },
+  "l": {
+   "rank": 4,
+   "name": {
+    "tr": "Blok Online-L",
+    "en": "Blok Online-L",
+    "de": "Blok Online-L",
+    "fr": "Blok Online-L",
+    "it": "Blok Online-L"
+   },
+   "feats": {
+    "tr": [
+     "121 daire ve üstü",
+     "Sınırsız görevli / güvenlik",
+     "Sakin uygulaması: borç, makbuz, ödeme bildirimi",
+     "Duyuru, sorun bildirimi, gizli / açık anket",
+     "Rapor yayınlama ve yönetim devri",
+     "Sakinler için ücretsiz, sınırsız hesap"
+    ],
+    "en": [
+     "121+ units",
+     "Unlimited caretakers / security",
+     "Resident app: balance, receipts, payment reports",
+     "Announcements, issue reports, secret / open polls",
+     "Report publishing and management handover",
+     "Free, unlimited accounts for residents"
+    ],
+    "de": [
+     "Ab 121 Wohnungen",
+     "Unbegrenzt Hausmeister / Sicherheit",
+     "Bewohner-App: Saldo, Quittungen, Zahlungsmeldungen",
+     "Ankündigungen, Problemmeldungen, geheime / offene Umfragen",
+     "Berichte veröffentlichen und Verwaltung übergeben",
+     "Kostenlose, unbegrenzte Konten für Bewohner"
+    ],
+    "fr": [
+     "121 lots et plus",
+     "Gardiens / sécurité illimités",
+     "App résident : solde, reçus, déclarations de paiement",
+     "Annonces, signalements, sondages secrets / ouverts",
+     "Publication des rapports et passation de gestion",
+     "Comptes résidents gratuits et illimités"
+    ],
+    "it": [
+     "121 unità e oltre",
+     "Custodi / sicurezza illimitati",
+     "App residenti: saldo, ricevute, segnalazioni di pagamento",
+     "Avvisi, segnalazioni, sondaggi segreti / aperti",
+     "Pubblicazione rapporti e passaggio di amministrazione",
+     "Account gratuiti e illimitati per i residenti"
+    ]
+   }
+  }
+ },
+ "intro": {
+  "tr": "Sitenizin aidatları, kasası ve sakinleri artık tek yerde ve her cihazınızda yanınızda. Aşağıdaki adımlarla birkaç dakikada başlayabilirsiniz.",
+  "en": "Your building's dues, cash book and residents are now in one place and with you on every device. The steps below get you going in a few minutes.",
+  "de": "Hausgeld, Kasse und Bewohner Ihrer Anlage sind jetzt an einem Ort und auf jedem Gerät dabei. Mit den folgenden Schritten starten Sie in wenigen Minuten.",
+  "fr": "Les charges, la caisse et les résidents de votre copropriété sont désormais réunis et avec vous sur chaque appareil. Les étapes ci-dessous vous lancent en quelques minutes.",
+  "it": "Quote, cassa e residenti del tuo condominio ora sono in un unico posto e con te su ogni dispositivo. Con i passi qui sotto parti in pochi minuti."
+ },
+ "steps": [
+  {
+   "git": "davet",
+   "t": {
+    "tr": "Giriş bilgilerini sakinlerle paylaşın",
+    "en": "Share sign-in details with residents",
+    "de": "Zugangsdaten mit Bewohnern teilen",
+    "fr": "Partagez les accès avec les résidents",
+    "it": "Condividi gli accessi con i residenti"
+   },
+   "d": {
+    "tr": "Her daireye bina kodu, kullanıcı adı ve PIN; sakinler borcunu, makbuzunu ve duyuruları kendi telefonunda görür.",
+    "en": "Each unit gets a building code, username and PIN; residents see their balance, receipts and announcements on their own phone.",
+    "de": "Jede Wohnung erhält Gebäudecode, Benutzername und PIN; Bewohner sehen Saldo, Quittungen und Mitteilungen auf dem eigenen Handy.",
+    "fr": "Chaque lot reçoit un code d'immeuble, un identifiant et un PIN ; les résidents voient solde, reçus et annonces sur leur téléphone.",
+    "it": "Ogni unità riceve codice edificio, nome utente e PIN; i residenti vedono saldo, ricevute e avvisi sul proprio telefono."
+   },
+   "b": {
+    "tr": "Giriş bilgileri",
+    "en": "Sign-in details",
+    "de": "Anmeldedaten",
+    "fr": "Identifiants",
+    "it": "Dati di accesso"
+   }
+  },
+  {
+   "git": "gorevli",
+   "t": {
+    "tr": "Görevli ve güvenliği ekleyin",
+    "en": "Add caretakers and security",
+    "de": "Hausmeister und Sicherheit hinzufügen",
+    "fr": "Ajoutez gardiens et agents de sécurité",
+    "it": "Aggiungi custodi e sicurezza"
+   },
+   "d": {
+    "tr": "Site kodu, kullanıcı adı ve 4 haneli PIN ile girerler; e-posta gerekmez.",
+    "en": "They sign in with the site code, a username and a 4-digit PIN; no email needed.",
+    "de": "Anmeldung mit Anlagencode, Benutzername und 4-stelliger PIN; keine E-Mail nötig.",
+    "fr": "Connexion avec le code du site, un identifiant et un PIN à 4 chiffres ; pas besoin d'e-mail.",
+    "it": "Accedono con codice del sito, nome utente e PIN a 4 cifre; nessuna e-mail necessaria."
+   },
+   "b": {
+    "tr": "Görevli ve güvenlik",
+    "en": "Staff and security",
+    "de": "Personal und Sicherheit",
+    "fr": "Personnel et sécurité",
+    "it": "Personale e sicurezza"
+   },
+   "plans": [
+    "s",
+    "m",
+    "l"
+   ]
+  },
+  {
+   "git": "aidat",
+   "t": {
+    "tr": "Aidatı tanımlayın",
+    "en": "Set up the dues",
+    "de": "Hausgeld festlegen",
+    "fr": "Définissez les charges",
+    "it": "Imposta le quote"
+   },
+   "d": {
+    "tr": "Aidat tutarını ve son ödeme gününü girin; kimin ödediğini, kimin geciktiğini tek ekranda görün.",
+    "en": "Enter the amount and due day; see who has paid and who is late on one screen.",
+    "de": "Betrag und Fälligkeitstag eintragen; auf einen Blick sehen, wer bezahlt hat und wer im Verzug ist.",
+    "fr": "Saisissez le montant et le jour d’échéance ; voyez en un écran qui a payé et qui est en retard.",
+    "it": "Inserisci importo e giorno di scadenza; vedi in una schermata chi ha pagato e chi è in ritardo."
+   },
+   "b": {
+    "tr": "Aidat",
+    "en": "Dues",
+    "de": "Hausgeld",
+    "fr": "Charges",
+    "it": "Quote condominiali"
+   }
+  },
+  {
+   "git": "giris",
+   "t": {
+    "tr": "Bilgisayardan da girin",
+    "en": "Sign in on your computer too",
+    "de": "Auch am Computer anmelden",
+    "fr": "Connectez-vous aussi sur ordinateur",
+    "it": "Accedi anche dal computer"
+   },
+   "d": {
+    "tr": "{site} adresinde aynı hesapla giriş yapın; telefonda girdiğiniz her şey orada da görünür.",
+    "en": "Sign in at {site} with the same account; everything you enter on your phone shows up there too.",
+    "de": "Melden Sie sich auf {site} mit demselben Konto an; alles, was Sie am Handy erfassen, sehen Sie dort auch.",
+    "fr": "Connectez-vous sur {site} avec le même compte ; tout ce que vous saisissez sur le téléphone y apparaît aussi.",
+    "it": "Accedi su {site} con lo stesso account; tutto ciò che inserisci sul telefono compare anche lì."
+   },
+   "b": {
+    "tr": "Web'de aç",
+    "en": "Open on the web",
+    "de": "Im Web öffnen",
+    "fr": "Ouvrir sur le web",
+    "it": "Apri sul web"
+   }
+  }
+ ],
+ "src": {
+  "parts": [
+   {
+    "file": "app/index.html",
+    "start": "const OL_PLANS=[",
+    "end": "const OL_ROLES"
+   },
+   {
+    "file": "app/index.html",
+    "start": "Her planda</div>",
+    "end": ".map(s=>"
+   }
+  ],
+  "hash": "TBD"
+ },
+ "txt": {
+  "tr": {
+   "subj": "Tebrikler, artık {plan} abonesisiniz",
+   "subj_up": "Planınız yükseltildi: {plan}",
+   "pre": "Aboneliğiniz başladı. Birkaç adımda hemen başlayın.",
+   "active": "aktif",
+   "hi_name": "Tebrikler {name},",
+   "hi": "Tebrikler,",
+   "now": "artık {plan} abonesisiniz.",
+   "now_up": "artık {plan} planındasınız.",
+   "intro_up": "Yeni planınızın özellikleri hemen açıldı. Aşağıda nereden başlayacağınızı bulabilirsiniz.",
+   "start": "{n} adımda başla",
+   "planq": "{plan} planında neler var?",
+   "help_t": "Takıldığınız bir yer mi var?",
+   "help_d": "Uygulamadaki Yardım bölümünde her işin nasıl yapıldığı adım adım anlatılıyor. Aradığınızı bulamazsanız destek talebi açın; size uygulama içinden yanıt verelim.",
+   "help_b": "Yardımı aç",
+   "sup_b": "Destek talebi aç",
+   "man_apple": "Aboneliğiniz App Store üzerinden. iPhone'da Ayarlar › Apple Kimliği › Abonelikler bölümünden yönetebilirsiniz.",
+   "man_iyz": "Aboneliğinizi {site} adresinde Ayarlar bölümünden yönetebilir ya da iptal edebilirsiniz.",
+   "man_bank": "Aboneliğiniz banka havalesi/EFT ile tanımlandı.",
+   "rights": "Tüm hakları saklıdır.",
+   "why": "Bu e-postayı {site} hesabınızda abonelik başladığı için aldınız."
+  },
+  "en": {
+   "subj": "You're now a {plan} subscriber",
+   "subj_up": "Your plan has been upgraded: {plan}",
+   "pre": "Your subscription has started. Get going in a few steps.",
+   "active": "active",
+   "hi_name": "Congratulations {name},",
+   "hi": "Congratulations,",
+   "now": "you're now a {plan} subscriber.",
+   "now_up": "you're now on {plan}.",
+   "intro_up": "Your new plan's features are already unlocked. Here's where to start.",
+   "start": "Get started in {n} steps",
+   "planq": "What's included in {plan}?",
+   "help_t": "Stuck somewhere?",
+   "help_d": "The in-app Help section explains every task step by step. If you can't find what you need, open a support request and we'll reply inside the app.",
+   "help_b": "Open Help",
+   "sup_b": "Contact support",
+   "man_apple": "Your subscription is billed through the App Store. You can manage it on your iPhone in Settings › Apple ID › Subscriptions.",
+   "man_iyz": "You can manage or cancel your subscription in Settings at {site}.",
+   "man_bank": "Your subscription was set up by bank transfer.",
+   "rights": "All rights reserved.",
+   "why": "You're receiving this email because a subscription started on your {site} account."
+  },
+  "de": {
+   "subj": "Ihr {plan}-Abo ist aktiv",
+   "subj_up": "Ihr Tarif wurde hochgestuft: {plan}",
+   "pre": "Ihr Abo ist aktiv. Starten Sie in wenigen Schritten.",
+   "active": "aktiv",
+   "hi_name": "Glückwunsch, {name}!",
+   "hi": "Herzlichen Glückwunsch!",
+   "now": "Ihr {plan}-Abo ist jetzt aktiv.",
+   "now_up": "Sie nutzen jetzt {plan}.",
+   "intro_up": "Die Funktionen Ihres neuen Tarifs sind sofort freigeschaltet. Hier sehen Sie, wo Sie beginnen.",
+   "start": "In {n} Schritten loslegen",
+   "planq": "Was ist in {plan} enthalten?",
+   "help_t": "Kommen Sie irgendwo nicht weiter?",
+   "help_d": "Die Hilfe in der App erklärt jede Aufgabe Schritt für Schritt. Finden Sie dort nichts, eröffnen Sie eine Supportanfrage – wir antworten direkt in der App.",
+   "help_b": "Hilfe öffnen",
+   "sup_b": "Support kontaktieren",
+   "man_apple": "Ihr Abo läuft über den App Store. Verwalten können Sie es auf dem iPhone unter Einstellungen › Apple-ID › Abonnements.",
+   "man_iyz": "Sie können Ihr Abo auf {site} in den Einstellungen verwalten oder kündigen.",
+   "man_bank": "Ihr Abo wurde per Banküberweisung eingerichtet.",
+   "rights": "Alle Rechte vorbehalten.",
+   "why": "Sie erhalten diese E-Mail, weil in Ihrem Konto bei {site} ein Abo begonnen hat."
+  },
+  "fr": {
+   "subj": "Votre abonnement {plan} est actif",
+   "subj_up": "Votre formule passe à {plan}",
+   "pre": "Votre abonnement a commencé. Lancez-vous en quelques étapes.",
+   "active": "actif",
+   "hi_name": "Félicitations {name},",
+   "hi": "Félicitations,",
+   "now": "votre abonnement {plan} est actif.",
+   "now_up": "vous êtes désormais sur {plan}.",
+   "intro_up": "Les fonctions de votre nouvelle formule sont déjà disponibles. Voici par où commencer.",
+   "start": "Démarrez en {n} étapes",
+   "planq": "Que comprend {plan} ?",
+   "help_t": "Besoin d'un coup de main ?",
+   "help_d": "La section Aide de l'application explique chaque tâche pas à pas. Si vous ne trouvez pas votre réponse, ouvrez une demande d'assistance : nous vous répondrons dans l'application.",
+   "help_b": "Ouvrir l'aide",
+   "sup_b": "Contacter l'assistance",
+   "man_apple": "Votre abonnement est géré par l'App Store. Sur iPhone : Réglages › identifiant Apple › Abonnements.",
+   "man_iyz": "Vous pouvez gérer ou résilier votre abonnement dans les Réglages sur {site}.",
+   "man_bank": "Votre abonnement a été activé par virement bancaire.",
+   "rights": "Tous droits réservés.",
+   "why": "Vous recevez cet e-mail car un abonnement a commencé sur votre compte {site}."
+  },
+  "it": {
+   "subj": "Il tuo abbonamento {plan} è attivo",
+   "subj_up": "Il tuo piano è passato a {plan}",
+   "pre": "Il tuo abbonamento è iniziato. Parti in pochi passi.",
+   "active": "attivo",
+   "hi_name": "Congratulazioni {name},",
+   "hi": "Congratulazioni,",
+   "now": "il tuo abbonamento {plan} è attivo.",
+   "now_up": "ora hai {plan}.",
+   "intro_up": "Le funzioni del nuovo piano sono già attive. Ecco da dove iniziare.",
+   "start": "Inizia in {n} passi",
+   "planq": "Cosa include {plan}?",
+   "help_t": "Ti sei bloccato?",
+   "help_d": "Nella sezione Aiuto dell'app ogni operazione è spiegata passo per passo. Se non trovi ciò che cerchi, apri una richiesta di assistenza: ti risponderemo nell'app.",
+   "help_b": "Apri l'Aiuto",
+   "sup_b": "Contatta l'assistenza",
+   "man_apple": "L'abbonamento è gestito dall'App Store. Su iPhone: Impostazioni › ID Apple › Abbonamenti.",
+   "man_iyz": "Puoi gestire o annullare l'abbonamento nelle Impostazioni su {site}.",
+   "man_bank": "L'abbonamento è stato attivato con bonifico bancario.",
+   "rights": "Tutti i diritti riservati.",
+   "why": "Ricevi questa e-mail perché sul tuo account {site} è iniziato un abbonamento."
+  }
+ }
+}

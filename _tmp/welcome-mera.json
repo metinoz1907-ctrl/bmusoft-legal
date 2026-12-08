@@ -1,0 +1,520 @@
+{
+ "app": "Mera",
+ "site": "meraherd.com.tr",
+ "base": "https://meraherd.com.tr",
+ "info": "info@meraherd.com.tr",
+ "langs": [
+  "tr",
+  "en",
+  "de",
+  "fr",
+  "it",
+  "es",
+  "nl",
+  "pl"
+ ],
+ "color": {
+  "p": "#A16207",
+  "g1": "#111827",
+  "g2": "#574019",
+  "hl": "#FACC15",
+  "soft": "#E9DCC3",
+  "bg": "#FAF9F4",
+  "page": "#EFEBE2",
+  "chip": "#F4ECE1",
+  "bd": "#EBE6DB"
+ },
+ "plans": {
+  "online": {
+   "rank": 1,
+   "name": {
+    "tr": "Mera Online",
+    "en": "Mera Online",
+    "de": "Mera Online",
+    "fr": "Mera Online",
+    "it": "Mera Online",
+    "es": "Mera Online",
+    "nl": "Mera Online",
+    "pl": "Mera Online"
+   },
+   "feats": {
+    "tr": [
+     "Pro'daki her şey",
+     "Verilerin sunucuda da saklanır; telefon kaybolsa da kaybolmaz",
+     "iPhone, iPad ve bilgisayardan (web) aynı çiftlik",
+     "Otomatik senkron, arka planda bile",
+     "150 büyükbaş birimine kadar (150 sığır ya da 750 koyun/keçi; 6 aydan küçük yavrular sayılmaz)"
+    ],
+    "en": [
+     "Everything in Pro",
+     "Your data is also kept on the server, so it survives a lost phone",
+     "The same farm on iPhone, iPad and computer (web)",
+     "Automatic sync, even in the background",
+     "Up to 150 livestock units (150 cattle or 750 sheep/goats; young stock under 6 months not counted)"
+    ],
+    "de": [
+     "Alles aus Pro",
+     "Ihre Daten liegen auch auf dem Server und gehen bei Telefonverlust nicht verloren",
+     "Derselbe Betrieb auf iPhone, iPad und Computer (Web)",
+     "Automatische Synchronisierung, auch im Hintergrund",
+     "Bis 150 Großvieheinheiten (150 Rinder oder 750 Schafe/Ziegen; Jungtiere unter 6 Monaten zählen nicht)"
+    ],
+    "fr": [
+     "Tout ce qu'offre Pro",
+     "Vos données sont aussi sur le serveur : elles survivent à la perte du téléphone",
+     "La même exploitation sur iPhone, iPad et ordinateur (web)",
+     "Synchronisation automatique, même en arrière-plan",
+     "Jusqu'à 150 unités gros bétail (150 bovins ou 750 ovins/caprins ; jeunes de moins de 6 mois non comptés)"
+    ],
+    "it": [
+     "Tutto di Pro",
+     "I tuoi dati restano anche sul server, anche se perdi il telefono",
+     "La stessa azienda su iPhone, iPad e computer (web)",
+     "Sincronizzazione automatica, anche in background",
+     "Fino a 150 unità bovine adulte (150 bovini o 750 ovini/caprini; i giovani sotto i 6 mesi non contano)"
+    ],
+    "es": [
+     "Todo lo de Pro",
+     "Tus datos también se guardan en el servidor, así que sobreviven a la pérdida del teléfono",
+     "La misma explotación en iPhone, iPad y ordenador (web)",
+     "Sincronización automática, incluso en segundo plano",
+     "Hasta 150 UGM (150 bovinos o 750 ovinos/caprinos; no cuentan los jóvenes de menos de 6 meses)"
+    ],
+    "nl": [
+     "Alles van Pro",
+     "Je gegevens staan ook op de server, dus ze blijven bewaard als je telefoon kwijtraakt",
+     "Hetzelfde bedrijf op iPhone, iPad en computer (web)",
+     "Automatische synchronisatie, ook op de achtergrond",
+     "Tot 150 GVE (150 runderen of 750 schapen/geiten; jongvee onder 6 maanden telt niet mee)"
+    ],
+    "pl": [
+     "Wszystko z Pro",
+     "Twoje dane są też na serwerze, więc przetrwają utratę telefonu",
+     "To samo gospodarstwo na iPhonie, iPadzie i komputerze (www)",
+     "Automatyczna synchronizacja, także w tle",
+     "Do 150 DJP (150 bydła lub 750 owiec/kóz; młode poniżej 6 miesięcy nie są liczone)"
+    ]
+   }
+  },
+  "plus": {
+   "rank": 2,
+   "name": {
+    "tr": "Mera Online+",
+    "en": "Mera Online+",
+    "de": "Mera Online+",
+    "fr": "Mera Online+",
+    "it": "Mera Online+",
+    "es": "Mera Online+",
+    "nl": "Mera Online+",
+    "pl": "Mera Online+"
+   },
+   "feats": {
+    "tr": [
+     "Online'daki her şey",
+     "Sınırsız hayvan",
+     "Öncelikli destek"
+    ],
+    "en": [
+     "Everything in Online",
+     "Unlimited animals",
+     "Priority support"
+    ],
+    "de": [
+     "Alles aus Online",
+     "Unbegrenzt viele Tiere",
+     "Bevorzugter Support"
+    ],
+    "fr": [
+     "Tout ce qu'offre Online",
+     "Animaux illimités",
+     "Assistance prioritaire"
+    ],
+    "it": [
+     "Tutto di Online",
+     "Capi illimitati",
+     "Assistenza prioritaria"
+    ],
+    "es": [
+     "Todo lo de Online",
+     "Animales ilimitados",
+     "Soporte prioritario"
+    ],
+    "nl": [
+     "Alles van Online",
+     "Onbeperkt dieren",
+     "Voorrang bij ondersteuning"
+    ],
+    "pl": [
+     "Wszystko z Online",
+     "Nielimitowana liczba zwierząt",
+     "Wsparcie priorytetowe"
+    ]
+   }
+  }
+ },
+ "intro": {
+  "tr": "Sürünüzün bütün kayıtları artık güvende ve her cihazınızda yanınızda. Aşağıdaki adımlarla birkaç dakikada başlayabilirsiniz.",
+  "en": "All your herd records are now safe and with you on every device. The steps below get you going in a few minutes.",
+  "de": "Alle Aufzeichnungen Ihres Bestands sind jetzt sicher und auf jedem Gerät dabei. Mit den folgenden Schritten starten Sie in wenigen Minuten.",
+  "fr": "Tous les registres de votre troupeau sont désormais en sécurité et avec vous sur chaque appareil. Les étapes ci-dessous vous lancent en quelques minutes.",
+  "it": "Tutti i registri del tuo allevamento ora sono al sicuro e con te su ogni dispositivo. Con i passi qui sotto parti in pochi minuti.",
+  "es": "Todos los registros de tu ganado están ahora a salvo y contigo en cada dispositivo. Con estos pasos empiezas en pocos minutos.",
+  "nl": "Al je veegegevens zijn nu veilig en op elk apparaat bij de hand. Met de stappen hieronder ben je in een paar minuten op weg.",
+  "pl": "Wszystkie zapisy Twojego stada są teraz bezpieczne i dostępne na każdym urządzeniu. Dzięki poniższym krokom zaczniesz w kilka minut."
+ },
+ "steps": [
+  {
+   "git": "hayvan-ekle",
+   "t": {
+    "tr": "İlk hayvanınızı ekleyin",
+    "en": "Add your first animal",
+    "de": "Erstes Tier anlegen",
+    "fr": "Ajoutez votre premier animal",
+    "it": "Aggiungi il primo capo",
+    "es": "Añade tu primer animal",
+    "nl": "Voeg je eerste dier toe",
+    "pl": "Dodaj pierwsze zwierzę"
+   },
+   "d": {
+    "tr": "Küpe numarası, tür ve doğum tarihi yeter. Sonra son hanelerle hızlıca bulursunuz.",
+    "en": "An ear tag number, species and date of birth are enough. Later you'll find it fast by its last digits.",
+    "de": "Ohrmarkennummer, Tierart und Geburtsdatum genügen. Später finden Sie das Tier schnell über die letzten Ziffern.",
+    "fr": "Un numéro de boucle, l'espèce et la date de naissance suffisent. Vous le retrouverez ensuite vite par ses derniers chiffres.",
+    "it": "Bastano numero di marca auricolare, specie e data di nascita. Poi lo trovi subito con le ultime cifre.",
+    "es": "Basta el número de crotal, la especie y la fecha de nacimiento. Luego lo encuentras rápido por sus últimas cifras.",
+    "nl": "Een oormerknummer, diersoort en geboortedatum zijn genoeg. Daarna vind je het snel via de laatste cijfers.",
+    "pl": "Wystarczy numer kolczyka, gatunek i data urodzenia. Potem szybko znajdziesz je po ostatnich cyfrach."
+   },
+   "b": {
+    "tr": "Hayvan ekle",
+    "en": "Add animal",
+    "de": "Tier anlegen",
+    "fr": "Ajouter un animal",
+    "it": "Aggiungi capo",
+    "es": "Añadir animal",
+    "nl": "Dier toevoegen",
+    "pl": "Dodaj zwierzę"
+   }
+  },
+  {
+   "git": "islem-ekle",
+   "t": {
+    "tr": "Doğum, tedavi ya da tartım girin",
+    "en": "Record a birth, treatment or weighing",
+    "de": "Geburt, Behandlung oder Wiegung erfassen",
+    "fr": "Enregistrez une naissance, un traitement ou une pesée",
+    "it": "Registra un parto, un trattamento o una pesata",
+    "es": "Registra un parto, un tratamiento o un pesaje",
+    "nl": "Leg een geboorte, behandeling of weging vast",
+    "pl": "Zapisz poród, leczenie lub ważenie"
+   },
+   "d": {
+    "tr": "Gerekli hatırlatmalar (küpe, aşı, kontrol) takvime kendiliğinden düşer.",
+    "en": "The reminders that follow (tagging, vaccination, check-ups) land in your calendar automatically.",
+    "de": "Die nötigen Erinnerungen (Ohrmarke, Impfung, Kontrolle) landen automatisch im Kalender.",
+    "fr": "Les rappels qui en découlent (bouclage, vaccin, contrôle) arrivent seuls dans le calendrier.",
+    "it": "I promemoria necessari (marca, vaccino, controllo) finiscono da soli nel calendario.",
+    "es": "Los recordatorios necesarios (crotal, vacuna, revisión) llegan solos al calendario.",
+    "nl": "De nodige herinneringen (oormerk, vaccinatie, controle) komen vanzelf in je agenda.",
+    "pl": "Potrzebne przypomnienia (kolczykowanie, szczepienie, kontrola) same trafiają do kalendarza."
+   },
+   "b": {
+    "tr": "İşlem gir",
+    "en": "Add a record",
+    "de": "Eintrag erfassen",
+    "fr": "Ajouter une saisie",
+    "it": "Registra",
+    "es": "Registrar",
+    "nl": "Vastleggen",
+    "pl": "Dodaj wpis"
+   }
+  },
+  {
+   "git": "ilac-dolabi",
+   "t": {
+    "tr": "İlaç dolabını doldurun",
+    "en": "Stock your medicine cabinet",
+    "de": "Medikamentenschrank füllen",
+    "fr": "Remplissez l'armoire à médicaments",
+    "it": "Riempi l'armadietto dei farmaci",
+    "es": "Llena el botiquín",
+    "nl": "Vul je medicijnkast",
+    "pl": "Uzupełnij apteczkę"
+   },
+   "d": {
+    "tr": "İlaçlarınızı ekleyin; tedavide ete ve süte uygun olma tarihi otomatik hesaplanır.",
+    "en": "Add your medicines; after a treatment, the meat and milk withdrawal dates are calculated for you.",
+    "de": "Erfassen Sie Ihre Medikamente; nach einer Behandlung werden die Wartezeiten für Fleisch und Milch automatisch berechnet.",
+    "fr": "Ajoutez vos médicaments ; après un traitement, les délais d'attente viande et lait sont calculés automatiquement.",
+    "it": "Aggiungi i tuoi farmaci; dopo un trattamento i tempi di sospensione per carne e latte si calcolano da soli.",
+    "es": "Añade tus medicamentos; tras un tratamiento, los plazos de supresión de carne y leche se calculan solos.",
+    "nl": "Voeg je medicijnen toe; na een behandeling worden de wachttijden voor vlees en melk automatisch berekend.",
+    "pl": "Dodaj leki; po leczeniu okres karencji dla mięsa i mleka obliczy się automatycznie."
+   },
+   "b": {
+    "tr": "İlaç dolabı",
+    "en": "Medicine cabinet",
+    "de": "Medikamentenschrank",
+    "fr": "Armoire à médicaments",
+    "it": "Armadietto farmaci",
+    "es": "Botiquín",
+    "nl": "Medicijnkast",
+    "pl": "Apteczka"
+   }
+  },
+  {
+   "git": "kurallar",
+   "t": {
+    "tr": "Hatırlatma kurallarını gözden geçirin",
+    "en": "Review your reminder rules",
+    "de": "Erinnerungsregeln prüfen",
+    "fr": "Vérifiez vos règles de rappel",
+    "it": "Controlla le regole dei promemoria",
+    "es": "Revisa tus reglas de recordatorio",
+    "nl": "Bekijk je herinneringsregels",
+    "pl": "Sprawdź reguły przypomnień"
+   },
+   "d": {
+    "tr": "Aşı, kontrol ve bekleme süreleri ülkenize göre hazır gelir; isterseniz işletmenize göre değiştirin.",
+    "en": "Vaccination, check-up and withdrawal periods come preset for your country; adjust them to your farm if you like.",
+    "de": "Impf-, Kontroll- und Wartezeiten sind für Ihr Land voreingestellt; passen Sie sie bei Bedarf an Ihren Betrieb an.",
+    "fr": "Les délais de vaccination, de contrôle et d'attente sont préréglés pour votre pays ; adaptez-les à votre exploitation si besoin.",
+    "it": "Vaccini, controlli e tempi di sospensione sono già impostati per il tuo paese; adattali alla tua azienda se vuoi.",
+    "es": "Vacunas, revisiones y plazos de supresión vienen ajustados a tu país; cámbialos según tu explotación si quieres.",
+    "nl": "Vaccinatie-, controle- en wachttermijnen staan al ingesteld voor je land; pas ze aan je bedrijf aan als je wilt.",
+    "pl": "Terminy szczepień, kontroli i karencji są ustawione dla Twojego kraju; w razie potrzeby dostosuj je do gospodarstwa."
+   },
+   "b": {
+    "tr": "Kuralları aç",
+    "en": "Open rules",
+    "de": "Regeln öffnen",
+    "fr": "Ouvrir les règles",
+    "it": "Apri le regole",
+    "es": "Abrir reglas",
+    "nl": "Regels openen",
+    "pl": "Otwórz reguły"
+   }
+  },
+  {
+   "git": "giris",
+   "t": {
+    "tr": "Bilgisayardan da girin",
+    "en": "Sign in on your computer too",
+    "de": "Auch am Computer anmelden",
+    "fr": "Connectez-vous aussi sur ordinateur",
+    "it": "Accedi anche dal computer",
+    "es": "Entra también desde el ordenador",
+    "nl": "Log ook in op je computer",
+    "pl": "Zaloguj się też na komputerze"
+   },
+   "d": {
+    "tr": "{site} adresinde aynı hesapla giriş yapın; telefonda girdiğiniz her şey orada da görünür.",
+    "en": "Sign in at {site} with the same account; everything you enter on your phone shows up there too.",
+    "de": "Melden Sie sich auf {site} mit demselben Konto an; alles, was Sie am Handy erfassen, sehen Sie dort auch.",
+    "fr": "Connectez-vous sur {site} avec le même compte ; tout ce que vous saisissez sur le téléphone y apparaît aussi.",
+    "it": "Accedi su {site} con lo stesso account; tutto ciò che inserisci sul telefono compare anche lì.",
+    "es": "Entra en {site} con la misma cuenta; todo lo que registras en el teléfono aparece también allí.",
+    "nl": "Log in op {site} met hetzelfde account; alles wat je op je telefoon invoert, zie je daar ook.",
+    "pl": "Zaloguj się na {site} tym samym kontem; wszystko, co wpiszesz w telefonie, zobaczysz też tam."
+   },
+   "b": {
+    "tr": "Web'de aç",
+    "en": "Open on the web",
+    "de": "Im Web öffnen",
+    "fr": "Ouvrir sur le web",
+    "it": "Apri sul web",
+    "es": "Abrir en la web",
+    "nl": "Openen op het web",
+    "pl": "Otwórz w przeglądarce"
+   }
+  }
+ ],
+ "src": {
+  "parts": [
+   {
+    "file": "app/index.html",
+    "start": "const ONLINE_LIMIT=",
+    "end": "const tierOf"
+   }
+  ],
+  "hash": "TBD"
+ },
+ "txt": {
+  "tr": {
+   "subj": "Tebrikler, artık {plan} abonesisiniz",
+   "subj_up": "Planınız yükseltildi: {plan}",
+   "pre": "Aboneliğiniz başladı. Birkaç adımda hemen başlayın.",
+   "active": "aktif",
+   "hi_name": "Tebrikler {name},",
+   "hi": "Tebrikler,",
+   "now": "artık {plan} abonesisiniz.",
+   "now_up": "artık {plan} planındasınız.",
+   "intro_up": "Yeni planınızın özellikleri hemen açıldı. Aşağıda nereden başlayacağınızı bulabilirsiniz.",
+   "start": "{n} adımda başla",
+   "planq": "{plan} planında neler var?",
+   "help_t": "Takıldığınız bir yer mi var?",
+   "help_d": "Uygulamadaki Yardım bölümünde her işin nasıl yapıldığı adım adım anlatılıyor. Aradığınızı bulamazsanız destek talebi açın; size uygulama içinden yanıt verelim.",
+   "help_b": "Yardımı aç",
+   "sup_b": "Destek talebi aç",
+   "man_apple": "Aboneliğiniz App Store üzerinden. iPhone'da Ayarlar › Apple Kimliği › Abonelikler bölümünden yönetebilirsiniz.",
+   "man_iyz": "Aboneliğinizi {site} adresinde Ayarlar bölümünden yönetebilir ya da iptal edebilirsiniz.",
+   "man_bank": "Aboneliğiniz banka havalesi/EFT ile tanımlandı.",
+   "rights": "Tüm hakları saklıdır.",
+   "why": "Bu e-postayı {site} hesabınızda abonelik başladığı için aldınız."
+  },
+  "en": {
+   "subj": "You're now a {plan} subscriber",
+   "subj_up": "Your plan has been upgraded: {plan}",
+   "pre": "Your subscription has started. Get going in a few steps.",
+   "active": "active",
+   "hi_name": "Congratulations {name},",
+   "hi": "Congratulations,",
+   "now": "you're now a {plan} subscriber.",
+   "now_up": "you're now on {plan}.",
+   "intro_up": "Your new plan's features are already unlocked. Here's where to start.",
+   "start": "Get started in {n} steps",
+   "planq": "What's included in {plan}?",
+   "help_t": "Stuck somewhere?",
+   "help_d": "The in-app Help section explains every task step by step. If you can't find what you need, open a support request and we'll reply inside the app.",
+   "help_b": "Open Help",
+   "sup_b": "Contact support",
+   "man_apple": "Your subscription is billed through the App Store. You can manage it on your iPhone in Settings › Apple ID › Subscriptions.",
+   "man_iyz": "You can manage or cancel your subscription in Settings at {site}.",
+   "man_bank": "Your subscription was set up by bank transfer.",
+   "rights": "All rights reserved.",
+   "why": "You're receiving this email because a subscription started on your {site} account."
+  },
+  "de": {
+   "subj": "Ihr {plan}-Abo ist aktiv",
+   "subj_up": "Ihr Tarif wurde hochgestuft: {plan}",
+   "pre": "Ihr Abo ist aktiv. Starten Sie in wenigen Schritten.",
+   "active": "aktiv",
+   "hi_name": "Glückwunsch, {name}!",
+   "hi": "Herzlichen Glückwunsch!",
+   "now": "Ihr {plan}-Abo ist jetzt aktiv.",
+   "now_up": "Sie nutzen jetzt {plan}.",
+   "intro_up": "Die Funktionen Ihres neuen Tarifs sind sofort freigeschaltet. Hier sehen Sie, wo Sie beginnen.",
+   "start": "In {n} Schritten loslegen",
+   "planq": "Was ist in {plan} enthalten?",
+   "help_t": "Kommen Sie irgendwo nicht weiter?",
+   "help_d": "Die Hilfe in der App erklärt jede Aufgabe Schritt für Schritt. Finden Sie dort nichts, eröffnen Sie eine Supportanfrage – wir antworten direkt in der App.",
+   "help_b": "Hilfe öffnen",
+   "sup_b": "Support kontaktieren",
+   "man_apple": "Ihr Abo läuft über den App Store. Verwalten können Sie es auf dem iPhone unter Einstellungen › Apple-ID › Abonnements.",
+   "man_iyz": "Sie können Ihr Abo auf {site} in den Einstellungen verwalten oder kündigen.",
+   "man_bank": "Ihr Abo wurde per Banküberweisung eingerichtet.",
+   "rights": "Alle Rechte vorbehalten.",
+   "why": "Sie erhalten diese E-Mail, weil in Ihrem Konto bei {site} ein Abo begonnen hat."
+  },
+  "fr": {
+   "subj": "Votre abonnement {plan} est actif",
+   "subj_up": "Votre formule passe à {plan}",
+   "pre": "Votre abonnement a commencé. Lancez-vous en quelques étapes.",
+   "active": "actif",
+   "hi_name": "Félicitations {name},",
+   "hi": "Félicitations,",
+   "now": "votre abonnement {plan} est actif.",
+   "now_up": "vous êtes désormais sur {plan}.",
+   "intro_up": "Les fonctions de votre nouvelle formule sont déjà disponibles. Voici par où commencer.",
+   "start": "Démarrez en {n} étapes",
+   "planq": "Que comprend {plan} ?",
+   "help_t": "Besoin d'un coup de main ?",
+   "help_d": "La section Aide de l'application explique chaque tâche pas à pas. Si vous ne trouvez pas votre réponse, ouvrez une demande d'assistance : nous vous répondrons dans l'application.",
+   "help_b": "Ouvrir l'aide",
+   "sup_b": "Contacter l'assistance",
+   "man_apple": "Votre abonnement est géré par l'App Store. Sur iPhone : Réglages › identifiant Apple › Abonnements.",
+   "man_iyz": "Vous pouvez gérer ou résilier votre abonnement dans les Réglages sur {site}.",
+   "man_bank": "Votre abonnement a été activé par virement bancaire.",
+   "rights": "Tous droits réservés.",
+   "why": "Vous recevez cet e-mail car un abonnement a commencé sur votre compte {site}."
+  },
+  "it": {
+   "subj": "Il tuo abbonamento {plan} è attivo",
+   "subj_up": "Il tuo piano è passato a {plan}",
+   "pre": "Il tuo abbonamento è iniziato. Parti in pochi passi.",
+   "active": "attivo",
+   "hi_name": "Congratulazioni {name},",
+   "hi": "Congratulazioni,",
+   "now": "il tuo abbonamento {plan} è attivo.",
+   "now_up": "ora hai {plan}.",
+   "intro_up": "Le funzioni del nuovo piano sono già attive. Ecco da dove iniziare.",
+   "start": "Inizia in {n} passi",
+   "planq": "Cosa include {plan}?",
+   "help_t": "Ti sei bloccato?",
+   "help_d": "Nella sezione Aiuto dell'app ogni operazione è spiegata passo per passo. Se non trovi ciò che cerchi, apri una richiesta di assistenza: ti risponderemo nell'app.",
+   "help_b": "Apri l'Aiuto",
+   "sup_b": "Contatta l'assistenza",
+   "man_apple": "L'abbonamento è gestito dall'App Store. Su iPhone: Impostazioni › ID Apple › Abbonamenti.",
+   "man_iyz": "Puoi gestire o annullare l'abbonamento nelle Impostazioni su {site}.",
+   "man_bank": "L'abbonamento è stato attivato con bonifico bancario.",
+   "rights": "Tutti i diritti riservati.",
+   "why": "Ricevi questa e-mail perché sul tuo account {site} è iniziato un abbonamento."
+  },
+  "es": {
+   "subj": "Tu suscripción a {plan} está activa",
+   "subj_up": "Tu plan ha subido a {plan}",
+   "pre": "Tu suscripción ha empezado. Empieza en pocos pasos.",
+   "active": "activo",
+   "hi_name": "¡Enhorabuena, {name}!",
+   "hi": "¡Enhorabuena!",
+   "now": "Tu suscripción a {plan} está activa.",
+   "now_up": "Ahora tienes {plan}.",
+   "intro_up": "Las funciones de tu nuevo plan ya están activas. Aquí tienes por dónde empezar.",
+   "start": "Empieza en {n} pasos",
+   "planq": "¿Qué incluye {plan}?",
+   "help_t": "¿Te has atascado?",
+   "help_d": "La sección Ayuda de la app explica cada tarea paso a paso. Si no encuentras lo que buscas, abre una solicitud de soporte y te responderemos dentro de la app.",
+   "help_b": "Abrir Ayuda",
+   "sup_b": "Contactar con soporte",
+   "man_apple": "Tu suscripción se gestiona en el App Store. En el iPhone: Ajustes › ID de Apple › Suscripciones.",
+   "man_iyz": "Puedes gestionar o cancelar tu suscripción en Ajustes, en {site}.",
+   "man_bank": "Tu suscripción se activó mediante transferencia bancaria.",
+   "rights": "Todos los derechos reservados.",
+   "why": "Recibes este correo porque se inició una suscripción en tu cuenta de {site}."
+  },
+  "nl": {
+   "subj": "Je {plan}-abonnement is actief",
+   "subj_up": "Je abonnement is geüpgraded naar {plan}",
+   "pre": "Je abonnement is gestart. Begin in een paar stappen.",
+   "active": "actief",
+   "hi_name": "Gefeliciteerd, {name}!",
+   "hi": "Gefeliciteerd!",
+   "now": "Je {plan}-abonnement is actief.",
+   "now_up": "Je hebt nu {plan}.",
+   "intro_up": "De functies van je nieuwe abonnement zijn meteen beschikbaar. Hier zie je waar je begint.",
+   "start": "Begin in {n} stappen",
+   "planq": "Wat zit er in {plan}?",
+   "help_t": "Kom je ergens niet uit?",
+   "help_d": "In de Help van de app staat elke taak stap voor stap uitgelegd. Vind je het niet, open dan een supportverzoek; we antwoorden in de app.",
+   "help_b": "Help openen",
+   "sup_b": "Support vragen",
+   "man_apple": "Je abonnement loopt via de App Store. Beheren doe je op je iPhone via Instellingen › Apple ID › Abonnementen.",
+   "man_iyz": "Je kunt je abonnement beheren of opzeggen via Instellingen op {site}.",
+   "man_bank": "Je abonnement is via een bankoverschrijving ingesteld.",
+   "rights": "Alle rechten voorbehouden.",
+   "why": "Je ontvangt deze e-mail omdat er een abonnement is gestart op je {site}-account."
+  },
+  "pl": {
+   "subj": "Twoja subskrypcja {plan} jest aktywna",
+   "subj_up": "Twój plan zmieniono na {plan}",
+   "pre": "Subskrypcja się rozpoczęła. Zacznij w kilku krokach.",
+   "active": "aktywny",
+   "hi_name": "Gratulacje, {name}!",
+   "hi": "Gratulacje!",
+   "now": "Twoja subskrypcja {plan} jest aktywna.",
+   "now_up": "Masz teraz plan {plan}.",
+   "intro_up": "Funkcje nowego planu są już dostępne. Zobacz, od czego zacząć.",
+   "start": "Zacznij w {n} krokach",
+   "planq": "Co obejmuje {plan}?",
+   "help_t": "Potrzebujesz pomocy?",
+   "help_d": "W sekcji Pomoc w aplikacji każda czynność jest opisana krok po kroku. Jeśli nie znajdziesz odpowiedzi, wyślij zgłoszenie do wsparcia — odpowiemy w aplikacji.",
+   "help_b": "Otwórz Pomoc",
+   "sup_b": "Napisz do wsparcia",
+   "man_apple": "Subskrypcją zarządza App Store. Na iPhonie: Ustawienia › Apple ID › Subskrypcje.",
+   "man_iyz": "Subskrypcją możesz zarządzać lub ją anulować w Ustawieniach na {site}.",
+   "man_bank": "Subskrypcja została aktywowana przelewem bankowym.",
+   "rights": "Wszelkie prawa zastrzeżone.",
+   "why": "Otrzymujesz tę wiadomość, ponieważ na Twoim koncie {site} rozpoczęła się subskrypcja."
+  }
+ }
+}
