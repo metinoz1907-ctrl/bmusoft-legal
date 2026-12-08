@@ -1,0 +1,12 @@
+/** Özet'teki canlı kartlar (15 sn'de bir): bugünkü ziyaret ve gerçek ziyaret. Hafif sorgu; erişim kaydını doldurmaz. */
+function admin_live(): void {
+    $u = auth_user(); if (!is_admin($u)) fail(403, 'forbidden');
+    $s = db()->prepare('SELECT created_at FROM tokens WHERE hash = ?'); $s->execute([th(bearer())]); $t = $s->fetch(); $s->closeCursor();
+    if (!$t || now_ms() - (int) $t['created_at'] > (defined('ADMIN_SESSION_MS') ? ADMIN_SESSION_MS : 43200000)) fail(401, 'admin_reauth');
+    limit('admin_live:' . $u['id'], 600, 3600);
+    $p = sdb(); $h = visit_hum_ok($p);
+    $q = $p->prepare('SELECT vid' . ($h ? ', hum' : '') . ' FROM visits WHERE day = ?'); $q->execute([tr_day(now_ms())]);
+    $v = 0; $vu = []; $hv = 0; $hu = [];
+    foreach ($q->fetchAll() as $r) { $v++; $vu[$r['vid']] = 1; if ((int) ($r['hum'] ?? 0) === 1) { $hv++; $hu[$r['vid']] = 1; } }
+    out(['ok' => true, 'at' => now_ms(), 'today' => ['all' => ['v' => $v, 'u' => count($vu)], 'hum' => ['v' => $hv, 'u' => count($hu)]]]);
+}

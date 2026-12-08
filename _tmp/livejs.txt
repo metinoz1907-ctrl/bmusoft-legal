@@ -1,0 +1,17 @@
+  /* Canlı kartlar: Özet açıkken 15 sn'de bir bugünkü ziyaretler yenilenir; sayı artınca yukarı sayarak büyür ve kart kısa bir an parlar */
+  function liveCss() { if ($("liveCss")) return; var st = document.createElement("style"); st.id = "liveCss"; st.textContent = "@keyframes liveup{0%{box-shadow:0 0 0 0 rgba(22,163,74,0)}25%{box-shadow:0 0 0 4px rgba(22,163,74,.35)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}.kpi.liveup{animation:liveup 1.4s ease}.kpi .livedot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#16A34A;margin-left:6px;vertical-align:middle;animation:livep 2s infinite}@keyframes livep{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.kpi.liveup,.kpi .livedot{animation:none}}"; document.head.appendChild(st); }
+  function liveDots() { var b = $("today"); if (!b) return; [0, 1].forEach(function (i) { var c = b.children[i], l = c && c.querySelector(".l"); if (l && !l.querySelector(".livedot")) { var d = document.createElement("span"); d.className = "livedot"; d.title = "Canlı · 15 saniyede bir yenilenir"; l.appendChild(d); } }); }
+  function countUp(elm, from, to) { var t0 = performance.now(), d = 900; (function f(t) { var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); elm.textContent = nf(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(f); })(t0); }
+  function liveTick() {
+    var box = $("today"); if (document.hidden || !site || !site.tot || !data || !box || box.offsetParent === null) return;
+    api("admin_live").then(function (r) {
+      if (!r || !r.ok || !r.today) return;
+      var T = site.tot.today, old = [T.all ? T.all.v : 0, T.hum ? T.hum.v : 0];
+      var ch = !T.all || !T.hum || r.today.all.v !== T.all.v || r.today.all.u !== T.all.u || r.today.hum.v !== T.hum.v || r.today.hum.u !== T.hum.u;
+      T.all = r.today.all; T.hum = r.today.hum; if (!ch) return;
+      renderOzet();
+      var nv = [r.today.all.v, r.today.hum.v];
+      [0, 1].forEach(function (i) { var c = $("today").children[i]; if (!c || nv[i] === old[i]) return; var n = c.querySelector(".n"); if (n && nv[i] > old[i]) countUp(n, old[i], nv[i]); c.classList.remove("liveup"); void c.offsetWidth; c.classList.add("liveup"); });
+    }).catch(function () {});
+  }
+  liveCss(); setInterval(liveTick, 15000); document.addEventListener("visibilitychange", function () { if (!document.hidden) liveTick(); });
