@@ -1,0 +1,33 @@
+/* Yönetim paneli — Instagram sekmesi */
+.igSet{margin-bottom:12px}
+.igSet summary{cursor:pointer;display:flex;gap:10px;align-items:center;flex-wrap:wrap;list-style:none}
+.igSet summary::-webkit-details-marker{display:none}
+.igSet summary:before{content:"⚙";font-size:16px}
+.igSw{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer}
+.igSw input{width:18px;height:18px;accent-color:var(--primary)}
+.igAct{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.igRow{margin:10px 0 8px}
+.igGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:900px){.igGrid{grid-template-columns:1fr}}
+.igF{display:flex;flex-direction:column;gap:4px}
+.igF label{font-size:12.5px;color:var(--muted)}
+.igF input,.igIn{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:9px 12px;font:inherit;width:100%;box-sizing:border-box}
+.igIn{resize:vertical}
+.igPrT{width:100%;min-height:440px;margin-top:10px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:12px 14px;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical;box-sizing:border-box}
+.igPrT:focus{outline:2px solid color-mix(in srgb,var(--primary) 35%,transparent);border-color:var(--primary)}
+.igHook{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.igHook p{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.igHook code{background:color-mix(in srgb,var(--primary) 8%,transparent);padding:4px 8px;border-radius:8px;user-select:all;word-break:break-all}
+.igLog{display:flex;flex-direction:column;gap:8px;max-height:720px;overflow:auto}
+.igE{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.igE.bad{border-color:color-mix(in srgb,#dc2626 40%,var(--line))}
+.igEh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.igEh small{margin-left:auto}
+.igE .pill,.igEh .pill{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 9px;background:color-mix(in srgb,var(--primary) 12%,transparent);color:var(--text)}
+.pill.k-hata,.pill.k-sinir{background:#fee2e2;color:#991b1b}
+.pill.k-begeni{background:#fce7f3;color:#9d174d}
+.pill.k-devir,.pill.k-devirde{background:#fef3c7;color:#92400e}
+.igIn1{color:var(--muted);white-space:pre-wrap}
+.igOut1{white-space:pre-wrap;background:color-mix(in srgb,var(--primary) 7%,transparent);border-radius:10px;padding:8px 10px;margin-top:6px}
+.igEmpty{color:var(--muted);padding:20px;text-align:center}
+.igToast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;z-index:99;font-size:14px}
