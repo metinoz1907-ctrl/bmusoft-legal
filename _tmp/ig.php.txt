@@ -1,0 +1,309 @@
+<?php
+// Emanet — Instagram yapay zekâ botu. Meta webhook'u (DM ve yorumlar) ve Yönetim > Instagram sayfasının API'si.
+// canli.php gibi bağımsızdır: yalnız kendi tablolarını (ig_*) kullanır. Claude anahtarı Canlı Destek ayarından okunur.
+// Webhook adresi: https://emanetapp.net.tr/ig.php?r=hook   ·   Yönetim: POST ig.php?r=admin_<işlem>, gövde JSON.
+declare(strict_types=1);
+require __DIR__ . '/inc/lib.php';
+require __DIR__ . '/inc/admin.php';
+date_default_timezone_set('Europe/Istanbul');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: same-origin');
+
+const IG_GRAPH = 'https://graph.facebook.com/v26.0';
+const IG_DEF_LIMIT = 8;                 // kişi başına günlük bot yanıtı
+const IG_DEF_MODEL = 'claude-opus-5-5';
+
+$r = preg_replace('/[^a-z_]/', '', (string) ($_GET['r'] ?? ''));
+try {
+    ig_migrate(db());
+    if ($r === 'hook') ig_hook();
+    if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') fail(405, 'method');
+    switch ($r) {
+        case 'admin_info': ig_admin_info();
+        case 'admin_set': ig_admin_set();
+        case 'admin_prompt': ig_admin_prompt();
+        case 'admin_test': ig_admin_test();
+        case 'admin_subscribe': ig_admin_subscribe();
+        default: fail(404, 'not_found');
+    }
+} catch (Throwable $e) {
+    error_log('emanet ig: ' . $e->getMessage());
+    fail(500, 'server');
+}
+
+/* ---------------- tablolar ve ayarlar ---------------- */
+function ig_migrate(PDO $p): void {
+    $flag = __DIR__ . '/inc/.kuruldu_ig';
+    if (is_file($flag)) return;
+    $sq = is_sqlite($p);
+    $pk = $sq ? 'INTEGER PRIMARY KEY AUTOINCREMENT' : 'BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY';
+    $txt = $sq ? 'TEXT' : 'MEDIUMTEXT';
+    $eng = $sq ? '' : ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci';
+    $v = fn($n) => $sq ? 'TEXT' : "VARCHAR($n)";
+    $p->exec("CREATE TABLE IF NOT EXISTS ig_set (k {$v(40)} NOT NULL PRIMARY KEY, v $txt NOT NULL)$eng");
+    // olay kaydı: dm, yorum, beğeni, sınır, hata… (panelde listelenir)
+    $p->exec("CREATE TABLE IF NOT EXISTS ig_log (id $pk, at BIGINT NOT NULL, kind {$v(20)} NOT NULL, who {$v(64)} NOT NULL DEFAULT '', uname {$v(64)} NOT NULL DEFAULT '',
+        text_in $txt NOT NULL, text_out $txt NOT NULL, ok INT NOT NULL DEFAULT 1)$eng");
+    // DM sohbet geçmişi (son mesajlar) ve tekrar gelen olay engeli
+    $p->exec("CREATE TABLE IF NOT EXISTS ig_msg (id $pk, who {$v(64)} NOT NULL, role {$v(10)} NOT NULL, body $txt NOT NULL, at BIGINT NOT NULL)$eng");
+    $p->exec("CREATE TABLE IF NOT EXISTS ig_seen (h CHAR(40) NOT NULL PRIMARY KEY, at BIGINT NOT NULL)$eng");
+    foreach (['CREATE INDEX idx_iglog_at ON ig_log (at)', 'CREATE INDEX idx_iglog_who ON ig_log (who, at)', 'CREATE INDEX idx_igmsg_who ON ig_msg (who, id)'] as $s) { try { $p->exec($s); } catch (Throwable $e) {} }
+    @file_put_contents($flag, date('c'));
+}
+function iset(string $k, ?string $val = null): string {
+    if ($val !== null) {
+        db()->prepare('DELETE FROM ig_set WHERE k = ?')->execute([$k]);
+        db()->prepare('INSERT INTO ig_set (k, v) VALUES (?, ?)')->execute([$k, $val]);
+        return $val;
+    }
+    $s = db()->prepare('SELECT v FROM ig_set WHERE k = ?'); $s->execute([$k]);
+    $row = $s->fetch(); return $row ? (string) $row['v'] : '';
+}
+/** Claude anahtarı: Canlı Destek (YZ sayfası) ayarındaki anahtar ortak kullanılır. */
+function ig_claude_key(): string {
+    try { $s = db()->prepare("SELECT v FROM canli_set WHERE k = 'key'"); $s->execute(); $row = $s->fetch(); return $row ? (string) $row['v'] : ''; }
+    catch (Throwable $e) { return ''; }
+}
+function ig_on(): bool { return iset('on') === '1'; }                    // varsayılan kapalı
+function ig_limit(): int { $n = (int) iset('limit'); return $n >= 1 && $n <= 100 ? $n : IG_DEF_LIMIT; }
+function ig_prompt_default(): string { return (string) (require __DIR__ . '/inc/ig-bilgi.php'); }
+function ig_prompt(): string { $p = iset('prompt'); return trim($p) !== '' ? $p : ig_prompt_default(); }
+function ig_log(string $kind, string $who, string $uname, string $in, string $out, bool $ok = true): void {
+    db()->prepare('INSERT INTO ig_log (at, kind, who, uname, text_in, text_out, ok) VALUES (?,?,?,?,?,?,?)')
+        ->execute([now_ms(), $kind, mb_substr($who, 0, 64), mb_substr($uname, 0, 64), mb_substr($in, 0, 4000), mb_substr($out, 0, 4000), $ok ? 1 : 0]);
+}
+
+/* ---------------- Meta webhook ---------------- */
+function ig_hook(): void {
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {          // Meta'nın adres doğrulaması
+        $vt = iset('verify');
+        if ($vt !== '' && ($_GET['hub_mode'] ?? '') === 'subscribe' && hash_equals($vt, (string) ($_GET['hub_verify_token'] ?? ''))) {
+            header('Content-Type: text/plain'); echo (string) ($_GET['hub_challenge'] ?? ''); exit;
+        }
+        http_response_code(403); exit;
+    }
+    $raw = (string) file_get_contents('php://input');
+    $sec = iset('secret');
+    $sig = (string) ($_SERVER['HTTP_X_HUB_SIGNATURE_256'] ?? '');
+    if ($sec === '' || !hash_equals('sha256=' . hash_hmac('sha256', $raw, $sec), $sig)) { http_response_code(403); exit; }
+    iset('last_hook', (string) now_ms());
+
+    // Meta birkaç saniye içinde 200 bekler: hemen yanıt ver, işi arkadan yap.
+    http_response_code(200); echo 'EVENT_RECEIVED';
+    if (function_exists('fastcgi_finish_request')) fastcgi_finish_request(); else { ignore_user_abort(true); @ob_end_flush(); flush(); }
+    @set_time_limit(120);
+
+    $d = json_decode($raw, true);
+    if (!is_array($d)) exit;
+    foreach ($d['entry'] ?? [] as $e) {
+        foreach ($e['messaging'] ?? [] as $m) { try { ig_dm($m); } catch (Throwable $x) { error_log('emanet ig dm: ' . $x->getMessage()); } }
+        foreach ($e['changes'] ?? [] as $c) {
+            if (($c['field'] ?? '') !== 'comments') continue;
+            try { ig_comment($c['value'] ?? []); } catch (Throwable $x) { error_log('emanet ig yorum: ' . $x->getMessage()); }
+        }
+    }
+    exit;
+}
+function ig_first(string $key): bool {
+    try { db()->prepare('INSERT INTO ig_seen (h, at) VALUES (?, ?)')->execute([sha1($key), now_ms()]); return true; }
+    catch (Throwable $e) { return false; }                        // zaten işlendi
+}
+function ig_used_today(string $who): int {
+    $s = db()->prepare("SELECT COUNT(*) FROM ig_log WHERE who = ? AND at >= ? AND ok = 1 AND kind IN ('dm','yorum','yorum_dm')");
+    $s->execute([$who, strtotime('today') * 1000]); return (int) $s->fetchColumn();
+}
+function ig_handoff(string $who): bool {
+    $s = db()->prepare("SELECT COUNT(*) FROM ig_log WHERE who = ? AND kind = 'devir' AND at >= ?");
+    $s->execute([$who, now_ms() - 86400000]); return (int) $s->fetchColumn() > 0;
+}
+
+function ig_dm(array $m): void {
+    $msg = $m['message'] ?? null;
+    if (!$msg || !empty($msg['is_echo'])) return;
+    $who = (string) ($m['sender']['id'] ?? ''); $mid = (string) ($msg['mid'] ?? '');
+    if ($who === '' || $who === iset('ig_id') || $mid === '' || !ig_first('dm' . $mid)) return;
+    $text = trim((string) ($msg['text'] ?? ''));
+    if ($text === '') { ig_log('dm_ek', $who, '', '(metin olmayan mesaj)', '', false); return; }
+    db()->prepare('INSERT INTO ig_msg (who, role, body, at) VALUES (?,?,?,?)')->execute([$who, 'user', mb_substr($text, 0, 2000), now_ms()]);
+
+    if (!ig_on()) { ig_log('kapali', $who, '', $text, '', false); return; }
+    if (ig_handoff($who)) { ig_log('devirde', $who, '', $text, '', false); return; }
+    if (ig_used_today($who) >= ig_limit()) { ig_log('sinir', $who, '', $text, '', false); return; }
+
+    $ans = ig_ai('dm', ig_history($who), ['yanit' => ['type' => 'string'], 'devret' => ['type' => 'boolean']]);
+    if ($ans === null || trim((string) $ans['yanit']) === '') { ig_log('hata', $who, '', $text, iset('last_err'), false); return; }
+    $ok = ig_send(['id' => $who], (string) $ans['yanit']);
+    if ($ok) db()->prepare('INSERT INTO ig_msg (who, role, body, at) VALUES (?,?,?,?)')->execute([$who, 'assistant', (string) $ans['yanit'], now_ms()]);
+    ig_log('dm', $who, '', $text, (string) $ans['yanit'], $ok);
+    if ($ok && !empty($ans['devret'])) ig_log('devir', $who, '', $text, 'Bot 24 saat bu kişiye yanıt vermeyecek.');
+}
+/** Son 24 saatin DM geçmişi; art arda aynı roldeki mesajlar birleştirilir, ilk mesaj kullanıcıdan olur. */
+function ig_history(string $who): array {
+    $s = db()->prepare('SELECT role, body FROM ig_msg WHERE who = ? AND at >= ? ORDER BY id DESC LIMIT 16');
+    $s->execute([$who, now_ms() - 86400000]);
+    $conv = [];
+    foreach (array_reverse($s->fetchAll()) as $m) {
+        if (!$conv && $m['role'] !== 'user') continue;
+        $n = count($conv);
+        if ($n && $conv[$n - 1]['role'] === $m['role']) $conv[$n - 1]['content'] .= "\n" . $m['body'];
+        else $conv[] = ['role' => $m['role'], 'content' => $m['body']];
+    }
+    return $conv;
+}
+
+function ig_comment(array $v): void {
+    $cid = (string) ($v['id'] ?? ''); $who = (string) ($v['from']['id'] ?? ''); $un = (string) ($v['from']['username'] ?? '');
+    $text = trim((string) ($v['text'] ?? ''));
+    if ($cid === '' || $who === '' || $who === iset('ig_id') || !ig_first('yorum' . $cid)) return;   // kendi yorumumuz ya da tekrar
+    if (!ig_on()) { ig_log('kapali', $who, $un, $text, '', false); return; }
+
+    if ($text !== '' && !preg_match('/[\p{L}\p{N}]/u', $text)) {      // yalnız emoji → beğen
+        $ok = ig_graph('/' . iset('ig_id') . '/likes', ['comment_id' => $cid]) !== null;
+        ig_log('begeni', $who, $un, $text, '', $ok); return;
+    }
+    if ($text === '') return;
+    if (ig_used_today($who) >= ig_limit()) { ig_log('sinir', $who, $un, $text, '', false); return; }
+
+    $ans = ig_ai('yorum', [['role' => 'user', 'content' => "Yorum (@$un): $text"]], [
+        'tur' => ['type' => 'string', 'enum' => ['fiyat', 'genel', 'yok']], 'yorum_yaniti' => ['type' => 'string'], 'dm_mesaji' => ['type' => 'string']]);
+    if ($ans === null) { ig_log('hata', $who, $un, $text, iset('last_err'), false); return; }
+
+    if ($ans['tur'] === 'fiyat' && trim((string) $ans['dm_mesaji']) !== '') {
+        $ok = ig_send(['comment_id' => $cid], (string) $ans['dm_mesaji']);    // yoruma özel yanıt: DM olarak gider
+        if ($ok) ig_graph('/' . $cid . '/replies', ['message' => str_replace('{kullanici}', $un, iset('dm_note') ?: "Merhaba @{kullanici}, sorunuzu DM'den yanıtladık 🙏")]);
+        ig_log('yorum_dm', $who, $un, $text, (string) $ans['dm_mesaji'], $ok);
+    } elseif ($ans['tur'] === 'genel' && trim((string) $ans['yorum_yaniti']) !== '') {
+        $ok = ig_graph('/' . $cid . '/replies', ['message' => (string) $ans['yorum_yaniti']]) !== null;
+        ig_log('yorum', $who, $un, $text, (string) $ans['yorum_yaniti'], $ok);
+    } else {
+        ig_log('atlandi', $who, $un, $text, '', true);
+    }
+}
+
+/* ---------------- Instagram Graph API ---------------- */
+function ig_graph(string $path, array $body): ?array {
+    $tok = iset('token');
+    if ($tok === '') { iset('last_err', date('d.m.Y H:i') . ' · Instagram token girilmemiş'); return null; }
+    $ch = curl_init(IG_GRAPH . $path);
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_CONNECTTIMEOUT => 8,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'Authorization: Bearer ' . $tok], CURLOPT_POSTFIELDS => json_encode($body, JSON_UNESCAPED_UNICODE)]);
+    $res = curl_exec($ch); $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    $j = json_decode((string) $res, true);
+    if ($code < 200 || $code >= 300) { iset('last_err', date('d.m.Y H:i') . ' · Instagram HTTP ' . $code . ' · ' . mb_substr((string) ($j['error']['message'] ?? $res), 0, 200)); return null; }
+    return is_array($j) ? $j : [];
+}
+function ig_send(array $to, string $text): bool {
+    return ig_graph('/' . iset('ig_id') . '/messages', ['recipient' => $to, 'message' => ['text' => mb_substr($text, 0, 1000)]]) !== null;
+}
+
+/* ---------------- Claude ---------------- */
+function ig_mode_rules(string $mode): string {
+    if ($mode === 'dm') return "\n\n# Şu an\nInstagram DM'sine yanıt veriyorsun. ÇOK KISA yaz: en fazla 2-3 kısa cümle, 250 karakteri geçme. Sadece sorulan şeyi yanıtla, liste ve uzun açıklama yapma; gerekirse tek bir bağlantı ver. Düz metin yaz (Markdown yok). "
+        . "Kişi iade, ödeme sorunu, şikâyet, hesap sorunu gibi bir insanın bakması gereken bir konu açarsa ya da yetkili isterse devret=true yap ve ekibin en kısa sürede döneceğini söyle. Diğer durumlarda devret=false.";
+    return "\n\n# Şu an\nInstagram gönderisine gelen bir yorumu sınıflandırıp yanıtlıyorsun. "
+        . "Fiyat, ücret, paket, abonelik bedeli soruluyorsa tur=fiyat; dm_mesaji'na paketlerin adını ve fiyatını kısaca yaz (en fazla 300 karakter, açıklama yok), yorum_yaniti boş. "
+        . "Uygulamayla ilgili soru, övgü ya da yorum ise tur=genel; yorum_yaniti'na tek kısa cümlelik, herkese açık bir yanıt yaz (en fazla 120 karakter, fiyat verme), dm_mesaji boş. "
+        . "Spam, hakaret, reklam ya da alakasız ise tur=yok ve iki alanı da boş bırak. Düz metin yaz (Markdown yok).";
+}
+/** Claude'dan şemaya uygun JSON alır; hata ya da ret olursa null (hata last_err'e yazılır). */
+function ig_ai(string $mode, array $conv, array $props): ?array {
+    $key = ig_claude_key();
+    if ($key === '') { iset('last_err', date('d.m.Y H:i') . ' · Claude anahtarı yok (YZ sayfası > Canlı Destek ayarları)'); return null; }
+    if (!$conv) return null;
+    $body = [
+        'model' => iset('model') ?: IG_DEF_MODEL,
+        'max_tokens' => 4000,
+        'system' => [['type' => 'text', 'text' => ig_prompt() . ig_mode_rules($mode) . "\n\nBugün: " . date('d.m.Y'), 'cache_control' => ['type' => 'ephemeral']]],
+        'messages' => $conv,
+        'output_config' => ['effort' => 'low', 'format' => ['type' => 'json_schema', 'schema' => ['type' => 'object', 'properties' => $props, 'required' => array_keys($props), 'additionalProperties' => false]]],
+        'fallbacks' => 'default',
+    ];
+    $ch = curl_init('https://api.anthropic.com/v1/messages');
+    curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 60, CURLOPT_CONNECTTIMEOUT => 8,
+        CURLOPT_POSTFIELDS => json_encode($body, JSON_UNESCAPED_UNICODE),
+        CURLOPT_HTTPHEADER => ['content-type: application/json', 'x-api-key: ' . $key, 'anthropic-version: 2026-10-21', 'anthropic-beta: server-side-fallback-2026-07-01']]);
+    $res = curl_exec($ch); $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+    if ($res === false || $code !== 200) { iset('last_err', date('d.m.Y H:i') . ' · Claude HTTP ' . $code . ' · ' . mb_substr((string) $res, 0, 200)); return null; }
+    $j = json_decode((string) $res, true);
+    if (($j['stop_reason'] ?? '') === 'refusal') { iset('last_err', date('d.m.Y H:i') . ' · Claude yanıt vermeyi reddetti'); return null; }
+    foreach (($j['content'] ?? []) as $b) if (($b['type'] ?? '') === 'text') { $o = json_decode((string) $b['text'], true); if (is_array($o)) return $o; }
+    iset('last_err', date('d.m.Y H:i') . ' · Claude yanıtı okunamadı'); return null;
+}
+
+/* ---------------- yönetim (Instagram sayfası) ---------------- */
+function ig_admin(string $action, bool $log): array {
+    if ($log) return require_admin($action);
+    $u = auth_user();
+    if (!is_admin($u)) { admin_log((int) $u['id'], 'denied:' . $action); limit('admin_denied', 5, 3600); fail(403, 'forbidden'); }
+    $s = db()->prepare('SELECT created_at FROM tokens WHERE hash = ?'); $s->execute([th(bearer())]);
+    $t = $s->fetch();
+    if (!$t || now_ms() - (int) $t['created_at'] > ADMIN_SESSION_MS) fail(401, 'admin_reauth');
+    limit('ig_admin:' . $u['id'], 600, 3600);
+    return $u;
+}
+function ig_mask(string $s): string { return $s === '' ? '' : '••••' . substr($s, -4); }
+function ig_settings(): array {
+    if (iset('verify') === '') iset('verify', bin2hex(random_bytes(16)));      // Meta webhook doğrulama metni (bir kez üretilir)
+    $since = strtotime('today') * 1000; $cnt = [];
+    $s = db()->prepare('SELECT kind, COUNT(*) n FROM ig_log WHERE at >= ? GROUP BY kind'); $s->execute([$since]);
+    foreach ($s->fetchAll() as $r) $cnt[$r['kind']] = (int) $r['n'];
+    return ['on' => ig_on(), 'limit' => ig_limit(), 'model' => iset('model') ?: IG_DEF_MODEL, 'igId' => iset('ig_id'), 'token' => ig_mask(iset('token')),
+        'secret' => ig_mask(iset('secret')), 'verify' => iset('verify'), 'hook' => 'https://emanetapp.net.tr/ig.php?r=hook', 'claudeKey' => ig_claude_key() !== '',
+        'dmNote' => iset('dm_note') ?: "Merhaba @{kullanici}, sorunuzu DM'den yanıtladık 🙏", 'err' => iset('last_err'), 'lastHook' => (int) iset('last_hook'), 'subAt' => (int) iset('subscribed_at'), 'today' => $cnt];
+}
+function ig_admin_info(): void {
+    ig_admin('ig_info', false);
+    $rows = db()->query('SELECT * FROM ig_log ORDER BY id DESC LIMIT 200')->fetchAll();
+    $log = array_map(fn($r) => ['at' => (int) $r['at'], 'kind' => $r['kind'], 'who' => $r['who'], 'uname' => $r['uname'], 'in' => $r['text_in'], 'out' => $r['text_out'], 'ok' => (int) $r['ok'] === 1], $rows);
+    out(['ok' => true, 'set' => ig_settings(), 'log' => $log]);
+}
+function ig_admin_set(): void {
+    ig_admin('ig_set', true);
+    $in = input();
+    if (array_key_exists('on', $in)) iset('on', !empty($in['on']) ? '1' : '0');
+    $n = argn_ig('limit'); if ($n >= 1 && $n <= 100) iset('limit', (string) $n);
+    $id = preg_replace('/[^0-9]/', '', arg('igId')); if ($id !== '') iset('ig_id', $id);
+    $t = trim(arg('token')); if ($t !== '') { if (!preg_match('/^[A-Za-z0-9_\-|.]{40,}$/', $t)) fail(400, 'bad_token'); iset('token', $t); iset('last_err', ''); }
+    $sc = trim(arg('secret')); if ($sc !== '') { if (!preg_match('/^[a-f0-9]{32}$/', $sc)) fail(400, 'bad_secret'); iset('secret', $sc); }
+    $m = arg('model'); if ($m !== '' && preg_match('/^[a-z0-9.\-]{5,60}$/', $m)) iset('model', $m);
+    $dn = trim(arg('dmNote')); if ($dn !== '') iset('dm_note', mb_substr($dn, 0, 300));
+    out(['ok' => true, 'set' => ig_settings()]);
+}
+/** Instagram hesabını uygulamanın webhook'una abone eder (messages, comments). */
+function ig_admin_subscribe(): void {
+    ig_admin('ig_subscribe', true);
+    if (iset('ig_id') === '' || iset('token') === '') fail(400, 'missing');
+    $ok = ig_graph('/' . iset('ig_id') . '/subscribed_apps', ['subscribed_fields' => 'messages,comments']) !== null;
+    if (!$ok) fail(502, 'graph', ['detail' => iset('last_err')]);
+    iset('subscribed_at', (string) now_ms());
+    out(['ok' => true, 'set' => ig_settings()]);
+}
+function argn_ig(string $k): int { $v = input()[$k] ?? 0; return is_numeric($v) ? (int) $v : 0; }
+function ig_admin_prompt(): void {
+    $do = arg('do');
+    ig_admin('ig_prompt', $do !== '');
+    if ($do === 'save') {
+        $t = str_replace("\r\n", "\n", (string) (input()['text'] ?? ''));
+        if (mb_strlen(trim($t)) < 50) fail(400, 'too_short');
+        if (mb_strlen($t) > 40000) fail(400, 'too_long');
+        iset('prompt', $t); iset('prompt_at', (string) now_ms());
+    } elseif ($do === 'reset') {
+        iset('prompt', ''); iset('prompt_at', (string) now_ms());
+    }
+    $custom = trim(iset('prompt')) !== '';
+    out(['ok' => true, 'text' => ig_prompt(), 'custom' => $custom, 'at' => (int) iset('prompt_at')]);
+}
+/** Deneme: bir DM ya da yorum metnine botun ne yanıt vereceğini gösterir. Instagram'a hiçbir şey gönderilmez. */
+function ig_admin_test(): void {
+    ig_admin('ig_test', true);
+    limit('ig_test', 60, 3600);
+    $mode = arg('mode') === 'yorum' ? 'yorum' : 'dm';
+    $text = trim(mb_substr(arg('text'), 0, 1000));
+    if ($text === '') fail(400, 'empty');
+    if ($mode === 'yorum' && !preg_match('/[\p{L}\p{N}]/u', $text)) out(['ok' => true, 'res' => ['tur' => 'begeni']]);
+    $ans = $mode === 'dm'
+        ? ig_ai('dm', [['role' => 'user', 'content' => $text]], ['yanit' => ['type' => 'string'], 'devret' => ['type' => 'boolean']])
+        : ig_ai('yorum', [['role' => 'user', 'content' => "Yorum (@deneme): $text"]], ['tur' => ['type' => 'string', 'enum' => ['fiyat', 'genel', 'yok']], 'yorum_yaniti' => ['type' => 'string'], 'dm_mesaji' => ['type' => 'string']]);
+    if ($ans === null) fail(502, 'ai', ['detail' => iset('last_err')]);
+    out(['ok' => true, 'res' => $ans]);
+}
