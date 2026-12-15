@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Emanet – Kiralama ve emanet takibi</title>
+<meta name="description" content="Gelinlik, abiye, kostüm, ekipman… Kiralık ürünlerin, emanetlerin, kapora ve depozitoların, teslim-iade tutanaklarının ve prova randevularının takibi. iPhone uygulaması ve web.">
+<meta property="og:title" content="Emanet – Kiralama ve emanet takibi"><meta property="og:description" content="Kiralık ürünler, emanetler, tutanaklar, müşteri sayfası ve prova randevuları tek uygulamada."><meta property="og:image" content="/assets/icon-512.png"><meta property="og:type" content="website">
+<link rel="preload" href="assets/v2/f/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-itunes-app" content="app-id=6831643592"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png"><meta name="theme-color" content="#047857">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F9F7,#0B1512);--ink:light-dark(#0B1712,#EEF5F1);--mut:light-dark(#53625B,#A3B5AC);
+--card:light-dark(#fff,#12211C);--chip:light-dark(#E6F2EC,#182A23);--line:light-dark(#DCEBE5,#25382F);
+--pri:#047857;--acc:#14A58C;--gold:linear-gradient(135deg,#2BC79B 0%,#0E9670 45%,#03513B 100%);--gt:linear-gradient(120deg,#8BF3CF 0%,#3DD6A6 45%,#14A58C 100%);--esp:#07130F}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+section,header{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,-apple-system,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}
+h1,h2,h3{line-height:1.05;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(40px,6vw,76px);font-weight:800}
+h2{font-size:clamp(32px,4.4vw,56px);font-weight:800}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.in{max-width:1200px;margin:0 auto}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mut);max-width:58ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 26px;border-radius:14px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:16px}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.pri{background:var(--gold);color:#fff;box-shadow:0 10px 30px -10px rgba(4,120,87,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);backdrop-filter:blur(8px)}
+.out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.gt{background:var(--gt);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+header.nav{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .3s,box-shadow .3s;color:#fff}
+header.nav.sol{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+header.nav .in{display:flex;align-items:center;gap:30px;height:70px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px;text-decoration:none;letter-spacing:-.02em}
+.logo img{width:36px;height:36px;border-radius:10px;box-shadow:0 4px 14px -4px rgba(4,120,87,.7)}
+.links{display:flex;gap:26px;font-weight:500;opacity:.85}
+.links a{text-decoration:none}
+.nr{margin-left:auto;display:flex;gap:14px;align-items:center}
+.nr .btn{min-height:44px;padding:0 18px}
+@media(max-width:900px){.links,.nr .lg{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(100vh,940px);display:flex;align-items:center;color:#fff;overflow:hidden;background:#06110D;padding-top:120px}
+.hbg{position:absolute;inset:0}
+.hbg img{width:100%;height:115%;object-fit:cover;object-position:60% 40%}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,13,10,.9) 0%,rgba(4,13,10,.55) 42%,rgba(4,13,10,0) 75%),linear-gradient(0deg,#06110D 0%,rgba(5,15,12,0) 35%)}
+.hero .in{position:relative;width:100%}
+.hc{max-width:640px}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:7px 16px 7px 7px;font-size:14px;font-weight:600;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);backdrop-filter:blur(8px);margin-bottom:26px}
+.pill b{background:var(--gold);border-radius:99px;padding:3px 11px;font-size:13px}
+.hero h1{margin-bottom:22px}
+.hero .lede{color:#DCEAE3}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 22px}
+.hn{font-size:14px;color:#A6BDB2;max-width:52ch}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border-radius:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s infinite}
+@keyframes cue{to{transform:translateY(12px);opacity:0}}
+
+/* telefon: iPhone Pro Max */
+.ph{position:relative;container-type:inline-size;aspect-ratio:77.6/163;border-radius:15.5%/7.4%;padding:1.5%;
+background:linear-gradient(90deg,#5f6366 0%,#e3e5e7 3%,#a5a9ac 9%,#cfd2d4 30%,#c6c9cc 70%,#a5a9ac 91%,#eceef0 97%,#5f6366 100%);
+box-shadow:0 60px 100px -40px rgba(3,28,20,.6),0 25px 40px -25px rgba(3,28,20,.45),0 0 0 .5px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 1px rgba(0,0,0,.35)}
+.ph i{position:absolute;width:1.1%;border-radius:3px;background:linear-gradient(90deg,#5f6366,#d4d7d9 60%,#989c9f)}
+.ph .a{left:-.9%;top:17%;height:4.4%}.ph .v1{left:-.9%;top:24.5%;height:7%}.ph .v2{left:-.9%;top:33%;height:7%}
+.ph .pw{right:-.9%;top:26%;height:10.5%;background:linear-gradient(270deg,#5f6366,#d4d7d9 60%,#989c9f)}
+.ph .cc{right:-.5%;top:57%;height:6.5%;width:.8%;background:linear-gradient(270deg,#53575a,#b3b7ba)}
+.bz{height:100%;background:#030303;border-radius:14.2cqw;padding:2.9cqw;box-shadow:inset 0 0 0 .35cqw #222,inset 0 0 0 .8cqw #0a0a0a}
+.sc{position:relative;height:100%;border-radius:11.6cqw;overflow:hidden;background:var(--sb,#fbf6ec)}
+.sc img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.sb{position:absolute;left:0;right:0;top:0;height:13cqw;display:flex;align-items:center;justify-content:space-between;padding:1.2cqw 7.5cqw 0 10.5cqw;font:600 4.3cqw/1 -apple-system,"SF Pro Text",Figtree,sans-serif;color:#000;letter-spacing:-.02em}
+.sb.dk{color:#fff}
+.sb svg{height:3.5cqw;width:auto;display:block}
+.sb .ic{display:flex;gap:1.4cqw;align-items:center}
+.di{position:absolute;top:3cqw;left:50%;width:30cqw;height:8.8cqw;margin-left:-15cqw;background:#000;border-radius:99px;z-index:2;box-shadow:inset 0 0 0 .3cqw #111}
+.di::after{content:"";position:absolute;right:3.2cqw;top:50%;width:3.2cqw;height:3.2cqw;margin-top:-1.6cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3a55,#05070c 60%)}
+.sc::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,0) 28%);pointer-events:none;z-index:3}
+.hb{position:absolute;bottom:1.6%;left:50%;width:36%;height:.55%;margin-left:-18%;border-radius:99px;background:rgba(0,0,0,.8);z-index:3}
+.hb.dk{background:rgba(255,255,255,.85)}
+
+/* vitrin */
+.show{text-align:center;overflow:hidden;padding-bottom:0}
+.show .lede{margin:18px auto 0}
+.trio{position:relative;height:clamp(430px,58vw,720px);margin-top:56px}
+.trio{--w:clamp(150px,22vw,300px)}
+.trio{perspective:1600px}.trio .pos{position:absolute;bottom:-16%;width:var(--w)}
+.t1{left:calc(50% - var(--w)/2);z-index:2}.trio .pos .ph{width:100%}
+.t0{left:calc(50% - var(--w)*1.08)}.t0 .ph{transform:rotateY(calc(var(--p,1)*26deg)) rotate(calc(var(--p,1)*-3deg)) scale(calc(1 - var(--p,1)*.1));transform-origin:right bottom}
+.t2{left:calc(50% + var(--w)*.08)}.t2 .ph{transform:rotateY(calc(var(--p,1)*-26deg)) rotate(calc(var(--p,1)*3deg)) scale(calc(1 - var(--p,1)*.1));transform-origin:left bottom}
+.glow{position:absolute;left:50%;bottom:0;width:70%;height:70%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(20,165,140,.35),transparent);pointer-events:none}
+
+/* güven */
+.trust{border-block:1px solid var(--line);padding:30px max(5vw,16px);background:var(--card)}
+.trust .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.trust div{font-size:14px;color:var(--mut)}
+.trust strong{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+@media(max-width:860px){.trust .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.mq{overflow:hidden;background:var(--esp);color:#C9F2E2;padding:16px 0;font-weight:700;font-size:18px;white-space:nowrap}
+.mqt{display:inline-flex;gap:44px;animation:mq 45s linear infinite;padding-left:44px}
+.mqt span::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-left:44px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* önce sonra */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:44px}
+.sp{border-radius:26px;padding:clamp(24px,3vw,40px)}
+.sp ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px;font-size:17px}
+.sp li{display:flex;gap:12px}
+.old{background:var(--chip)}.old li::before{content:"✕";color:#B4432F;font-weight:800}
+.new{background:var(--esp);color:#EEF5F1;position:relative;overflow:hidden}
+.new::after{content:"";position:absolute;right:-30%;top:-40%;width:80%;height:120%;background:radial-gradient(closest-side,rgba(20,165,140,.35),transparent)}
+.new li::before{content:"✓";color:#5EE6BD;font-weight:800}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:48px}
+.b{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:10px;overflow:hidden;position:relative}
+.b p{color:var(--mut)}
+.w4{grid-column:span 4}.w2{grid-column:span 2}.w3{grid-column:span 3}
+.b.dk{background:var(--esp);color:#EEF5F1;border:0}.b.dk p{color:#9DB3A9}
+.b.gd{background:var(--gold);color:#fff;border:0}.b.gd p{color:#DFFBEF}
+.viz{margin-top:auto;padding-top:16px}
+.bars{display:flex;align-items:flex-end;gap:7px;height:120px}
+.bars div{flex:1;border-radius:7px 7px 3px 3px;background:#CDE9DD}
+.bars div:last-child{background:var(--gold)}
+.cd{display:flex;gap:10px;flex-wrap:wrap}
+.cd div{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 16px;font-size:13px;color:#CDE0D7}
+.cd b{display:block;font-size:30px;line-height:1.1;color:#5EE6BD}
+.tl{display:grid;gap:8px}
+.tl div{display:flex;justify-content:space-between;gap:10px;background:var(--chip);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+.tl span{color:var(--mut);font-weight:500}
+.crop{margin:6px -26px -26px;height:220px;overflow:hidden;position:relative}
+.crop .ph{width:62%;margin:0 auto;transform:translateY(8%)}
+@media(max-width:900px){.w4,.w2,.w3{grid-column:span 6}}
+
+/* fotoğraf bandı */
+.pband{position:relative;height:min(88vh,780px);overflow:hidden;color:#fff;background:#06110D}
+.pband img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover}
+.pband::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,13,10,.85),rgba(4,13,10,0) 60%)}
+.pcap{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(32px,6vw,80px);z-index:1}
+.pcap h2{font-size:clamp(40px,7vw,96px)}
+.pcap p{font-size:clamp(17px,1.8vw,22px);color:#DCEAE3;margin-top:12px;max-width:44ch}
+
+/* bir gün */
+.day{background:var(--esp);color:#EEF5F1;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:110px;padding-bottom:40px}
+.day .lede{color:#9DB3A9}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid #22382F;background:transparent;color:#EEF5F1;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:transparent}
+.tp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:center;transition:opacity .35s}
+.dim{height:clamp(200px,36vh,420px);border-radius:22px;overflow:hidden;margin-bottom:22px}
+.dim img{width:100%;height:100%;object-fit:cover}
+.tp h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:12px}
+.tp p{color:#BBD0C6;font-size:17px;max-width:52ch}
+.tp .ph{width:min(280px,calc(60vh * .476));margin-inline:auto}
+.prog{display:flex;gap:6px;margin-top:22px}
+.prog i{flex:1;height:4px;border-radius:4px;background:#22382F}
+.prog i.on{background:var(--acc)}
+@media(max-width:820px){.tp{grid-template-columns:minmax(0,1fr)}.tp .ph{width:62%}.day{padding-top:clamp(56px,8vw,120px)}}
+
+/* işletmeler */
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.k{border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.kim{aspect-ratio:4/3;overflow:hidden}
+.kim img{width:100%;height:120%;object-fit:cover}
+.kt{padding:22px 24px 26px}
+.kt p{color:var(--mut);margin-top:6px}
+@media(max-width:760px){.kinds{grid-template-columns:minmax(0,1fr)}}
+
+/* her yerde */
+.dual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:44px}
+.dc{border-radius:26px;padding:clamp(24px,3vw,40px);background:var(--card);border:1px solid var(--line)}
+.dc p{color:var(--mut);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{background:var(--chip);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.dc ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.dc li{display:flex;gap:10px}.dc li::before{content:"✓";color:var(--acc);font-weight:800}
+@media(max-width:760px){.dual{grid-template-columns:minmax(0,1fr)}}
+
+
+/* fiyat */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.pl{border:1px solid var(--line);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:14px;background:var(--card)}
+.pl.pop{background:var(--esp);color:#EEF5F1;border:0;box-shadow:0 30px 60px -30px rgba(4,120,87,.8)}
+.pl.pop ul{color:#BBD0C6}
+.pr{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.pr small{font-size:15px;font-weight:500;opacity:.7}
+.pl ul{margin:0;padding-left:18px;color:var(--mut);display:grid;gap:7px}
+.pl .btn{margin-top:auto}
+.tag{align-self:flex-start;background:var(--gold);color:#fff;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700}
+.sm{font-size:14px;color:var(--mut);margin-top:18px;max-width:80ch}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px)}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--acc)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin-top:10px}
+@media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}}
+
+.final{position:relative;overflow:hidden;color:#fff;text-align:center;background:#06110D;padding-block:clamp(90px,12vw,170px)}
+.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.final::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(4,13,10,.35),rgba(4,13,10,.85))}
+.final .in{position:relative;z-index:1}
+.final h2{max-width:18ch;margin:0 auto}
+.final p{color:#DCEAE3;margin:18px auto 34px;font-size:19px}
+.final .cta{justify-content:center;margin:0}
+
+footer{background:#050E0B;color:#9DB3A9;font-size:15px}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
+footer h4{color:#fff;margin:0 0 12px;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.fb{border-top:1px solid #18291F;margin-top:44px;padding-top:22px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.iyz{height:26px;width:auto;opacity:.9}
+@media(max-width:760px){.fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fg>div:first-child{grid-column:1/-1}}
+@media(max-width:700px){
+.hero{display:block;min-height:0;padding:0}
+.hbg{position:relative;inset:auto;aspect-ratio:1/1.02;overflow:hidden}
+.hbg img{height:112%;object-position:56% 70%}
+.hbg::after{background:linear-gradient(180deg,rgba(4,13,10,.6) 0%,rgba(4,13,10,0) 28%,rgba(4,13,10,0) 62%,#06110D 100%)}
+.hero .in{padding:0 max(5vw,16px) 52px;margin-top:-56px;position:relative}
+.hero h1{font-size:clamp(40px,11vw,52px)}
+.cue{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/v2/f/figtree-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/v2/f/figtree.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.lang{min-height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:inherit;font:inherit;font-size:14px;padding:0 8px;cursor:pointer}
+header.nav.sol .lang{border-color:var(--line);background:var(--card)}
+.lang option{color:#0B1712}
+.nr .lg2{text-decoration:none;font-weight:600}
+@media(max-width:700px){.nr .lg2{display:none}.lang{max-width:96px}}
+.logo img{box-shadow:0 4px 14px -4px rgba(4,120,87,.7)}
+footer[data-altlik-eski]{display:none}
+/* bento: dertler */
+.b .q{font-size:15px;font-style:italic;line-height:1.45;color:var(--mut);padding-left:12px;border-left:3px solid var(--acc)}
+.b.dk .q,.b.gd .q{color:inherit;opacity:.8;border-color:rgba(255,255,255,.45)}
+.b .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--chip);color:var(--pri)}
+.b.dk .ic,.b.gd .ic{background:rgba(255,255,255,.12);color:#fff}
+.doc{background:#fff;color:#0B1712;border-radius:14px;padding:16px 18px;display:grid;gap:8px;max-width:420px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);transform:rotate(-1.5deg)}
+.doc b{font-size:13px;letter-spacing:.02em}
+.doc i{display:block;height:7px;border-radius:4px;background:#E3ECE8}
+.doc i:nth-child(3){width:82%}.doc i:nth-child(4){width:64%}
+.doc .sg{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:1px solid #DCE6E1;padding-top:8px;font-size:12px;color:#53625B}
+.doc svg{width:120px;height:38px;color:#047857}
+.big{font-size:clamp(34px,4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.big small{display:block;font-size:13px;font-weight:600;opacity:.8;letter-spacing:0;margin-bottom:6px}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.chs span{border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;background:var(--chip)}
+.chs span:nth-child(1){background:#E0F2FE;color:#075985}.chs span:nth-child(2){background:#D1FAE5;color:#065F46}.chs span:nth-child(3){background:#FEF3C7;color:#92400E}.chs span:nth-child(4){background:#EDE9FE;color:#5B21B6}.chs span:nth-child(5){background:#F1F5F9;color:#334155}
+.tl span.f{color:var(--pri);font-weight:700}
+/* sektörler + adımlar */
+.secs{margin-top:44px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.secs p{color:var(--mut);margin-top:10px}
+.secs .chips{margin-top:0}
+@media(max-width:760px){.secs{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.stp{border-radius:22px;padding:24px;background:var(--card);border:1px solid var(--line)}
+.stp em{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;font-style:normal;font-weight:800;margin-bottom:14px}
+.stp p{color:var(--mut);margin-top:6px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.pl .tag{margin-bottom:-4px}
+.nr .btn{white-space:nowrap}
+@media(max-width:700px){.nr{gap:8px}.nr .btn{padding:0 14px;min-height:40px;font-size:15px}.logo{font-size:21px}}
+@media(max-width:360px){.lang{max-width:78px}}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="in">
+  <a class="logo" href="./"><img src="assets/icon-192.png" alt="">Emanet</a>
+  <div class="links"><a href="#ozellikler" data-t="nF"></a><a href="#sayfa" data-t="nP"></a><a href="#planlar" data-t="nPl"></a><a href="#sss" data-t="nQ"></a><a href="/blog">Blog</a></div>
+  <div class="nr"><select class="lang" id="lang" aria-label="Dil"></select><button class="btn inst" type="button" data-install></button><a class="lg2 btn-login" href="giris.html" data-t="login"></a><a class="btn pri" href="kayit.html" data-t="signup"></a></div>
+</div></header>
+
+<main>
+<header class="hero band">
+  <div class="hbg"><picture><source media="(max-width:700px)" srcset="assets/v2/p/hero-m.webp"><img src="assets/v2/p/hero.webp" alt="" fetchpriority="high"></picture></div>
+  <div class="in"><div class="hc">
+    <span class="pill" data-n="pill"></span>
+    <h1><span data-n="h1a"></span> <span class="gt" data-n="h1b"></span></h1>
+    <p class="lede" data-n="lead"></p>
+    <div class="cta"><a class="btn pri" href="kayit.html" data-t="cta1"></a><a class="btn ghost" id="appstore" href="https://apps.apple.com/app/id6831643592" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span data-t="cta2"></span></a></div>
+    <p class="hn" data-t="note"></p>
+  </div></div>
+  <div class="cue" aria-hidden="true"></div>
+</header>
+
+<section class="band show"><div class="in">
+  <h2 data-n="showH"></h2>
+  <p class="lede" data-n="showP"></p>
+  <div class="trio"><div class="glow"></div>
+    <div class="pos t0" data-s="emanet"></div>
+    <div class="pos t1" data-s="ozet"></div>
+    <div class="pos t2" data-s="urun"></div>
+  </div>
+</div></section>
+
+<section class="trust"><div class="in" id="trust"></div></section>
+<div class="mq" aria-hidden="true"><div class="mqt" id="mqt"></div></div>
+
+<section class="band"><div class="in">
+  <h2 data-t="fH"></h2>
+  <p class="lede" style="margin-top:16px" data-t="fP"></p>
+  <div class="split">
+    <div class="sp old"><h3 data-n="oldT"></h3><ul id="old"></ul></div>
+    <div class="sp new"><h3 data-n="newT"></h3><ul id="nw"></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="ozellikler" style="padding-top:0"><div class="in">
+  <h2 data-n="bH"></h2>
+  <div class="bento" id="bento"></div>
+  <p class="sm" data-n="smp"></p>
+</div></section>
+
+<section class="pband"><img src="assets/v2/p/band.webp" alt="" loading="lazy"><div class="pcap"><h2 data-n="bandH"></h2><p data-n="bandP"></p></div></section>
+
+<section class="band day" id="gun"><div class="in" style="width:100%">
+  <h2 data-n="dH"></h2>
+  <p class="lede" style="margin-top:14px" data-n="dP"></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tp" id="tp"></div>
+  <div class="prog" id="prog"></div>
+</div></section>
+
+<section class="band" id="isletme"><div class="in">
+  <h2 data-n="kH"></h2>
+  <div class="kinds" id="kinds"></div>
+  <div class="secs"><div><h3 data-t="sH"></h3><p data-t="sP"></p></div><div class="chips" id="sectors"></div></div>
+</div></section>
+
+<section class="band" id="sayfa" style="background:var(--chip)"><div class="in">
+  <h2 data-n="dualH"></h2>
+  <div class="dual">
+    <div class="dc"><h3 data-t="pH"></h3><p data-t="pP"></p><ul id="plist"></ul></div>
+    <div class="dc"><h3 data-t="bH"></h3><p data-t="bP"></p><ul id="blist"></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="basla"><div class="in">
+  <h2 data-t="hH"></h2>
+  <p class="lede" style="margin-top:16px" data-t="hP"></p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="planlar" style="padding-top:0"><div class="in">
+  <h2 data-t="plH"></h2>
+  <p class="lede" style="margin-top:16px" data-t="plP"></p>
+  <div class="plans" id="plans"></div>
+  <p class="sm" data-t="plN"></p>
+</div></section>
+
+<section class="band" id="sss" style="background:var(--chip)"><div class="in faq">
+  <div><h2 data-t="qH"></h2></div>
+  <div id="faq"></div>
+</div></section>
+
+<section class="final band"><img src="assets/v2/p/final.webp" alt="" loading="lazy"><div class="in">
+  <h2 data-t="eH"></h2>
+  <p data-t="eP"></p>
+  <div class="cta"><a class="btn pri" href="kayit.html" data-t="cta1"></a></div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div class="fco"><b>Emanet</b> · <span data-t="fDev"></span> <a href="https://www.bmusoft.com" target="_blank" rel="noopener">BMUsoft</a><br><span>Yeditepe Mah. 85060 Nolu Sok. No:14/A Şahinbey / Gaziantep</span><br><a href="tel:+908503035226">0 850 303 5226</a> · <a href="mailto:info@emanetapp.net.tr">info@emanetapp.net.tr</a></div>
+  <div class="fapps"><a class="btn sm" href="https://apps.apple.com/app/id6831643592" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span data-t="fIos"></span></a><a class="btn sm" href="/app/" data-install><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10 10 0 0 0 1 18h22a10 10 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg><span data-t="fAnd"></span></a></div>
+  <nav id="legal"></nav>
+  <div class="fpay"><p id="fpayt"></p><img class="iyzc" src="assets/iyzico/logo_band_colored.svg" alt="iyzico ile öde · Mastercard · Visa · Troy" width="300" height="22"><img class="iyzw" src="assets/iyzico/logo_band_white.svg" alt="" width="300" height="22" aria-hidden="true"></div>
+</div></footer>
+
+
+<script src="assets/v2/n.js?v=1"></script>
+<script>
+const IC = {
+  hanger: 'M12 7.5a2 2 0 1 1 2-2c0 1.2-2 1.6-2 3V9M12 9 2.6 16.4A1.4 1.4 0 0 0 3.5 19h17a1.4 1.4 0 0 0 .9-2.6z', cal: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+  file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5', cash: 'M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  cloud: 'M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.3 12.6 3.5 3.5 0 0 0 5.5 19z', globe: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20',
+  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', alert: 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01', tag: 'M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01', users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'};
+const ic = n => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const T = {
+tr: {nF: 'Özellikler', nP: 'İşletme sayfası', nPl: 'Planlar', nQ: 'SSS', login: 'Giriş yap', signup: 'Kayıt ol',
+  pill: "Kiralama yapan işletmeler için", h1: "Defteri bırak, kiralamayı telefondan takip et.", lead: "Ürünü verirken tutanağı çıkar, kaporayı yaz, iade gününü Emanet hatırlasın. Kimin ne borcu kaldığını da tek bakışta gör.",
+  cta1: 'Ücretsiz başla', cta2: 'App Store’dan indir', note: 'Hesapsız da kullanılabilir: iPhone uygulaması internet olmadan çalışır. Online plan ile web ve diğer cihazlarla eşitlenir.',
+  fH: "Dükkânda her gün yaşananlar", fP: "Kiralama yapan herkesin bildiği dertler ve Emanet’te nasıl çözüldüğü.",
+  feats: [["file", "“Tutanak yazmaya vakit yok, sonra hasar tartışması çıkıyor.”", "Otomatik teslim ve iade tutanağı", "Emanetten tek dokunuşla A4 tutanak: ürünler, fotoğraflar, koşullar ve ekranda müşteri imzası. Hasarlı iadede kesinti tutanağa işlenir; PDF ya da görsel olarak WhatsApp’tan gönderilir."], ["cash", "“Kapora mı aldık, kalan ne kadardı, depozito iade edildi mi?”", "Müşteri alacak takibi", "Her müşterinin borcu, ödemeleri ve depozitosu ayrı tutulur. “Tahsilat al” en eski borçtan düşer; müşteri ekstresinde bütün hareketler tarihleriyle görünür."], ["hanger", "“Bu ürün şu an kimde, ne zaman dönüyor?”", "Kiradaki ürün takibi", "Her ürünün durumu: rezerve, kirada, temizlikte, tadilatta, satıldı. Ürünün geçmişinde kime, ne zaman, kaça verildiği hep kayıtlı."], ["cal", "“Aynı gelinliği aynı güne iki kişiye vermişiz.”", "Çift kiralamaya son", "Tarih seçince yalnızca boştaki ürünler gelir. Temizlik ve hazırlık için tampon günler otomatik hesaba katılır; çakışan kiralama yapılamaz."], ["alert", "“İade günü geçti, fark etmedik.”", "Gecikme uyarısı ve ücreti", "Bugün teslim edilecek ve geri gelecekler Özet’te; geciken ürün kırmızıyla öne çıkar, telefona bildirim gelir. Gecikme ücreti kurala göre hesaplanır, hatırlatma mesajı tek dokunuşla gider."], ["shield", "“Depozitodan ne kadar kesecektik, hesap karıştı.”", "Depozito ve kesinti hesabı", "Hasar, eksik parça ve gecikme bedeli depozitodan düşülür, kalan tutar iade edilir. Depozito ciroya karışmaz; kasada ne olduğu hep net."]],
+  sH: '30 sektörün şablonu hazır', sP: 'Sektörünü seç; kategoriler, örnek ürünler, tampon günler ve kiralama koşulları hazır gelsin.',
+  sectors: ['Gelinlik ve abiye', 'Damatlık ve smokin', 'Kostüm', 'Takı ve aksesuar', 'Çanta ve lüks moda', 'Organizasyon ekipmanı', 'Parti ve eğlence', 'Çadır ve sahne', 'Ses, ışık ve görüntü', 'Kamera ve fotoğraf', 'Kamp ve outdoor', 'Bebek ve çocuk', 'Mobilya kiralama', '…ve daha fazlası'],
+  pH: 'Müşterilerine kendi sayfan', pP: 'emanetapp.net.tr/isletme-adin adresinde ürünlerin, fiyatların ve iletişim bilgilerin. Müşterin tarihe göre müsaitliği görür, prova randevusu alır, tek dokunuşla WhatsApp’tan yazar.',
+  plist: ['Logo, yol tarifi, WhatsApp ve arama düğmeleri', 'Kiralık ve satılık ürünler, çok fotoğraflı', 'Fiyatları göster ya da gizle — senin kararın', 'Tarihe göre müsaitlik (kimin kiraladığı görünmez)', 'Prova randevusu: kapasite, süre ve çalışma saatleri senden', 'Talep gelince e-posta ve telefona bildirim'],
+  bH: 'İşletmenin bütün hesabı', bP: 'Kira gelirini, alımlarını ve giderlerini aynı yerde gör.', blist: ['Müşteri tahsilatı ve tüm hareketler', 'Tedarikçi alımı: peşin ya da veresiye', 'Gider kategorileri: kira, fatura, personel, temizlik…', 'Aylık net, rapor ve PDF'],
+  hH: 'Nasıl başlarsın?', hP: 'Birkaç dakikada hazır.', steps: [['Sektörünü seç', 'Örnek verilerle ya da boş başla; şablonlar kategori ve koşulları hazırlar.'], ['Ürünlerini ekle', 'Fotoğraf, beden, renk, fiyat ve depozito; adetli ürünlerde stok.'], ['İlk emaneti oluştur', 'Tarih seç, müşteriyi ekle, kapora al, tutanağı paylaş.']],
+  plH: 'Planlar', plP: 'Aylık ya da yıllık; istediğin zaman değiştir. iPhone’da ödeme App Store üzerinden, web’de Online planlarında kartla iyzico güvencesiyle alınır.',
+  plans: [['Ücretsiz', '0', '', ['20 emanete kadar', 'Tüm temel özellikler', 'Veriler telefonda']], ['Pro', '99 ₺', '/ay', ['Sınırsız emanet', 'Otomatik iCloud yedeği', 'Logo, rapor PDF’i']], ['Online', '690 ₺', '/ay', ['Sınırsız emanet, logo, rapor PDF’i', 'Veriler sunucuda, ayrı yedek gerekmez', 'Web ve çoklu cihaz', 'İşletme sayfası ve randevu']], ['Online+', '1.290 ₺', '/ay', ['Online’daki her şey', 'Sınırsız ürün çeşidi', 'Öncelikli destek']]],
+  plN: 'Pro ve Online’da 50 ürün çeşidine kadar (stok adedi sayılmaz). Yıllık planlarda yaklaşık 2 ay ücretsiz. Fiyatlara KDV dahildir.',
+  qH: 'Sık sorulan sorular', faq: [['İnternet olmadan çalışır mı?', 'Evet. iPhone uygulaması tamamen çevrimdışı çalışır. Online planda internet gelince kayıtlar kendiliğinden eşitlenir.'], ['Verilerim nerede saklanıyor?', 'Ücretsiz ve Pro’da yalnızca telefonunda ve seçtiğin yedek klasöründe. Online’da Türkiye’deki sunucumuzda, hesabına bağlı ve şifreli bağlantıyla.'], ['Müşteri sayfasında fiyatlar görünür mü?', 'Sen karar verirsin: Ayarlar › İşletme sayfası › “Fiyatları göster” anahtarı. Kapalıysa ürünlerde “Fiyat için yazın” yazar.'], ['Aboneliği nasıl iptal ederim?', 'App Store › hesabın › Abonelikler bölümünden. Dönem sonuna kadar plan açık kalır, kayıtların silinmez.'], ['Android sürümü var mı?', 'Şimdilik iPhone ve web (bilgisayar, tablet, Android tarayıcı) var. Android’de web uygulamasını ana ekrana ekleyebilirsin.']],
+  eH: "Gelinlik kimde, ne zaman dönecek? Emanet’e sor.", eP: 'Kayıt bir dakika sürer. Kredi kartı gerekmez.', fDev: 'Geliştirici:', fIos: 'iPhone uygulaması', fAnd: 'Android: ana ekrana ekle',
+  legal: [['yasal.html#tr-sozlesme', 'Kullanıcı Sözleşmesi'], ['yasal.html#tr-kvkk', 'KVKK Aydınlatma Metni'], ['gizlilik.html#tr-privacy', 'Gizlilik Politikası'], ['gizlilik.html#tr-terms', 'Kullanım Koşulları'], ['yasal.html#tr-cerez', 'Çerez Politikası'], ['yasal.html#tr-veri', 'Veri İşleme Sözleşmesi'], ['yasal.html#tr-onbilgi', 'Ön Bilgilendirme Formu'], ['yasal.html#tr-mesafeli', 'Mesafeli Satış Sözleşmesi'], ['yasal.html#tr-iade', 'İptal ve İade Koşulları'], ['yasal.html#tr-basvuru', 'Başvuru ve iletişim']]},
+en: {nF: 'Features', nP: 'Business page', nPl: 'Plans', nQ: 'FAQ', login: 'Sign in', signup: 'Sign up',
+  pill: "For rental businesses", h1: "Put down the notebook, track your rentals on your phone.", lead: "Print the record when the item goes out, note the down payment, and let Emanet remember the return date. See who still owes what at a glance.",
+  cta1: 'Start free', cta2: 'Download on the App Store', note: 'Works without an account: the iPhone app runs offline. With the Online plan it syncs with the web and your other devices.',
+  fH: "Things that happen in the shop every day", fP: "The problems everyone in rentals knows, and how Emanet handles them.",
+  feats: [["file", "“No time to write a record, then the damage argument starts.”", "Automatic handover & return records", "One tap turns a rental into an A4 record: items, photos, terms and the customer’s on-screen signature. Damage charges on return go into the record; send it as PDF or image on WhatsApp."], ["cash", "“Did we take a down payment? What’s left? Was the deposit returned?”", "Customer balance tracking", "Each customer’s debt, payments and deposit are kept apart. “Collect payment” settles the oldest debt first; the customer statement shows every movement with dates."], ["hanger", "“Who has this item right now, and when does it come back?”", "Track every item out on rent", "Each item’s status: reserved, out, cleaning, repair, sold. Its history always shows who had it, when and for how much."], ["cal", "“We gave the same dress to two people on the same day.”", "No more double bookings", "Pick dates and only free items appear. Buffer days for cleaning and preparation are counted automatically; overlapping rentals are blocked."], ["alert", "“The return date passed and nobody noticed.”", "Late alerts and fees", "Today’s handovers and returns sit on the Summary; overdue items are highlighted in red and you get a phone notification. Late fees follow your rules; a reminder message goes out in one tap."], ["shield", "“How much should we keep from the deposit?”", "Deposit and deductions", "Damage, missing parts and late fees are deducted from the deposit and the rest is refunded. Deposits never mix with revenue, so your cash is always clear."]],
+  sH: 'Templates for 30 sectors', sP: 'Pick your sector to get categories, sample items, buffer days and rental terms ready to go.',
+  sectors: ['Bridal & evening wear', 'Suits & tuxedos', 'Costumes', 'Jewellery & accessories', 'Bags & luxury fashion', 'Event equipment', 'Party & entertainment', 'Tents & staging', 'Audio, lighting & video', 'Cameras', 'Camping & outdoor', 'Baby & kids', 'Furniture rental', '…and more'],
+  pH: 'Your own page for customers', pP: 'Your items, prices and contact details at emanetapp.net.tr/your-business. Customers check availability by date, book a fitting and message you on WhatsApp in one tap.',
+  plist: ['Logo, directions, WhatsApp and call buttons', 'Rental and sale items with photo galleries', 'Show or hide prices — your choice', 'Availability by date (renters stay private)', 'Fitting bookings: you set capacity, duration and hours', 'Email and phone notification for every request'],
+  bH: 'All your business accounts', bP: 'See rental income, purchases and expenses together.', blist: ['Customer collections and full activity', 'Supplier purchases: paid or on credit', 'Expense categories: rent, bills, staff, cleaning…', 'Monthly net, reports and PDF'],
+  hH: 'How to start', hP: 'Ready in minutes.', steps: [['Pick your sector', 'Start with sample data or empty; templates prepare categories and terms.'], ['Add your items', 'Photos, size, colour, price and deposit; stock for quantity items.'], ['Create your first rental', 'Pick dates, add the customer, take a down payment, share the record.']],
+  plH: 'Plans', plP: 'Monthly or yearly; switch any time. On iPhone you pay through the App Store; on the web, Online plans are paid by card, secured by iyzico.',
+  plans: [['Free', '0', '', ['Up to 20 rentals', 'All core features', 'Data on your phone']], ['Pro', '€2.99', '/mo', ['Unlimited rentals', 'Automatic iCloud backup', 'Logo, report PDF']], ['Online', '€6.99', '/mo', ['Unlimited rentals, logo, report PDF', 'Data on the server, no separate backup', 'Web and multiple devices', 'Business page and bookings']], ['Online+', '€12.99', '/mo', ['Everything in Online', 'Unlimited products', 'Priority support']]],
+  plN: 'Pro and Online include up to 50 products (stock quantity doesn’t count). About 2 months free on yearly plans. Prices include VAT.',
+  qH: 'FAQ', faq: [['Does it work offline?', 'Yes. The iPhone app works fully offline. On Online, records sync automatically when you’re back online.'], ['Where is my data stored?', 'On Free and Pro only on your phone and in your backup folder. On Online on our server in Turkey, linked to your account over an encrypted connection.'], ['Are prices shown on my customer page?', 'You decide: Settings › Business page › “Show prices”. If off, items say “Ask for price”.'], ['How do I cancel?', 'App Store › your account › Subscriptions. Your plan stays active until the end of the period and nothing is deleted.'], ['Is there an Android version?', 'For now iPhone and web (computer, tablet, Android browser). On Android you can add the web app to your home screen.']],
+  eH: "Who has the dress, and when is it back? Ask Emanet.", eP: 'Signing up takes a minute. No credit card needed.', fDev: 'Developer:', fIos: 'iPhone app', fAnd: 'Android: add to home screen',
+  legal: [['yasal.html#en-sozlesme', 'User Agreement'], ['yasal.html#en-kvkk', 'Privacy Notice (KVKK/GDPR)'], ['gizlilik.html#en-privacy', 'Privacy Policy'], ['gizlilik.html#en-terms', 'Terms of Use'], ['yasal.html#en-cerez', 'Cookie Policy'], ['yasal.html#en-veri', 'Data Processing Agreement'], ['yasal.html#en-onbilgi', 'Pre-contract Information'], ['yasal.html#en-mesafeli', 'Distance Sales Agreement'], ['yasal.html#en-iade', 'Cancellation & Refunds'], ['yasal.html#en-basvuru', 'Requests & contact']]}};
+T.de = Object.assign({}, T.en, {feats: [["file", "„Keine Zeit fürs Protokoll – und dann der Streit um Schäden.“", "Automatische Übergabe- & Rückgabeprotokolle", "Mit einem Tipp wird aus der Vermietung ein A4-Protokoll: Artikel, Fotos, Bedingungen und Unterschrift auf dem Bildschirm. Schäden bei Rückgabe werden vermerkt; Versand als PDF oder Bild per WhatsApp."], ["cash", "„Anzahlung erhalten? Was ist offen? Kaution zurückgezahlt?“", "Offene Posten je Kunde", "Schulden, Zahlungen und Kaution jedes Kunden getrennt. „Zahlung erfassen“ begleicht die älteste Forderung zuerst; der Kontoauszug zeigt alle Bewegungen."], ["hanger", "„Wer hat diesen Artikel gerade, wann kommt er zurück?“", "Jeder vermietete Artikel im Blick", "Status je Artikel: reserviert, vermietet, Reinigung, Reparatur, verkauft. Die Historie zeigt immer, wer ihn wann und zu welchem Preis hatte."], ["cal", "„Dasselbe Kleid am selben Tag zweimal vergeben.“", "Keine Doppelbuchungen", "Datum wählen – nur freie Artikel erscheinen. Puffertage für Reinigung und Vorbereitung werden automatisch berücksichtigt; Überschneidungen sind gesperrt."], ["alert", "„Rückgabetermin verstrichen – niemand hat es gemerkt.“", "Verspätungswarnung und -gebühr", "Heutige Übergaben und Rückgaben auf der Übersicht; Verspätungen rot markiert, mit Benachrichtigung. Gebühren nach deinen Regeln, Erinnerung mit einem Tipp."], ["shield", "„Wie viel behalten wir von der Kaution ein?“", "Kaution und Abzüge", "Schäden, fehlende Teile und Verspätung werden von der Kaution abgezogen, der Rest erstattet. Kautionen vermischen sich nie mit dem Umsatz."]], nF: 'Funktionen', nP: 'Geschäftsseite', nPl: 'Tarife', nQ: 'FAQ', login: 'Anmelden', signup: 'Registrieren', pill: "Für Vermietbetriebe", h1: "Weg mit dem Notizbuch – Vermietungen am Handy im Griff.", lead: "Protokoll bei der Übergabe, Anzahlung notieren, an den Rückgabetag denkt Emanet. Wer noch was schuldet, siehst du auf einen Blick.", cta1: 'Kostenlos starten', cta2: 'Im App Store laden', note: 'Auch ohne Konto nutzbar: Die iPhone-App funktioniert offline. Mit Online wird mit Web und weiteren Geräten synchronisiert.', fH: "Was im Laden jeden Tag passiert", fP: "Probleme, die jeder im Verleih kennt, und wie Emanet sie löst.", sH: 'Vorlagen für 30 Branchen', sP: 'Branche wählen – Kategorien, Beispielartikel, Puffertage und Mietbedingungen sind bereit.', pH: 'Deine eigene Seite für Kunden', pP: 'Artikel, Preise und Kontakt unter emanetapp.net.tr/dein-geschaeft. Kunden prüfen die Verfügbarkeit, buchen eine Anprobe und schreiben dir per WhatsApp.', bH: 'Alle Geschäftszahlen', bP: 'Mieteinnahmen, Einkäufe und Ausgaben zusammen.', hH: 'So startest du', hP: 'In wenigen Minuten bereit.', plH: 'Tarife', plP: 'Monatlich oder jährlich; jederzeit wechselbar. Auf dem iPhone über den App Store, im Web Online-Pläne per Karte, abgesichert durch iyzico.', qH: 'Häufige Fragen', eH: "Wer hat das Kleid, wann kommt es zurück? Frag Emanet.", eP: 'Die Registrierung dauert eine Minute. Keine Kreditkarte nötig.', fDev: 'Entwickler:', fIos: 'iPhone-App', fAnd: 'Android: zum Startbildschirm'});
+T.fr = Object.assign({}, T.en, {feats: [["file", "« Pas le temps de faire un état des lieux, puis on se dispute sur les dégâts. »", "États des lieux automatiques", "Un geste transforme la location en document A4 : articles, photos, conditions et signature du client à l’écran. Les dégâts au retour y sont inscrits ; envoi en PDF ou image par WhatsApp."], ["cash", "« Acompte reçu ? Combien reste-t-il ? Caution rendue ? »", "Suivi des sommes dues", "Dette, paiements et caution de chaque client séparés. « Encaisser » solde d’abord la dette la plus ancienne ; le relevé client montre tous les mouvements."], ["hanger", "« Qui a cet article en ce moment, quand revient-il ? »", "Chaque article loué suivi", "Statut de chaque article : réservé, loué, nettoyage, retouche, vendu. Son historique montre toujours qui l’a eu, quand et à quel prix."], ["cal", "« On a loué la même robe à deux personnes le même jour. »", "Fini les doubles réservations", "Choisissez les dates : seuls les articles libres apparaissent. Les jours de nettoyage et de préparation sont comptés ; les chevauchements sont bloqués."], ["alert", "« La date de retour est passée, personne n’a vu. »", "Alertes et frais de retard", "Remises et retours du jour sur le Résumé ; les retards en rouge, avec notification. Frais selon vos règles, rappel envoyé en un geste."], ["shield", "« Combien retenir sur la caution ? »", "Caution et retenues", "Dégâts, pièces manquantes et retard sont déduits de la caution, le reste est remboursé. Les cautions ne se mélangent jamais au chiffre d’affaires."]], nF: 'Fonctions', nP: 'Page boutique', nPl: 'Formules', nQ: 'FAQ', login: 'Se connecter', signup: 'S’inscrire', pill: "Pour les loueurs", h1: "Rangez le cahier, suivez vos locations sur le téléphone.", lead: "Le document à la remise, l’acompte noté, et Emanet se souvient de la date de retour. Qui doit encore combien, en un coup d’œil.", cta1: 'Commencer gratuitement', cta2: 'Télécharger sur l’App Store', note: 'Utilisable sans compte : l’app iPhone fonctionne hors ligne. Avec Online, synchronisation avec le web et vos autres appareils.', fH: "Ce qui arrive chaque jour en boutique", fP: "Les problèmes que tout loueur connaît, et comment Emanet les gère.", sH: 'Modèles pour 30 secteurs', sP: 'Choisissez votre secteur : catégories, articles d’exemple, jours tampon et conditions sont prêts.', pH: 'Votre page pour vos clients', pP: 'Vos articles, prix et coordonnées sur emanetapp.net.tr/votre-boutique. Le client voit la disponibilité, réserve un essayage et vous écrit sur WhatsApp.', bH: 'Toute la comptabilité', bP: 'Recettes de location, achats et dépenses ensemble.', hH: 'Pour commencer', hP: 'Prêt en quelques minutes.', plH: 'Formules', plP: 'Mensuel ou annuel ; changement à tout moment. Sur iPhone via l’App Store, sur le web les formules Online par carte, sécurisé par iyzico.', qH: 'Questions fréquentes', eH: "Qui a la robe, quand revient-elle ? Demandez à Emanet.", eP: 'L’inscription prend une minute. Sans carte bancaire.', fDev: 'Développeur :', fIos: 'App iPhone', fAnd: 'Android : écran d’accueil'});
+T.it = Object.assign({}, T.en, {feats: [["file", "«Non c’è tempo per il verbale, poi si discute sui danni.»", "Verbali di consegna e reso automatici", "Con un tocco il noleggio diventa un verbale A4: articoli, foto, condizioni e firma del cliente sullo schermo. I danni al reso vengono annotati; invio in PDF o immagine su WhatsApp."], ["cash", "«Acconto preso? Quanto manca? Cauzione restituita?»", "Crediti per cliente", "Debito, pagamenti e cauzione di ogni cliente separati. «Incassa» salda prima il debito più vecchio; l’estratto conto mostra ogni movimento."], ["hanger", "«Chi ha questo articolo adesso, quando torna?»", "Ogni articolo a noleggio sotto controllo", "Stato di ogni articolo: prenotato, a noleggio, in pulizia, in riparazione, venduto. Lo storico mostra sempre chi l’ha avuto, quando e a che prezzo."], ["cal", "«Lo stesso abito a due persone nello stesso giorno.»", "Niente doppie prenotazioni", "Scegli le date: compaiono solo gli articoli liberi. I giorni di pulizia e preparazione sono calcolati; le sovrapposizioni sono bloccate."], ["alert", "«La data di reso è passata e nessuno se n’è accorto.»", "Avvisi e penali di ritardo", "Consegne e resi di oggi nel Riepilogo; i ritardi in rosso, con notifica. Penali secondo le tue regole, promemoria con un tocco."], ["shield", "«Quanto trattenere dalla cauzione?»", "Cauzione e trattenute", "Danni, parti mancanti e ritardo si detraggono dalla cauzione, il resto si rimborsa. Le cauzioni non si mescolano mai con l’incasso."]], nF: 'Funzioni', nP: 'Pagina attività', nPl: 'Piani', nQ: 'FAQ', login: 'Accedi', signup: 'Registrati', pill: "Per chi noleggia", h1: "Metti via il quaderno, segui i noleggi dal telefono.", lead: "Il verbale alla consegna, l’acconto annotato, e alla data di reso ci pensa Emanet. Chi deve ancora quanto, a colpo d’occhio.", cta1: 'Inizia gratis', cta2: 'Scarica dall’App Store', note: 'Funziona anche senza account: l’app per iPhone è offline. Con Online si sincronizza con il web e gli altri dispositivi.', fH: "Quello che succede ogni giorno in negozio", fP: "I problemi che chi noleggia conosce bene, e come li gestisce Emanet.", sH: 'Modelli per 30 settori', sP: 'Scegli il settore: categorie, articoli di esempio, giorni cuscinetto e condizioni sono pronti.', pH: 'La tua pagina per i clienti', pP: 'Articoli, prezzi e contatti su emanetapp.net.tr/la-tua-attivita. Il cliente vede la disponibilità, prenota una prova e ti scrive su WhatsApp.', bH: 'Tutti i conti dell’attività', bP: 'Entrate da noleggio, acquisti e spese insieme.', hH: 'Come iniziare', hP: 'Pronto in pochi minuti.', plH: 'Piani', plP: 'Mensile o annuale; cambi quando vuoi. Su iPhone tramite App Store, sul web i piani Online con carta, protetti da iyzico.', qH: 'Domande frequenti', eH: "Chi ha l’abito, quando torna? Chiedilo a Emanet.", eP: 'La registrazione richiede un minuto. Nessuna carta di credito.', fDev: 'Sviluppatore:', fIos: 'App per iPhone', fAnd: 'Android: aggiungi alla home'});
+T.es = Object.assign({}, T.en, {"nF":"Funciones","nP":"Página del negocio","nPl":"Planes","nQ":"Preguntas","login":"Iniciar sesión","signup":"Registrarse","pill":"Para negocios de alquiler","h1":"Deja la libreta y lleva tus alquileres en el móvil.","lead":"Imprime el acta cuando sale el artículo, apunta la señal y deja que Emanet recuerde la fecha de devolución. Ve de un vistazo quién debe qué.","cta1":"Empieza gratis","cta2":"Descargar en el App Store","note":"Funciona sin cuenta: la app de iPhone va sin conexión. Con el plan Online se sincroniza con la web y tus otros dispositivos.","fH":"Lo que pasa cada día en la tienda","fP":"Los problemas que conoce todo el que alquila, y cómo los resuelve Emanet.","feats":[["file","«No hay tiempo para el acta y luego llega la discusión por los daños.»","Actas de entrega y devolución automáticas","Con un toque el alquiler se convierte en un acta A4: artículos, fotos, condiciones y la firma del cliente en pantalla. Los daños en la devolución se anotan en el acta; envíala en PDF o imagen por WhatsApp."],["cash","«¿Cobramos la señal? ¿Qué queda? ¿Devolvimos el depósito?»","Saldo de cada cliente","La deuda, los pagos y el depósito de cada cliente van por separado. «Cobrar» salda primero la deuda más antigua; el extracto del cliente muestra cada movimiento con fecha."],["hanger","«¿Quién tiene ahora este artículo y cuándo vuelve?»","Controla cada artículo alquilado","Estado de cada artículo: reservado, alquilado, limpieza, reparación, vendido. Su historial muestra siempre quién lo tuvo, cuándo y por cuánto."],["cal","«Dimos el mismo vestido a dos personas el mismo día.»","Adiós a las reservas dobles","Elige fechas y solo aparecen los artículos libres. Los días de margen para limpieza y preparación se cuentan solos; los alquileres solapados se bloquean."],["alert","«Pasó la fecha de devolución y nadie se dio cuenta.»","Avisos y recargos por retraso","Las entregas y devoluciones de hoy están en el Resumen; los retrasos se marcan en rojo y recibes una notificación. Los recargos siguen tus reglas; el recordatorio sale con un toque."],["shield","«¿Cuánto nos quedamos del depósito?»","Depósito y descuentos","Daños, piezas que faltan y retrasos se descuentan del depósito y se devuelve el resto. Los depósitos nunca se mezclan con los ingresos, así tu caja siempre está clara."]],"sH":"Plantillas para 30 sectores","sP":"Elige tu sector y tendrás listas las categorías, artículos de ejemplo, días de margen y condiciones de alquiler.","sectors":["Novias y fiesta","Trajes y esmóquines","Disfraces","Joyas y complementos","Bolsos y moda de lujo","Material para eventos","Fiestas y animación","Carpas y escenarios","Sonido, luz y vídeo","Cámaras","Camping y aire libre","Bebés y niños","Alquiler de muebles","…y más"],"pH":"Tu propia página para clientes","pP":"Tus artículos, precios y datos de contacto en emanetapp.net.tr/tu-negocio. Los clientes consultan la disponibilidad por fecha, reservan una prueba y te escriben por WhatsApp con un toque.","plist":["Logo, cómo llegar y botones de WhatsApp y llamada","Artículos de alquiler y venta con galerías de fotos","Mostrar u ocultar precios: tú decides","Disponibilidad por fecha (sin mostrar quién alquila)","Reservas de prueba: tú fijas capacidad, duración y horario","Aviso por correo y en el móvil de cada solicitud"],"bH":"Todas las cuentas del negocio","bP":"Ve juntos los ingresos por alquiler, las compras y los gastos.","blist":["Cobros a clientes y todo su historial","Compras a proveedores: pagadas o a crédito","Categorías de gasto: alquiler, facturas, personal, limpieza…","Neto mensual, informes y PDF"],"hH":"Cómo empezar","hP":"Listo en minutos.","steps":[["Elige tu sector","Empieza con datos de ejemplo o en blanco; las plantillas preparan categorías y condiciones."],["Añade tus artículos","Fotos, talla, color, precio y depósito; stock para artículos por cantidad."],["Crea tu primer alquiler","Elige fechas, añade el cliente, cobra la señal y comparte el acta."]],"plH":"Planes","plP":"Mensual o anual; cambia cuando quieras. En iPhone pagas a través del App Store; en la web, los planes Online se pagan con tarjeta, protegidos por iyzico.","plans":[["Gratis","0","",["Hasta 20 alquileres","Todas las funciones básicas","Datos en tu teléfono"]],["Pro","2,99 €","/mes",["Alquileres ilimitados","Copia automática en iCloud","Logo, informe en PDF"]],["Online","6,99 €","/mes",["Alquileres ilimitados, logo, informe en PDF","Datos en el servidor, sin copias aparte","Web y varios dispositivos","Página del negocio y reservas"]],["Online+","12,99 €","/mes",["Todo lo de Online","Artículos ilimitados","Soporte prioritario"]]],"plN":"Pro y Online incluyen hasta 50 artículos (la cantidad en stock no cuenta). Unos 2 meses gratis con los planes anuales. Precios con IVA incluido.","qH":"Preguntas frecuentes","faq":[["¿Funciona sin conexión?","Sí. La app de iPhone funciona totalmente sin conexión. Con Online, los registros se sincronizan solos al volver la conexión."],["¿Dónde se guardan mis datos?","En Gratis y Pro, solo en tu teléfono y en tu carpeta de copia. En Online, en nuestro servidor en Turquía, vinculados a tu cuenta mediante una conexión cifrada."],["¿Se muestran los precios en mi página de clientes?","Tú decides: Ajustes › Página del negocio › «Mostrar precios». Si está desactivado, los artículos dicen «Precio a consultar»."],["¿Cómo cancelo?","App Store › tu cuenta › Suscripciones. Tu plan sigue activo hasta el final del período y no se borra nada."],["¿Hay versión para Android?","Por ahora iPhone y web (ordenador, tableta, navegador de Android). En Android puedes añadir la app web a la pantalla de inicio."]],"eH":"¿Quién tiene el vestido y cuándo vuelve? Pregúntale a Emanet.","eP":"Registrarse lleva un minuto. Sin tarjeta de crédito.","fDev":"Desarrollador:","fIos":"App para iPhone","fAnd":"Android: pantalla de inicio","legal":[["yasal.html#en-sozlesme","Contrato de usuario"],["yasal.html#en-kvkk","Aviso de privacidad (KVKK/RGPD)"],["gizlilik.html#en-privacy","Política de privacidad"],["gizlilik.html#en-terms","Condiciones de uso"],["yasal.html#en-cerez","Política de cookies"],["yasal.html#en-veri","Acuerdo de tratamiento de datos"],["yasal.html#en-onbilgi","Información precontractual"],["yasal.html#en-mesafeli","Contrato de venta a distancia"],["yasal.html#en-iade","Cancelación y reembolso"],["yasal.html#en-basvuru","Solicitudes y contacto"]]});
+T.nl = Object.assign({}, T.en, {"nF":"Functies","nP":"Bedrijfspagina","nPl":"Abonnementen","nQ":"FAQ","login":"Inloggen","signup":"Registreren","pill":"Voor verhuurbedrijven","h1":"Weg met het schrift, regel je verhuur op je telefoon.","lead":"Druk het rapport af als het artikel de deur uit gaat, noteer de aanbetaling en laat Emanet de retourdatum onthouden. Zie in één oogopslag wie nog wat schuldig is.","cta1":"Gratis beginnen","cta2":"Download in de App Store","note":"Werkt zonder account: de iPhone-app werkt offline. Met het Online-abonnement synchroniseert hij met het web en je andere apparaten.","fH":"Wat er elke dag in de winkel gebeurt","fP":"De problemen die iedereen in de verhuur kent, en hoe Emanet ze oplost.","feats":[["file","„Geen tijd voor een rapport, en dan begint de discussie over schade.”","Automatische overdrachts- en retourrapporten","Met één tik wordt een verhuur een A4-rapport: artikelen, foto's, voorwaarden en de handtekening van de klant op het scherm. Schade bij retour komt in het rapport; stuur het als PDF of afbeelding via WhatsApp."],["cash","„Hebben we de aanbetaling ontvangen? Wat staat er open? Is de borg terug?”","Saldo per klant","Schuld, betalingen en borg van elke klant staan apart. „Betaling innen” verrekent eerst de oudste schuld; het klantoverzicht toont elke mutatie met datum."],["hanger","„Wie heeft dit artikel nu en wanneer komt het terug?”","Elk verhuurd artikel in beeld","Status per artikel: gereserveerd, verhuurd, schoonmaak, reparatie, verkocht. De geschiedenis laat altijd zien wie het had, wanneer en voor hoeveel."],["cal","„We hebben dezelfde jurk op dezelfde dag aan twee mensen gegeven.”","Geen dubbele boekingen meer","Kies data en alleen vrije artikelen verschijnen. Bufferdagen voor schoonmaak en voorbereiding tellen automatisch mee; overlappende verhuringen worden geblokkeerd."],["alert","„De retourdatum is verstreken en niemand had het door.”","Meldingen en boetes bij te laat","De meegiften en retouren van vandaag staan op het Overzicht; te late artikelen worden rood gemarkeerd en je krijgt een melding. Boetes volgen jouw regels; een herinnering gaat met één tik de deur uit."],["shield","„Hoeveel houden we in van de borg?”","Borg en inhoudingen","Schade, ontbrekende onderdelen en boetes worden met de borg verrekend en de rest wordt terugbetaald. Borg raakt nooit vermengd met omzet, dus je kas blijft overzichtelijk."]],"sH":"Sjablonen voor 30 sectoren","sP":"Kies je sector en categorieën, voorbeeldartikelen, bufferdagen en huurvoorwaarden staan klaar.","sectors":["Bruids- en avondmode","Pakken en smokings","Kostuums","Sieraden en accessoires","Tassen en luxemode","Evenementmaterieel","Feest en entertainment","Tenten en podia","Geluid, licht en video","Camera's","Kamperen en outdoor","Baby en kind","Meubelverhuur","…en meer"],"pH":"Je eigen pagina voor klanten","pP":"Je artikelen, prijzen en contactgegevens op emanetapp.net.tr/jouw-bedrijf. Klanten bekijken de beschikbaarheid per datum, boeken een pasbeurt en sturen je met één tik een WhatsApp-bericht.","plist":["Logo, routebeschrijving, WhatsApp- en belknop","Huur- en verkoopartikelen met fotogalerijen","Prijzen tonen of verbergen: jij kiest","Beschikbaarheid per datum (huurders blijven privé)","Pasbeurten boeken: jij bepaalt capaciteit, duur en tijden","Melding per e-mail en telefoon bij elke aanvraag"],"bH":"Al je bedrijfscijfers","bP":"Huurinkomsten, inkopen en uitgaven samen in beeld.","blist":["Ontvangsten van klanten en alle mutaties","Inkopen bij leveranciers: betaald of op krediet","Uitgavencategorieën: huur, rekeningen, personeel, schoonmaak…","Maandelijks netto, rapporten en PDF"],"hH":"Zo begin je","hP":"Binnen enkele minuten klaar.","steps":[["Kies je sector","Begin met voorbeeldgegevens of leeg; sjablonen zetten categorieën en voorwaarden klaar."],["Voeg je artikelen toe","Foto's, maat, kleur, prijs en borg; voorraad voor artikelen op aantal."],["Maak je eerste verhuur","Kies data, voeg de klant toe, neem een aanbetaling en deel het rapport."]],"plH":"Abonnementen","plP":"Maandelijks of jaarlijks; altijd te wijzigen. Op de iPhone betaal je via de App Store; op het web betaal je Online-abonnementen met een kaart, beveiligd door iyzico.","plans":[["Gratis","0","",["Tot 20 verhuringen","Alle basisfuncties","Gegevens op je telefoon"]],["Pro","€ 2,99","/mnd",["Onbeperkt verhuringen","Automatische iCloud-back-up","Logo, pdf-rapport"]],["Online","€ 6,99","/mnd",["Onbeperkt verhuringen, logo, pdf-rapport","Gegevens op de server, geen aparte back-up","Web en meerdere apparaten","Bedrijfspagina en boekingen"]],["Online+","€ 12,99","/mnd",["Alles van Online","Onbeperkt artikelen","Voorrang bij ondersteuning"]]],"plN":"Pro en Online bevatten tot 50 artikelen (voorraadaantallen tellen niet mee). Ongeveer 2 maanden gratis bij jaarabonnementen. Prijzen inclusief btw.","qH":"Veelgestelde vragen","faq":[["Werkt het offline?","Ja. De iPhone-app werkt volledig offline. Met Online worden registraties automatisch gesynchroniseerd zodra je weer online bent."],["Waar worden mijn gegevens bewaard?","Bij Gratis en Pro alleen op je telefoon en in je back-upmap. Bij Online op onze server in Turkije, gekoppeld aan je account via een versleutelde verbinding."],["Worden prijzen getoond op mijn klantpagina?","Jij beslist: Instellingen › Bedrijfspagina › „Prijzen tonen”. Staat het uit, dan staat bij artikelen „Prijs op aanvraag”."],["Hoe zeg ik op?","App Store › je account › Abonnementen. Je abonnement blijft actief tot het einde van de periode en er wordt niets verwijderd."],["Is er een Android-versie?","Voorlopig iPhone en web (computer, tablet, Android-browser). Op Android kun je de webapp aan je beginscherm toevoegen."]],"eH":"Wie heeft de jurk en wanneer komt hij terug? Vraag het Emanet.","eP":"Registreren duurt een minuut. Geen creditcard nodig.","fDev":"Ontwikkelaar:","fIos":"iPhone-app","fAnd":"Android: beginscherm","legal":[["yasal.html#en-sozlesme","Gebruikersovereenkomst"],["yasal.html#en-kvkk","Privacyverklaring (KVKK/AVG)"],["gizlilik.html#en-privacy","Privacybeleid"],["gizlilik.html#en-terms","Gebruiksvoorwaarden"],["yasal.html#en-cerez","Cookiebeleid"],["yasal.html#en-veri","Verwerkersovereenkomst"],["yasal.html#en-onbilgi","Precontractuele informatie"],["yasal.html#en-mesafeli","Overeenkomst op afstand"],["yasal.html#en-iade","Opzegging en terugbetaling"],["yasal.html#en-basvuru","Verzoeken en contact"]]});
+T.pl = Object.assign({}, T.en, {"nF":"Funkcje","nP":"Strona firmy","nPl":"Plany","nQ":"FAQ","login":"Zaloguj się","signup":"Zarejestruj się","pill":"Dla wypożyczalni","h1":"Odłóż zeszyt i prowadź wypożyczenia w telefonie.","lead":"Wydrukuj protokół przy wydaniu, zapisz zaliczkę i pozwól Emanet pamiętać o dacie zwrotu. Od razu widzisz, kto ile jeszcze jest winien.","cta1":"Zacznij za darmo","cta2":"Pobierz z App Store","note":"Działa bez konta: aplikacja na iPhone pracuje offline. W planie Online synchronizuje się z przeglądarką i innymi urządzeniami.","fH":"Co dzieje się w salonie każdego dnia","fP":"Problemy, które zna każdy, kto wypożycza, i jak Emanet je rozwiązuje.","feats":[["file","„Nie ma czasu na protokół, a potem zaczyna się spór o szkody.”","Automatyczne protokoły wydania i zwrotu","Jednym dotknięciem wypożyczenie zamienia się w protokół A4: przedmioty, zdjęcia, warunki i podpis klienta na ekranie. Szkody przy zwrocie trafiają do protokołu; wyślij go jako PDF lub obraz przez WhatsApp."],["cash","„Czy wzięliśmy zaliczkę? Ile zostało? Czy kaucja wróciła?”","Saldo każdego klienta","Dług, wpłaty i kaucja każdego klienta są osobno. „Pobierz płatność” najpierw rozlicza najstarszy dług; wyciąg klienta pokazuje każdy ruch z datą."],["hanger","„Kto ma teraz ten przedmiot i kiedy go odda?”","Każdy wypożyczony przedmiot pod kontrolą","Stan każdego przedmiotu: zarezerwowany, wypożyczony, czyszczenie, naprawa, sprzedany. Historia zawsze pokazuje, kto go miał, kiedy i za ile."],["cal","„Daliśmy tę samą suknię dwóm osobom na ten sam dzień.”","Koniec z podwójnymi rezerwacjami","Wybierz daty, a pojawią się tylko wolne przedmioty. Dni buforowe na czyszczenie i przygotowanie liczą się same; nakładające się wypożyczenia są blokowane."],["alert","„Minęła data zwrotu i nikt tego nie zauważył.”","Alerty i opłaty za opóźnienie","Dzisiejsze wydania i zwroty są w Podsumowaniu; opóźnienia są oznaczone na czerwono i dostajesz powiadomienie. Opłaty liczone są według Twoich zasad; przypomnienie wysyłasz jednym dotknięciem."],["shield","„Ile zatrzymać z kaucji?”","Kaucja i potrącenia","Szkody, braki i opóźnienia są potrącane z kaucji, a reszta wraca do klienta. Kaucje nigdy nie mieszają się z przychodem, więc kasa jest zawsze przejrzysta."]],"sH":"Szablony dla 30 branż","sP":"Wybierz branżę, a kategorie, przykładowe przedmioty, dni buforowe i warunki wypożyczenia będą gotowe.","sectors":["Suknie ślubne i wieczorowe","Garnitury i smokingi","Kostiumy","Biżuteria i dodatki","Torebki i moda luksusowa","Sprzęt eventowy","Imprezy i rozrywka","Namioty i sceny","Nagłośnienie, światło i wideo","Aparaty","Kemping i outdoor","Niemowlęta i dzieci","Wynajem mebli","…i więcej"],"pH":"Własna strona dla klientów","pP":"Twoje przedmioty, ceny i dane kontaktowe pod adresem emanetapp.net.tr/twoja-firma. Klienci sprawdzają dostępność terminów, rezerwują przymiarkę i piszą do Ciebie na WhatsApp jednym dotknięciem.","plist":["Logo, dojazd oraz przyciski WhatsApp i połączenia","Przedmioty do wypożyczenia i na sprzedaż z galeriami zdjęć","Pokazuj lub ukrywaj ceny — Twój wybór","Dostępność według dat (bez ujawniania najemców)","Rezerwacje przymiarek: Ty ustalasz liczbę miejsc, czas i godziny","Powiadomienie e-mailem i w telefonie o każdej prośbie"],"bH":"Wszystkie finanse firmy","bP":"Przychody z wypożyczeń, zakupy i wydatki w jednym miejscu.","blist":["Wpłaty klientów i cała historia","Zakupy u dostawców: opłacone lub na kredyt","Kategorie wydatków: czynsz, rachunki, personel, sprzątanie…","Miesięczny wynik, raporty i PDF"],"hH":"Jak zacząć","hP":"Gotowe w kilka minut.","steps":[["Wybierz branżę","Zacznij od przykładowych danych lub od zera; szablony przygotują kategorie i warunki."],["Dodaj przedmioty","Zdjęcia, rozmiar, kolor, cena i kaucja; stany dla przedmiotów ilościowych."],["Utwórz pierwsze wypożyczenie","Wybierz daty, dodaj klienta, pobierz zaliczkę i udostępnij protokół."]],"plH":"Plany","plP":"Miesięcznie lub rocznie; zmiana w każdej chwili. Na iPhonie płacisz przez App Store; w przeglądarce plany Online opłacasz kartą, z zabezpieczeniem iyzico.","plans":[["Bezpłatny","0","",["Do 20 wypożyczeń","Wszystkie podstawowe funkcje","Dane w Twoim telefonie"]],["Pro","2,99 €","/mies.",["Nielimitowane wypożyczenia","Automatyczna kopia w iCloud","Logo, raport PDF"]],["Online","6,99 €","/mies.",["Nielimitowane wypożyczenia, logo, raport PDF","Dane na serwerze, bez osobnych kopii","Przeglądarka i wiele urządzeń","Strona firmy i rezerwacje"]],["Online+","12,99 €","/mies.",["Wszystko z Online","Nielimitowane przedmioty","Wsparcie priorytetowe"]]],"plN":"Pro i Online obejmują do 50 przedmiotów (ilość na stanie się nie liczy). W planach rocznych około 2 miesiące gratis. Ceny zawierają VAT; w App Store widzisz cenę w złotych.","qH":"Najczęstsze pytania","faq":[["Czy działa offline?","Tak. Aplikacja na iPhone działa w pełni offline. W planie Online wpisy synchronizują się automatycznie po powrocie połączenia."],["Gdzie są przechowywane moje dane?","W planach Bezpłatny i Pro tylko w telefonie i w folderze kopii. W Online na naszym serwerze w Turcji, powiązane z kontem szyfrowanym połączeniem."],["Czy ceny są widoczne na mojej stronie dla klientów?","Ty decydujesz: Ustawienia › Strona firmy › „Pokaż ceny”. Gdy wyłączone, przy przedmiotach widnieje „Cena na zapytanie”."],["Jak anulować?","App Store › Twoje konto › Subskrypcje. Plan działa do końca okresu i nic nie zostaje usunięte."],["Czy jest wersja na Androida?","Na razie iPhone i przeglądarka (komputer, tablet, przeglądarka na Androidzie). Na Androidzie możesz dodać aplikację internetową do ekranu głównego."]],"eH":"Kto ma suknię i kiedy ją odda? Zapytaj Emanet.","eP":"Rejestracja trwa minutę. Bez karty kredytowej.","fDev":"Deweloper:","fIos":"Aplikacja na iPhone","fAnd":"Android: ekran główny","legal":[["yasal.html#en-sozlesme","Umowa użytkownika"],["yasal.html#en-kvkk","Klauzula informacyjna (KVKK/RODO)"],["gizlilik.html#en-privacy","Polityka prywatności"],["gizlilik.html#en-terms","Warunki korzystania"],["yasal.html#en-cerez","Polityka cookies"],["yasal.html#en-veri","Umowa powierzenia danych"],["yasal.html#en-onbilgi","Informacje przedumowne"],["yasal.html#en-mesafeli","Umowa sprzedaży na odległość"],["yasal.html#en-iade","Anulowanie i zwrot"],["yasal.html#en-basvuru","Wnioski i kontakt"]]});
+
+const LANGS = {tr: 'Türkçe', en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italiano', es: 'Español', nl: 'Nederlands', pl: 'Polski'};
+let L = (() => { try { const q = new URLSearchParams(location.search).get('lang'); if (T[q]) return q; } catch (e) {} try { const s = localStorage.getItem('emanet-online-lang'); if (T[s]) return s; } catch (e) {} for (const x of (navigator.languages || [navigator.language || 'en'])) { const n = String(x).slice(0, 2).toLowerCase(); if (T[n]) return n; } return 'en'; })();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+function $(id) { return document.getElementById(id); }
+const SIG = '<svg viewBox="0 0 120 38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28c8-14 14-22 18-20s-6 22-2 22 10-16 14-16-2 14 2 14 8-10 12-10 0 8 4 8 10-8 16-12 4 6 10 4 12-6 20-8"/></svg>';
+const phone = (src, alt) => `<div class="ph"><i class="a"></i><i class="v1"></i><i class="v2"></i><i class="pw"></i><i class="cc"></i><div class="bz"><div class="sc"><img src="${src}" alt="${esc(alt)}" loading="lazy"><div class="di"></div><div class="hb"></div></div></div></div>`;
+const shot = s => `assets/shots/${L}/${s}.webp?v=120`;
+const TI = ['ozet', 'urun', 'pub', 'emanet', 'fin'], TP = ['sabah', 'musait', 'prova', 'teslim', 'aksam'];
+let cur = -1;
+function show(i, force) { const n = N[L] || N.en; if (i === cur && !force) return; cur = i; const st = n.s[i], tabs = $('tabs'), tp = $('tp');
+  [...tabs.children].forEach((b, j) => b.setAttribute('aria-selected', j == i)); [...$('prog').children].forEach((b, j) => b.classList.toggle('on', j <= i));
+  tp.style.opacity = 0; clearTimeout(show.t); show.t = setTimeout(() => { tp.innerHTML = `<div><div class="dim"><img src="assets/v2/p/${TP[i]}.webp" alt=""></div><h3>${esc(st[1])}</h3><p>${esc(st[2])}</p></div>${phone(shot(TI[i]), 'Emanet · ' + st[0])}`; tp.style.opacity = 1; }, 160); }
+function draw() { const t = T[L], n = N[L] || N.en; document.documentElement.lang = L;
+  document.querySelectorAll('[data-t]').forEach(el => { if (el.closest('footer')) return; const v = t[el.dataset.t]; if (typeof v === 'string') { const sp = el.id === 'appstore' ? el.querySelector('span') : null; (sp || el).textContent = v; } });
+  document.querySelectorAll('footer [data-t]').forEach(el => { const v = t[el.dataset.t]; if (typeof v === 'string') { const sp = el.querySelector('svg') ? el.querySelector('span') : null; (sp || el).textContent = v; } });
+  document.querySelectorAll('[data-n]').forEach(el => { const v = n[el.dataset.n]; if (typeof v === 'string') el.textContent = v; });
+  document.querySelectorAll('.pos').forEach(d => { d.innerHTML = phone(shot(d.dataset.s), 'Emanet'); });
+  $('trust').innerHTML = n.trust.map(([a, b]) => `<div><strong>${esc(a)}</strong>${esc(b)}</div>`).join('');
+  $('mqt').innerHTML = (x => x + x)(n.mq.map(x => `<span>${esc(x)}</span>`).join(''));
+  $('old').innerHTML = n.old.map(x => `<li>${esc(x)}</li>`).join(''); $('nw').innerHTML = n.nw.map(x => `<li>${esc(x)}</li>`).join('');
+  const f = t.feats, cell = (x, cls, viz) => `<div class="b ${cls}"><div class="ic">${ic(x[0])}</div><p class="q">${esc(x[1])}</p><h3>${esc(x[2])}</h3><p>${esc(x[3])}</p>${viz ? `<div class="viz">${viz}</div>` : ''}</div>`;
+  $('bento').innerHTML = cell(f[0], 'w4 dk', `<div class="doc"><b>${esc(n.doc)} · EM-0004</b><i></i><i></i><i></i><div class="sg"><span>${esc(n.sig)}</span>${SIG}</div></div>`)
+    + cell(f[1], 'w2 gd', `<div class="big"><small>${esc(n.kal)}</small>${L === 'tr' ? '₺8.400' : '€240'}</div>`)
+    + cell(f[2], 'w3', `<div class="chs">${n.st.map(s => `<span>${esc(s)}</span>`).join('')}</div>`)
+    + cell(f[3], 'w3', `<div class="tl">${n.tl.map((r, i) => `<div>${esc(r[0])} <span${i === 1 ? ' class="f"' : ''}>${esc(r[1])}</span></div>`).join('')}</div>`)
+    + cell(f[4], 'w3') + cell(f[5], 'w3');
+  $('tabs').innerHTML = n.s.map((s, i) => `<button role="tab" id="t${i}" aria-selected="false">${esc(s[0])}</button>`).join('');
+  $('prog').innerHTML = n.s.map(() => '<i></i>').join(''); show(cur < 0 ? 0 : cur, true);
+  const KP = ['gelinlik', 'damat', 'org'];
+  $('kinds').innerHTML = n.k.map((k, i) => `<div class="k"><div class="kim"><img src="assets/v2/p/${KP[i]}.webp" alt="" loading="lazy"></div><div class="kt"><h3>${esc(k[0])}</h3><p>${esc(k[1])}</p></div></div>`).join('');
+  $('sectors').innerHTML = t.sectors.map(s => `<span>${esc(s)}</span>`).join('');
+  $('plist').innerHTML = t.plist.map(s => `<li>${esc(s)}</li>`).join(''); $('blist').innerHTML = t.blist.map(s => `<li>${esc(s)}</li>`).join('');
+  $('steps').innerHTML = t.steps.map(([h, p], i) => `<div class="stp"><em>${i + 1}</em><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+  $('plans').innerHTML = t.plans.map(([nn, p, per, xs], i) => `<div class="pl${i === 2 ? ' pop' : ''}"><h3>${esc(nn)}</h3><div class="pr">${esc(p)} <small>${esc(per)}</small></div><ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn ${i === 2 ? 'pri' : 'out'}" href="kayit.html">${esc(t.cta1)}</a></div>`).join('');
+  $('faq').innerHTML = t.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  const lg = (T[L].legal || T.en.legal).map(([h, l]) => [h.replace(/#(tr|en)-/, '#' + L + '-'), l]);
+  if (L !== 'tr' && L !== 'en') lg.forEach(x => { if (x[0].startsWith('gizlilik')) x[0] = x[0].replace('#en-', '#' + L + '-'); });
+  const BU = L === 'tr' ? '/blog' : '/' + (['en', 'de', 'fr', 'it'].includes(L) ? L : 'en') + '/blog';
+  const PAY = {tr: 'Kartla ödemeler <b>iyzico</b> güvencesiyle · Visa · Mastercard · Troy', en: 'Card payments secured by <b>iyzico</b> · Visa · Mastercard · Troy', de: 'Kartenzahlungen sicher über <b>iyzico</b> · Visa · Mastercard · Troy', fr: 'Paiements par carte sécurisés par <b>iyzico</b> · Visa · Mastercard · Troy', it: 'Pagamenti con carta protetti da <b>iyzico</b> · Visa · Mastercard · Troy', es: 'Pagos con tarjeta protegidos por <b>iyzico</b> · Visa · Mastercard · Troy', nl: 'Kaartbetalingen beveiligd door <b>iyzico</b> · Visa · Mastercard · Troy', pl: 'Płatności kartą zabezpiecza <b>iyzico</b> · Visa · Mastercard · Troy'};
+  $('fpayt').innerHTML = PAY[L] || PAY.en;
+  $('legal').innerHTML = lg.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('') + `<a href="${BU}">Blog</a>`;
+  document.querySelectorAll('a[href="/blog"],a[data-blog]').forEach(a => { a.dataset.blog = 1; a.href = BU; });
+  $('lang').innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${k === L ? ' selected' : ''}>${v}</option>`).join('');
+  if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 300); }
+$('lang').addEventListener('change', e => { L = e.target.value; try { localStorage.setItem('emanet-online-lang', L); } catch (x) {} draw(); if (document.getElementById('emanetCerez') && window.emanetCerezAc) window.emanetCerezAc(); });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.id.slice(1)); });
+$('tabs').addEventListener('keydown', e => { const k = (N[L] || N.en).s.length; if (e.key == 'ArrowRight' || e.key == 'ArrowLeft') { const nx = (cur + (e.key == 'ArrowRight' ? 1 : k - 1)) % k; show(nx); $('tabs').children[nx].focus(); } });
+try { const s = JSON.parse(localStorage.getItem('emanet-online') || 'null'); if (s && s.token) { const a = document.querySelector('.nav .btn.pri'); a.href = 'app/'; a.dataset.t = 'openApp'; T.tr.openApp = 'Uygulamayı aç'; T.en.openApp = T.de.openApp = T.fr.openApp = T.it.openApp = 'Open app'; T.de.openApp = 'App öffnen'; T.fr.openApp = 'Ouvrir l’app'; T.it.openApp = 'Apri l’app'; if (T.es) { T.es.openApp = 'Abrir la app'; T.nl.openApp = 'App openen'; T.pl.openApp = 'Otwórz aplikację'; } } } catch (e) {}
+draw();
+const nav = $('nav'), hero = document.querySelector('.hero');
+const ns = () => nav.classList.toggle('sol', innerWidth <= 700 ? scrollY > 40 : hero.getBoundingClientRect().bottom < 80); addEventListener('scroll', ns, {passive: true}); ns();
+
+</script>
+<script>
+(() => { const AT = {"tr":{"ios":"Emanet iPhone uygulaması","iosS":"App Store’dan ücretsiz indir","and":"Emanet Android uygulaması","andS":"Telefonuna uygulama olarak yükle","get":"İndir","inst":"Yükle","how":"Ana ekrana nasıl eklenir?","h1":"Tarayıcının menüsünü (⋮) aç.","h2":"“Uygulamayı yükle” ya da “Ana ekrana ekle”ye dokun.","h3":"Emanet simgesi ana ekranına gelir; uygulama gibi açılır.","ok":"Tamam","pc":"Uygulamayı yükle","close":"Kapat"},"en":{"ios":"Emanet for iPhone","iosS":"Free on the App Store","and":"Emanet for Android","andS":"Install it on your phone as an app","get":"Get","inst":"Install","how":"How to add it to your home screen","h1":"Open the browser menu (⋮).","h2":"Tap “Install app” or “Add to Home screen”.","h3":"The Emanet icon appears on your home screen and opens like an app.","ok":"OK","pc":"Install app","close":"Close"},"de":{"ios":"Emanet für iPhone","iosS":"Kostenlos im App Store","and":"Emanet für Android","andS":"Als App auf dem Handy installieren","get":"Laden","inst":"Installieren","how":"So kommt die App auf den Startbildschirm","h1":"Browsermenü (⋮) öffnen.","h2":"„App installieren“ oder „Zum Startbildschirm hinzufügen“ antippen.","h3":"Das Emanet-Symbol erscheint auf dem Startbildschirm und öffnet sich wie eine App.","ok":"OK","pc":"App installieren","close":"Schließen"},"fr":{"ios":"Emanet pour iPhone","iosS":"Gratuit sur l’App Store","and":"Emanet pour Android","andS":"Installez-la comme une app sur votre téléphone","get":"Obtenir","inst":"Installer","how":"Ajouter à l’écran d’accueil","h1":"Ouvrez le menu du navigateur (⋮).","h2":"Touchez « Installer l’application » ou « Ajouter à l’écran d’accueil ».","h3":"L’icône Emanet apparaît sur l’écran d’accueil et s’ouvre comme une app.","ok":"OK","pc":"Installer l’app","close":"Fermer"},"it":{"ios":"Emanet per iPhone","iosS":"Gratis su App Store","and":"Emanet per Android","andS":"Installala sul telefono come un’app","get":"Scarica","inst":"Installa","how":"Come aggiungerla alla schermata Home","h1":"Apri il menu del browser (⋮).","h2":"Tocca “Installa app” o “Aggiungi a schermata Home”.","h3":"L’icona di Emanet compare nella schermata Home e si apre come un’app.","ok":"OK","pc":"Installa app","close":"Chiudi"},"es":{"ios":"Emanet para iPhone","iosS":"Gratis en el App Store","and":"Emanet para Android","andS":"Instálala en tu teléfono como una app","get":"Descargar","inst":"Instalar","how":"Cómo añadirla a la pantalla de inicio","h1":"Abre el menú del navegador (⋮).","h2":"Toca «Instalar aplicación» o «Añadir a pantalla de inicio».","h3":"El icono de Emanet aparece en tu pantalla de inicio y se abre como una app.","ok":"OK","pc":"Instalar la app","close":"Cerrar"},"nl":{"ios":"Emanet voor iPhone","iosS":"Gratis in de App Store","and":"Emanet voor Android","andS":"Zet het als app op je telefoon","get":"Downloaden","inst":"Installeren","how":"Zo zet je het op je beginscherm","h1":"Open het browsermenu (⋮).","h2":"Tik op „App installeren” of „Toevoegen aan startscherm”.","h3":"Het Emanet-pictogram staat op je beginscherm en opent als een app.","ok":"OK","pc":"App installeren","close":"Sluiten"},"pl":{"ios":"Emanet na iPhone","iosS":"Za darmo w App Store","and":"Emanet na Androida","andS":"Zainstaluj na telefonie jako aplikację","get":"Pobierz","inst":"Zainstaluj","how":"Jak dodać do ekranu głównego","h1":"Otwórz menu przeglądarki (⋮).","h2":"Dotknij „Zainstaluj aplikację” lub „Dodaj do ekranu głównego”.","h3":"Ikona Emanet pojawi się na ekranie głównym i otworzy się jak aplikacja.","ok":"OK","pc":"Zainstaluj aplikację","close":"Zamknij"}}, KEY = 'emanet-ab', STORE = 'https://apps.apple.com/app/id6831643592';
+  const ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/i.test(ua);
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let dp = null; const t = k => (AT[(typeof L !== 'undefined' && AT[L]) ? L : 'en'] || AT.en)[k];
+  const bar = document.createElement('div'); bar.id = 'ab'; document.body.appendChild(bar);
+  const help = document.createElement('div'); help.id = 'abh'; document.body.appendChild(help);
+  const closed = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+  function showHelp() { help.innerHTML = `<div class="bx"><h3>${t('how')}</h3><ol><li>${t('h1')}</li><li>${t('h2')}</li><li>${t('h3')}</li></ol><button class="btn pri" style="width:100%" id="abok">${t('ok')}</button></div>`; help.classList.add('on'); help.querySelector('#abok').onclick = () => help.classList.remove('on'); }
+  help.addEventListener('click', e => { if (e.target === help) help.classList.remove('on'); });
+  async function install() { if (window.kurInstall) return window.kurInstall(); if (dp) { dp.prompt(); try { await dp.userChoice; } catch (e) {} dp = null; draw(); } else showHelp(); }
+  window.appInstall = install;
+  function hero() { const h = document.getElementById('appstore'); if (!h || !android) return; h.removeAttribute('target'); h.setAttribute('data-install', ''); h.href = '/app/'; const sv = h.querySelector('svg'); if (sv && !sv.dataset.and) { sv.outerHTML = '<svg data-and="1" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10 10 0 0 0 1 18h22a10 10 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>'; } const sp = h.querySelector('span'); if (sp) sp.textContent = t('pc'); }
+  function draw() { hero(); const nb = document.querySelector('.nav .inst'); if (nb) { nb.textContent = t('pc'); nb.classList.toggle('on', !!dp && !ios && !android); }
+    if (standalone || closed() || !(ios || android)) { bar.classList.remove('on'); return; }
+    bar.innerHTML = `<img src="/assets/icon-192.png" alt=""><div class="tx"><b>${ios ? t('ios') : t('and')}</b><span>${ios ? t('iosS') : t('andS')}</span></div>`
+      + (ios ? `<a class="go" href="${STORE}" target="_blank" rel="noopener">${t('get')}</a>` : `<button class="go" id="abgo">${t('inst')}</button>`) + `<button class="x" id="abx" aria-label="${t('close')}">×</button>`;
+    bar.classList.add('on'); const g = bar.querySelector('#abgo'); if (g) g.onclick = install;
+    bar.querySelector('#abx').onclick = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} bar.classList.remove('on'); }; }
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; draw(); });
+  window.addEventListener('appinstalled', () => { dp = null; try { localStorage.setItem(KEY, '1'); } catch (e) {} bar.classList.remove('on'); draw(); });
+  document.addEventListener('click', e => { const a = e.target.closest('[data-install]'); if (a) { e.preventDefault(); if (ios) location.href = STORE; else install(); } });
+  const sel = document.getElementById('lang'); if (sel) sel.addEventListener('change', () => setTimeout(draw, 0));
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw-site.js').catch(() => {});
+  draw(); })();
+</script>
+<script>/* çerezsiz ziyaret sayacı */setTimeout(function(){try{var b=JSON.stringify({p:'home',r:document.referrer||'',l:document.documentElement.lang||''});if(navigator.sendBeacon)navigator.sendBeacon('/api.php?r=hit',new Blob([b],{type:'application/json'}));else fetch('/api.php?r=hit',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true});}catch(e){}},400);</script>
+<script src="assets/v2/js/gsap.min.js"></script>
+<script src="assets/v2/js/ScrollTrigger.min.js"></script>
+<script src="assets/v2/js/lenis.min.js"></script>
+<script>
+(function(){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!window.gsap||!window.ScrollTrigger||RM)return;
+gsap.registerPlugin(ScrollTrigger);
+if(window.Lenis){const ln=new Lenis({lerp:.085});ln.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>ln.raf(t*1000));gsap.ticker.lagSmoothing(0);
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length<2||a.hasAttribute('data-cerez'))return;let el;try{el=document.querySelector(h)}catch(x){}if(el){e.preventDefault();ln.scrollTo(el,{offset:-70})}}))}
+gsap.timeline({defaults:{ease:'power3.out'}})
+ .fromTo('.hbg img',{scale:1.15},{scale:1,duration:2.4,ease:'power2.out'},0)
+ .from('.hero .pill',{y:20,opacity:0,duration:.7},.2)
+ .from('.hero h1>span',{yPercent:40,opacity:0,duration:.9,stagger:.15},.35)
+ .from('.hero .lede,.hero .cta,.hn',{y:24,opacity:0,duration:.7,stagger:.12},.8);
+const hs={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
+gsap.to('.hbg img',{yPercent:10,scrollTrigger:hs});if(innerWidth>700)gsap.to('.hc',{y:-90,opacity:0,scrollTrigger:hs});gsap.to('.cue',{opacity:0,scrollTrigger:{...hs,end:'20% top'}});
+const tr={trigger:'.show',start:'top 75%',end:'bottom 70%',scrub:1};
+gsap.fromTo('.t1',{yPercent:30},{yPercent:0,ease:'none',scrollTrigger:tr});
+gsap.fromTo('.t0',{xPercent:55,yPercent:30,opacity:.3},{xPercent:0,yPercent:0,opacity:1,ease:'none',scrollTrigger:tr});
+gsap.fromTo('.t2',{xPercent:-55,yPercent:30,opacity:.3},{xPercent:0,yPercent:0,opacity:1,ease:'none',scrollTrigger:tr});
+gsap.fromTo('.t0,.t2',{'--p':0},{'--p':1,ease:'none',scrollTrigger:tr});
+gsap.from('.show h2,.show .lede',{y:40,opacity:0,stagger:.12,duration:.9,scrollTrigger:{trigger:'.show',start:'top 80%'}});
+gsap.from('.old',{x:-60,opacity:0,duration:.9,scrollTrigger:{trigger:'.split',start:'top 80%'}});
+gsap.from('.new',{x:60,opacity:0,duration:.9,scrollTrigger:{trigger:'.split',start:'top 80%'}});
+gsap.from('.b',{y:50,opacity:0,stagger:.08,duration:.8,scrollTrigger:{trigger:'.bento',start:'top 82%'}});
+gsap.fromTo('.pband img',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'.pband',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.from('.pband',{clipPath:'inset(10% 7% 10% 7% round 32px)',ease:'none',scrollTrigger:{trigger:'.pband',start:'top bottom',end:'top 25%',scrub:true}});
+gsap.from('.pcap>*',{y:60,opacity:0,stagger:.15,duration:1,scrollTrigger:{trigger:'.pband',start:'top 55%'}});
+ScrollTrigger.matchMedia({'(min-width:821px)':()=>{const k=()=>(N[L]||N.en).s.length;ScrollTrigger.create({trigger:'#gun',start:'top top',end:()=>'+='+(k()*65)+'%',pin:true,scrub:true,invalidateOnRefresh:true,onUpdate:s=>show(Math.min(k()-1,Math.floor(s.progress*k())))})}});
+gsap.from('.kinds',{y:60,opacity:0,duration:.9,scrollTrigger:{trigger:'.kinds',start:'top 82%'}});
+gsap.from('.steps',{y:40,opacity:0,duration:.8,scrollTrigger:{trigger:'.steps',start:'top 85%'}});
+gsap.from('.dual',{y:40,opacity:0,duration:.8,scrollTrigger:{trigger:'.dual',start:'top 82%'}});
+gsap.from('.plans',{y:60,opacity:0,duration:.8,scrollTrigger:{trigger:'.plans',start:'top 85%'}});
+gsap.fromTo('.final>img',{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:'.final',start:'top bottom',end:'bottom bottom',scrub:true}});
+gsap.from('.final h2,.final p,.final .cta',{y:40,opacity:0,stagger:.15,duration:.9,scrollTrigger:{trigger:'.final',start:'top 70%'}});
+let rt;const rf=()=>{clearTimeout(rt);rt=setTimeout(()=>ScrollTrigger.refresh(),200)};
+if(window.ResizeObserver)new ResizeObserver(rf).observe(document.body);addEventListener('load',rf);
+})();
+
+</script>
+<style>#ab,#abh,.nav .inst{display:none!important}</style>
+<script src="assets/kur.js?v=1" defer></script>
+<script src="/assets/altlik.js?v=2" defer></script>
+<script src="assets/canli.js?v=1" defer></script>
+</body>
+</html>
