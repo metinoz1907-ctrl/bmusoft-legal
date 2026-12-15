@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Paket – Sipariş takip uygulaması</title>
+<meta name="description" content="Pasta, butik tatlı, takı, terzi, çiçekçi… Sipariş üzerine çalışan işletmeler için sipariş, kapora, imalat, teslim takvimi, müşteri sipariş sayfası, stok ve kasa. iPhone uygulaması ve web.">
+<meta property="og:title" content="Paket – Sipariş takip uygulaması"><meta property="og:description" content="Siparişler, kapora, imalat, müşteri sipariş sayfası, stok ve kasa tek uygulamada."><meta property="og:image" content="/assets/icon-512.png"><meta property="og:type" content="website">
+<link rel="preload" href="assets/v2/f/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="manifest" href="/manifest.webmanifest"><meta name="apple-itunes-app" content="app-id=6831117417"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/favicon.png"><meta name="theme-color" content="#BE185D">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF6F8,#17090F);--ink:light-dark(#1F0A14,#F8EEF2);--mut:light-dark(#6B5560,#BFA6B1);
+--card:light-dark(#fff,#221019);--chip:light-dark(#FBE7EF,#2C141F);--line:light-dark(#F0DCE5,#3D2130);
+--pri:#BE185D;--acc:#EC4899;--gold:linear-gradient(135deg,#F472B6 0%,#DB2777 45%,#831843 100%);--gt:linear-gradient(120deg,#FFE4EF 0%,#F9A8D4 45%,#F472B6 100%);--esp:#1A0810}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+section,header{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,-apple-system,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}
+h1,h2,h3{line-height:1.05;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(40px,6vw,76px);font-weight:800}
+h2{font-size:clamp(32px,4.4vw,56px);font-weight:800}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.in{max-width:1200px;margin:0 auto}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mut);max-width:58ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 26px;border-radius:14px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:16px}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.pri{background:var(--gold);color:#fff;box-shadow:0 10px 30px -10px rgba(190,24,93,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);backdrop-filter:blur(8px)}
+.out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.gt{background:var(--gt);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+header.nav{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .3s,box-shadow .3s;color:#fff}
+header.nav.sol{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+header.nav .in{display:flex;align-items:center;gap:30px;height:70px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px;text-decoration:none;letter-spacing:-.02em}
+.logo img{width:36px;height:36px;border-radius:10px;box-shadow:0 4px 14px -4px rgba(190,24,93,.7)}
+.links{display:flex;gap:26px;font-weight:500;opacity:.85}
+.links a{text-decoration:none}
+.nr{margin-left:auto;display:flex;gap:14px;align-items:center}
+.nr .btn{min-height:44px;padding:0 18px}
+@media(max-width:900px){.links,.nr .lg{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(100vh,940px);display:flex;align-items:center;color:#fff;overflow:hidden;background:#12050B;padding-top:120px}
+.hbg{position:absolute;inset:0}
+.hbg img{width:100%;height:115%;object-fit:cover;object-position:60% 40%}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,5,11,.9) 0%,rgba(18,5,11,.55) 42%,rgba(18,5,11,0) 75%),linear-gradient(0deg,#12050B 0%,rgba(20,6,12,0) 35%)}
+.hero .in{position:relative;width:100%}
+.hc{max-width:640px}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:7px 16px 7px 7px;font-size:14px;font-weight:600;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);backdrop-filter:blur(8px);margin-bottom:26px}
+.pill b{background:var(--gold);border-radius:99px;padding:3px 11px;font-size:13px}
+.hero h1{margin-bottom:22px}
+.hero .lede{color:#F1E2E8}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 22px}
+.hn{font-size:14px;color:#C9AFBB;max-width:52ch}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border-radius:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s infinite}
+@keyframes cue{to{transform:translateY(12px);opacity:0}}
+
+/* telefon: iPhone Pro Max */
+.ph{position:relative;container-type:inline-size;aspect-ratio:77.6/163;border-radius:15.5%/7.4%;padding:1.5%;
+background:linear-gradient(90deg,#5f6366 0%,#e3e5e7 3%,#a5a9ac 9%,#cfd2d4 30%,#c6c9cc 70%,#a5a9ac 91%,#eceef0 97%,#5f6366 100%);
+box-shadow:0 60px 100px -40px rgba(40,6,22,.6),0 25px 40px -25px rgba(40,6,22,.45),0 0 0 .5px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 1px rgba(0,0,0,.35)}
+.ph i{position:absolute;width:1.1%;border-radius:3px;background:linear-gradient(90deg,#5f6366,#d4d7d9 60%,#989c9f)}
+.ph .a{left:-.9%;top:17%;height:4.4%}.ph .v1{left:-.9%;top:24.5%;height:7%}.ph .v2{left:-.9%;top:33%;height:7%}
+.ph .pw{right:-.9%;top:26%;height:10.5%;background:linear-gradient(270deg,#5f6366,#d4d7d9 60%,#989c9f)}
+.ph .cc{right:-.5%;top:57%;height:6.5%;width:.8%;background:linear-gradient(270deg,#53575a,#b3b7ba)}
+.bz{height:100%;background:#030303;border-radius:14.2cqw;padding:2.9cqw;box-shadow:inset 0 0 0 .35cqw #222,inset 0 0 0 .8cqw #0a0a0a}
+.sc{position:relative;height:100%;border-radius:11.6cqw;overflow:hidden;background:var(--sb,#fbf6ec)}
+.sc img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.sb{position:absolute;left:0;right:0;top:0;height:13cqw;display:flex;align-items:center;justify-content:space-between;padding:1.2cqw 7.5cqw 0 10.5cqw;font:600 4.3cqw/1 -apple-system,"SF Pro Text",Figtree,sans-serif;color:#000;letter-spacing:-.02em}
+.sb.dk{color:#fff}
+.sb svg{height:3.5cqw;width:auto;display:block}
+.sb .ic{display:flex;gap:1.4cqw;align-items:center}
+.di{position:absolute;top:3cqw;left:50%;width:30cqw;height:8.8cqw;margin-left:-15cqw;background:#000;border-radius:99px;z-index:2;box-shadow:inset 0 0 0 .3cqw #111}
+.di::after{content:"";position:absolute;right:3.2cqw;top:50%;width:3.2cqw;height:3.2cqw;margin-top:-1.6cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3a55,#05070c 60%)}
+.sc::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,0) 28%);pointer-events:none;z-index:3}
+.hb{position:absolute;bottom:1.6%;left:50%;width:36%;height:.55%;margin-left:-18%;border-radius:99px;background:rgba(0,0,0,.8);z-index:3}
+.hb.dk{background:rgba(255,255,255,.85)}
+
+/* vitrin */
+.show{text-align:center;overflow:hidden;padding-bottom:0}
+.show .lede{margin:18px auto 0}
+.trio{position:relative;height:clamp(430px,58vw,720px);margin-top:56px}
+.trio{--w:clamp(150px,22vw,300px)}
+.trio{perspective:1600px}.trio .pos{position:absolute;bottom:-16%;width:var(--w)}
+.t1{left:calc(50% - var(--w)/2);z-index:2}.trio .pos .ph{width:100%}
+.t0{left:calc(50% - var(--w)*1.08)}.t0 .ph{transform:rotateY(calc(var(--p,1)*26deg)) rotate(calc(var(--p,1)*-3deg)) scale(calc(1 - var(--p,1)*.1));transform-origin:right bottom}
+.t2{left:calc(50% + var(--w)*.08)}.t2 .ph{transform:rotateY(calc(var(--p,1)*-26deg)) rotate(calc(var(--p,1)*3deg)) scale(calc(1 - var(--p,1)*.1));transform-origin:left bottom}
+.glow{position:absolute;left:50%;bottom:0;width:70%;height:70%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(236,72,153,.35),transparent);pointer-events:none}
+
+/* güven */
+.trust{border-block:1px solid var(--line);padding:30px max(5vw,16px);background:var(--card)}
+.trust .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.trust div{font-size:14px;color:var(--mut)}
+.trust strong{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+@media(max-width:860px){.trust .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.mq{overflow:hidden;background:var(--esp);color:#FBCFE8;padding:16px 0;font-weight:700;font-size:18px;white-space:nowrap}
+.mqt{display:inline-flex;gap:44px;animation:mq 45s linear infinite;padding-left:44px}
+.mqt span::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-left:44px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* önce sonra */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:44px}
+.sp{border-radius:26px;padding:clamp(24px,3vw,40px)}
+.sp ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px;font-size:17px}
+.sp li{display:flex;gap:12px}
+.old{background:var(--chip)}.old li::before{content:"✕";color:#B4432F;font-weight:800}
+.new{background:var(--esp);color:#F8EEF2;position:relative;overflow:hidden}
+.new::after{content:"";position:absolute;right:-30%;top:-40%;width:80%;height:120%;background:radial-gradient(closest-side,rgba(236,72,153,.35),transparent)}
+.new li::before{content:"✓";color:#F9A8D4;font-weight:800}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:48px}
+.b{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:10px;overflow:hidden;position:relative}
+.b p{color:var(--mut)}
+.w4{grid-column:span 4}.w2{grid-column:span 2}.w3{grid-column:span 3}
+.b.dk{background:var(--esp);color:#F8EEF2;border:0}.b.dk p{color:#BFA3B0}
+.b.gd{background:var(--gold);color:#fff;border:0}.b.gd p{color:#FFE4EF}
+.viz{margin-top:auto;padding-top:16px}
+.bars{display:flex;align-items:flex-end;gap:7px;height:120px}
+.bars div{flex:1;border-radius:7px 7px 3px 3px;background:#F5D6E3}
+.bars div:last-child{background:var(--gold)}
+.cd{display:flex;gap:10px;flex-wrap:wrap}
+.cd div{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 16px;font-size:13px;color:#E6D0DA}
+.cd b{display:block;font-size:30px;line-height:1.1;color:#F9A8D4}
+.tl{display:grid;gap:8px}
+.tl div{display:flex;justify-content:space-between;gap:10px;background:var(--chip);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+.tl span{color:var(--mut);font-weight:500}
+.crop{margin:6px -26px -26px;height:220px;overflow:hidden;position:relative}
+.crop .ph{width:62%;margin:0 auto;transform:translateY(8%)}
+@media(max-width:900px){.w4,.w2,.w3{grid-column:span 6}}
+
+/* fotoğraf bandı */
+.pband{position:relative;height:min(88vh,780px);overflow:hidden;color:#fff;background:#12050B}
+.pband img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover}
+.pband::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,5,11,.85),rgba(18,5,11,0) 60%)}
+.pcap{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(32px,6vw,80px);z-index:1}
+.pcap h2{font-size:clamp(40px,7vw,96px)}
+.pcap p{font-size:clamp(17px,1.8vw,22px);color:#F1E2E8;margin-top:12px;max-width:44ch}
+
+/* bir gün */
+.day{background:var(--esp);color:#F8EEF2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:110px;padding-bottom:40px}
+.day .lede{color:#BFA3B0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid #3D2130;background:transparent;color:#F8EEF2;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:transparent}
+.tp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:center;transition:opacity .35s}
+.dim{height:clamp(200px,36vh,420px);border-radius:22px;overflow:hidden;margin-bottom:22px}
+.dim img{width:100%;height:100%;object-fit:cover}
+.tp h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:12px}
+.tp p{color:#D9C0CB;font-size:17px;max-width:52ch}
+.tp .ph{width:min(280px,calc(60vh * .476));margin-inline:auto}
+.prog{display:flex;gap:6px;margin-top:22px}
+.prog i{flex:1;height:4px;border-radius:4px;background:#3D2130}
+.prog i.on{background:var(--acc)}
+@media(max-width:820px){.tp{grid-template-columns:minmax(0,1fr)}.tp .ph{width:62%}.day{padding-top:clamp(56px,8vw,120px)}}
+
+/* işletmeler */
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.k{border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.kim{aspect-ratio:4/3;overflow:hidden}
+.kim img{width:100%;height:120%;object-fit:cover}
+.kt{padding:22px 24px 26px}
+.kt p{color:var(--mut);margin-top:6px}
+@media(max-width:760px){.kinds{grid-template-columns:minmax(0,1fr)}}
+
+/* her yerde */
+.dual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:44px}
+.dc{border-radius:26px;padding:clamp(24px,3vw,40px);background:var(--card);border:1px solid var(--line)}
+.dc p{color:var(--mut);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{background:var(--chip);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.dc ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.dc li{display:flex;gap:10px}.dc li::before{content:"✓";color:var(--acc);font-weight:800}
+@media(max-width:760px){.dual{grid-template-columns:minmax(0,1fr)}}
+
+
+/* fiyat */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.pl{border:1px solid var(--line);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:14px;background:var(--card)}
+.pl.pop{background:var(--esp);color:#F8EEF2;border:0;box-shadow:0 30px 60px -30px rgba(190,24,93,.8)}
+.pl.pop ul{color:#D9C0CB}
+.pr{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.pr small{font-size:15px;font-weight:500;opacity:.7}
+.pl ul{margin:0;padding-left:18px;color:var(--mut);display:grid;gap:7px}
+.pl .btn{margin-top:auto}
+.tag{align-self:flex-start;background:var(--gold);color:#fff;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700}
+.sm{font-size:14px;color:var(--mut);margin-top:18px;max-width:80ch}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px)}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--acc)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin-top:10px}
+@media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}}
+
+.final{position:relative;overflow:hidden;color:#fff;text-align:center;background:#12050B;padding-block:clamp(90px,12vw,170px)}
+.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.final::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(18,5,11,.35),rgba(18,5,11,.85))}
+.final .in{position:relative;z-index:1}
+.final h2{max-width:18ch;margin:0 auto}
+.final p{color:#F1E2E8;margin:18px auto 34px;font-size:19px}
+.final .cta{justify-content:center;margin:0}
+
+footer{background:#0E0408;color:#BFA3B0;font-size:15px}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
+footer h4{color:#fff;margin:0 0 12px;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.fb{border-top:1px solid #2C141F;margin-top:44px;padding-top:22px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.iyz{height:26px;width:auto;opacity:.9}
+@media(max-width:760px){.fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fg>div:first-child{grid-column:1/-1}}
+@media(max-width:700px){
+.hero{display:block;min-height:0;padding:0}
+.hbg{position:relative;inset:auto;aspect-ratio:1/1.02;overflow:hidden}
+.hbg img{height:112%;object-position:56% 70%}
+.hbg::after{background:linear-gradient(180deg,rgba(18,5,11,.6) 0%,rgba(18,5,11,0) 28%,rgba(18,5,11,0) 62%,#12050B 100%)}
+.hero .in{padding:0 max(5vw,16px) 52px;margin-top:-56px;position:relative}
+.hero h1{font-size:clamp(40px,11vw,52px)}
+.cue{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/v2/f/figtree-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/v2/f/figtree.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.lang{min-height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:inherit;font:inherit;font-size:14px;padding:0 8px;cursor:pointer}
+header.nav.sol .lang{border-color:var(--line);background:var(--card)}
+.lang option{color:#1F0A14}
+.nr .lg2{text-decoration:none;font-weight:600}
+@media(max-width:700px){.nr .lg2{display:none}.lang{max-width:96px}}
+.logo img{box-shadow:0 4px 14px -4px rgba(190,24,93,.7)}
+footer[data-altlik-eski]{display:none}
+/* bento: dertler */
+.b .q{font-size:15px;font-style:italic;line-height:1.45;color:var(--mut);padding-left:12px;border-left:3px solid var(--acc)}
+.b.dk .q,.b.gd .q{color:inherit;opacity:.8;border-color:rgba(255,255,255,.45)}
+.b .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--chip);color:var(--pri)}
+.b.dk .ic,.b.gd .ic{background:rgba(255,255,255,.12);color:#fff}
+.doc{background:#fff;color:#1F0A14;border-radius:14px;padding:16px 18px;display:grid;gap:8px;max-width:420px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);transform:rotate(-1.5deg)}
+.doc b{font-size:13px;letter-spacing:.02em}
+.doc i{display:block;height:7px;border-radius:4px;background:#F3E4EA}
+.doc i:nth-child(3){width:82%}.doc i:nth-child(4){width:64%}
+.doc .sg{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:1px solid #EEDCE4;padding-top:8px;font-size:12px;color:#6B5560}
+.doc svg{width:120px;height:38px;color:#BE185D}
+.big{font-size:clamp(34px,4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.big small{display:block;font-size:13px;font-weight:600;opacity:.8;letter-spacing:0;margin-bottom:6px}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.chs span{border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;background:var(--chip)}
+.chs span:nth-child(1){background:#E0F2FE;color:#075985}.chs span:nth-child(2){background:#D1FAE5;color:#065F46}.chs span:nth-child(3){background:#FEF3C7;color:#92400E}.chs span:nth-child(4){background:#EDE9FE;color:#5B21B6}.chs span:nth-child(5){background:#F1F5F9;color:#334155}
+.tl span.f{color:var(--pri);font-weight:700}
+/* sektörler + adımlar */
+.secs{margin-top:44px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.secs p{color:var(--mut);margin-top:10px}
+.secs .chips{margin-top:0}
+@media(max-width:760px){.secs{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.stp{border-radius:22px;padding:24px;background:var(--card);border:1px solid var(--line)}
+.stp em{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;font-style:normal;font-weight:800;margin-bottom:14px}
+.stp p{color:var(--mut);margin-top:6px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.pl .tag{margin-bottom:-4px}
+.nr .btn{white-space:nowrap}
+@media(max-width:700px){.nr{gap:8px}.nr .btn{padding:0 14px;min-height:40px;font-size:15px}.logo{font-size:21px}}
+@media(max-width:360px){.lang{max-width:78px}}
+
+/* Paket ekleri */
+.doc .rw{display:flex;justify-content:space-between;gap:12px;font-size:14px;border-top:1px solid #EEDCE4;padding-top:7px}
+.doc .rw span{color:#6B5560}.doc .rw b{font-size:14px;text-align:right}
+.doc .rw:first-of-type{border-top:0}
+.wa{display:flex;gap:10px;align-items:flex-start;max-width:360px}
+.wa .wi{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center}
+.wa p{margin:0;background:#E7FBD9;color:#14261A;border-radius:4px 16px 16px 16px;padding:10px 14px;font-size:14px;line-height:1.45;box-shadow:0 10px 24px -14px rgba(0,0,0,.45)}
+.b.w3 .tl span.f{color:var(--pri)}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="in">
+  <a class="logo" href="./"><img src="assets/icon-192.png" alt="">Paket</a>
+  <div class="links"><a href="#ozellikler" data-t="nF"></a><a href="#sayfa" data-t="nP"></a><a href="#planlar" data-t="nPl"></a><a href="#sss" data-t="nQ"></a><a href="/blog">Blog</a></div>
+  <div class="nr"><select class="lang" id="lang" aria-label="Dil"></select><button class="btn inst" type="button" data-install></button><a class="lg2 btn-login" href="giris.html" data-t="login"></a><a class="btn pri" href="kayit.html" data-t="signup"></a></div>
+</div></header>
+
+<main>
+<header class="hero band">
+  <div class="hbg"><picture><source media="(max-width:700px)" srcset="assets/v2/p/hero-m.webp"><img src="assets/v2/p/hero.webp" alt="" fetchpriority="high"></picture></div>
+  <div class="in"><div class="hc">
+    <span class="pill" data-n="pill"></span>
+    <h1><span data-n="h1a"></span> <span class="gt" data-n="h1b"></span></h1>
+    <p class="lede" data-n="lead"></p>
+    <div class="cta"><a class="btn pri" href="kayit.html" data-t="cta1"></a><a class="btn ghost" id="appstore" href="https://apps.apple.com/app/id6831117417" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span data-t="cta2"></span></a></div>
+    <p class="hn" data-t="note"></p>
+  </div></div>
+  <div class="cue" aria-hidden="true"></div>
+</header>
+
+<section class="band show"><div class="in">
+  <h2 data-n="showH"></h2>
+  <p class="lede" data-n="showP"></p>
+  <div class="trio"><div class="glow"></div>
+    <div class="pos t0" data-s="siparis"></div>
+    <div class="pos t1" data-s="ozet"></div>
+    <div class="pos t2" data-s="pub"></div>
+  </div>
+</div></section>
+
+<section class="trust"><div class="in" id="trust"></div></section>
+<div class="mq" aria-hidden="true"><div class="mqt" id="mqt"></div></div>
+
+<section class="band"><div class="in">
+  <h2 data-t="fH"></h2>
+  <p class="lede" style="margin-top:16px" data-t="fP"></p>
+  <div class="split">
+    <div class="sp old"><h3 data-n="oldT"></h3><ul id="old"></ul></div>
+    <div class="sp new"><h3 data-n="newT"></h3><ul id="nw"></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="ozellikler" style="padding-top:0"><div class="in">
+  <h2 data-n="bH"></h2>
+  <div class="bento" id="bento"></div>
+  <p class="sm" data-n="smp"></p>
+</div></section>
+
+<section class="pband"><img src="assets/v2/p/band.webp" alt="" loading="lazy"><div class="pcap"><h2 data-n="bandH"></h2><p data-n="bandP"></p></div></section>
+
+<section class="band day" id="gun"><div class="in" style="width:100%">
+  <h2 data-n="dH"></h2>
+  <p class="lede" style="margin-top:14px" data-n="dP"></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tp" id="tp"></div>
+  <div class="prog" id="prog"></div>
+</div></section>
+
+<section class="band" id="isletme"><div class="in">
+  <h2 data-n="kH"></h2>
+  <div class="kinds" id="kinds"></div>
+  <div class="secs"><div><h3 data-t="sH"></h3><p data-t="sP"></p></div><div class="chips" id="sectors"></div></div>
+</div></section>
+
+<section class="band" id="sayfa" style="background:var(--chip)"><div class="in">
+  <h2 data-n="dualH"></h2>
+  <div class="dual">
+    <div class="dc"><h3 data-t="pH"></h3><p data-t="pP"></p><ul id="plist"></ul></div>
+    <div class="dc"><h3 data-t="bH"></h3><p data-t="bP"></p><ul id="blist"></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="basla"><div class="in">
+  <h2 data-t="hH"></h2>
+  <p class="lede" style="margin-top:16px" data-t="hP"></p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="planlar" style="padding-top:0"><div class="in">
+  <h2 data-t="plH"></h2>
+  <p class="lede" style="margin-top:16px" data-t="plP"></p>
+  <div class="plans" id="plans"></div>
+  <p class="sm" data-t="plN"></p>
+</div></section>
+
+<section class="band" id="sss" style="background:var(--chip)"><div class="in faq">
+  <div><h2 data-t="qH"></h2></div>
+  <div id="faq"></div>
+</div></section>
+
+<section class="final band"><img src="assets/v2/p/final.webp" alt="" loading="lazy"><div class="in">
+  <h2 data-t="eH"></h2>
+  <p data-t="eP"></p>
+  <div class="cta"><a class="btn pri" href="kayit.html" data-t="cta1"></a></div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <div class="fco"><b>Paket</b> · <span data-t="fDev"></span> <a href="https://www.bmusoft.com" target="_blank" rel="noopener">BMUsoft</a><br><span>Yeditepe Mah. 85060 Nolu Sok. No:14/A Şahinbey / Gaziantep</span><br><a href="tel:+908503035226">0 850 303 5226</a> · <a href="mailto:info@paketapp.com.tr">info@paketapp.com.tr</a></div>
+  <div class="fapps"><a class="btn sm" href="https://apps.apple.com/app/id6831117417" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span data-t="fIos"></span></a><a class="btn sm" href="/app/" data-install><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10 10 0 0 0 1 18h22a10 10 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg><span data-t="fAnd"></span></a></div>
+  <nav id="legal"></nav>
+  <div class="fpay"><p id="fpayt"></p><img class="iyzc" src="assets/iyzico/logo_band_colored.svg" alt="iyzico ile öde · Mastercard · Visa · Troy" width="300" height="22"><img class="iyzw" src="assets/iyzico/logo_band_white.svg" alt="" width="300" height="22" aria-hidden="true"></div>
+</div></footer>
+
+
+<script src="assets/v2/n.js?v=1"></script>
+<script>
+const IC = {
+  hanger: 'M12 7.5a2 2 0 1 1 2-2c0 1.2-2 1.6-2 3V9M12 9 2.6 16.4A1.4 1.4 0 0 0 3.5 19h17a1.4 1.4 0 0 0 .9-2.6z', cal: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
+  file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5', cash: 'M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  cloud: 'M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.3 12.6 3.5 3.5 0 0 0 5.5 19z', globe: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20',
+  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z', alert: 'M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01', tag: 'M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01', users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+  clip: 'M9 4h6v3H9zM8 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M8 12h8M8 16h5', chat: 'M3 21l1.6-4.6A8.5 8.5 0 1 1 7.7 19.4zM8 11h.01M12 11h.01M16 11h.01', box: 'M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8'};
+const ic = n => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+const T = {
+tr: {nF: 'Özellikler', nP: 'Müşteri sayfası', nPl: 'Planlar', nQ: 'SSS', login: 'Giriş yap', signup: 'Kayıt ol',
+  pill: "Sipariş üzerine çalışan işletmeler için", h1: "Siparişleri deftere değil, Paket’e yaz.", lead: "Pasta, butik tatlı, el yapımı takı, terzi, çiçekçi… Siparişi seçenekleriyle al, kaporayı yaz, imalata gönder, hazır olunca müşteriye WhatsApp’tan tek dokunuşla haber ver.",
+  cta1: 'Ücretsiz başla', cta2: 'App Store’dan indir', note: 'Hesapsız da kullanılabilir: iPhone uygulaması internet olmadan çalışır. Online plan ile web, personel ve diğer cihazlarla eşitlenir.',
+  fH: "Sipariş alan herkesin bildiği dertler", fP: "Ve Paket’te nasıl çözüldüğü.",
+  feats: [["clip", "“Müşteri ne istemişti? Yazı neydi, kaç kişilikti?”", "Seçenekleriyle sipariş", "Her ürün türünün kendi alanları var: kg, kişi sayısı, aroma, renk, üzerine yazı, örnek resim. Resmin üstüne çizip not alırsın; hiçbir ayrıntı kaybolmaz."], ["cal", "“Cumartesi kaç sipariş var, yetişir mi?”", "Teslim takvimi ve gün yükü", "Siparişler teslim gününe göre sıralanır; takvimde her günün yükü görünür. Bugün ve yarın teslim edilecekler Özet’te öne çıkar."], ["cash", "“Kapora alınmış mıydı, kalan ne kadar?”", "Kapora ve kalan takibi", "Her siparişin kaporası, ödemeleri ve kalanı ayrı tutulur. Tahmini fiyat teslimde gerçek miktarla netleşir; müşterinin borcu ve tüm hareketleri tek ekranda."], ["users", "“Usta hangi siparişe başladı, iki kişi aynı pastayı yapmasın.”", "İmalat ekranı ve personel", "İmalat siparişleri teslim saatine göre görür, “İmalata aldım” der; kartta kimin aldığı yazar. Hazır olunca yönetici ve kasaya bildirim gider."], ["chat", "“Siparişiniz hazır diye tek tek mesaj yazıyorum.”", "Tek dokunuşla WhatsApp", "“Sipariş alındı” ve “Siparişiniz hazır” mesajları sipariş bilgileri, kalan ödeme ve teslim yeriyle hazır gelir. Fiş ve sipariş belgesi PNG/PDF olarak paylaşılır."], ["box", "“Vitrindeki kurabiye bitti mi, una ne kadar borcumuz var?”", "Stok, kasa ve tedarikçi", "Hazır ürünlerde stok ve hızlı satış; tedarikçiden peşin ya da veresiye alım; kasada gelir, gider, tahsilat ve ödeme. Ay sonunda net kâr hazır."]],
+  sH: 'Sektörüne göre ürün türleri hazır', sP: 'Sektörünü seç; ürün türleri, seçenek alanları ve örnek ürünler hazır gelsin. İstediğin gibi değiştir.',
+  sectors: ['Pasta ve tatlı', 'Kurabiye ve butik tatlı', 'Yemek ve catering', 'Terzi ve tekstil', 'Takı ve aksesuar', 'Ev, dekor ve hediyelik', 'Baskı ve kırtasiye', 'Çiçek ve organizasyon', 'Bebek ve çocuk', 'Mum ve sabun', 'Tamir ve hizmet', '…ve daha fazlası'],
+  pH: 'Müşterilerin sipariş versin', pP: 'paketapp.com.tr/isletme-adin adresinde kendi sipariş sayfan. Müşterin ürünü seçip kişiselleştirir ya da aklındakini yazıp örnek fotoğraf ekler; sen onaylayınca sipariş olur.',
+  plist: ['Kişiye özel ürünler: seçenekler, miktar, en erken teslim günü', 'Hazır ürünler stokla; bitince “Tükendi”', '“Kendi siparişini oluştur”: açıklama, örnek fotoğraf, bütçe', 'Telefon zorunlu; onaylamadan sipariş olmaz', 'Logona uygun sayfa rengi, WhatsApp ve yol tarifi', 'Yeni talepte yönetici ve kasaya bildirim'],
+  bH: 'İşletmenin bütün hesabı', bP: 'Siparişlerini, satışlarını, alımlarını ve giderlerini aynı yerde gör.', blist: ['Kasa: gelir, gider, tahsilat, ödeme', 'Hızlı satış ve stok', 'Tedarikçi alımı: peşin ya da veresiye', 'Ciro, kâr ve rapor PDF’i'],
+  hH: 'Nasıl başlarsın?', hP: 'Birkaç dakikada hazır.', steps: [['Sektörünü seç', 'Örnek verilerle ya da boş başla; ürün türleri hazır gelir.'], ['Ürünlerini ekle', 'Fotoğraf, fiyat, birim, hazırlık süresi; hazır ürünlerde stok.'], ['İlk siparişi al', 'Müşteriyi seç, seçenekleri doldur, kaporayı yaz, fişi WhatsApp’tan gönder.']],
+  plH: 'Planlar', plP: 'Aylık ya da yıllık; istediğin zaman değiştir. Ödeme App Store üzerinden alınır.',
+  plans: [['Ücretsiz', '0', '', ['Telefonda 20 sipariş', 'Online hesapta 20 sipariş', 'Tüm temel özellikler']], ['Pro', '99 ₺', '/ay', ['Yalnız iPhone uygulamasında, hesapsız', 'Sınırsız sipariş', 'Otomatik iCloud yedeği', 'Logo, rapor PDF’i']], ['Online', '449 ₺', '/ay', ['Sınırsız sipariş, logo, rapor PDF’i', 'Web ve çoklu cihaz, veriler sunucuda', 'Müşteri sayfası ve sipariş talepleri', 'Müşteriye sipariş takip bağlantısı']], ['Online+', '899 ₺', '/ay', ['Online’daki her şey', 'Ekibin: 10 personele kadar satış/kasa ve imalat', 'İmalat ekranı, soru-cevap ve hazır bildirimleri', 'Rolüne göre gizlilik: imalat fiyatı, satış maliyeti görmez', 'Öncelikli destek']]],
+  plN: 'Yıllık planlar: Pro 990 ₺, Online 4.499 ₺, Online+ 8.999 ₺ (yaklaşık 2 ay ücretsiz). Fiyatlara KDV dahildir.',
+  qH: 'Sık sorulan sorular', faq: [['İnternet olmadan çalışır mı?', 'Evet. iPhone uygulaması tamamen çevrimdışı çalışır. Online planda internet gelince kayıtlar kendiliğinden eşitlenir.'], ['Verilerim nerede saklanıyor?', 'Ücretsiz ve Pro’da yalnızca telefonunda ve seçtiğin yedek klasöründe. Online’da Türkiye’deki sunucumuzda, hesabına bağlı ve şifreli bağlantıyla.'], ['Müşteri sayfasından gelen sipariş hemen imalata gider mi?', 'Hayır. Önce “Sipariş talebi” olur; fiyatı, tarihi ve kaporayı kontrol edip onayladığında siparişe döner ve imalata bildirim gider.'], ['Personel ne görür?', 'Satış/kasa siparişleri ve kasayı, imalat yalnız yapılacak işleri görür; maliyet ve kâr yalnız yöneticide. Personel kullanıcı adı ve PIN ile girer.'], ['Aboneliği nasıl iptal ederim?', 'App Store › hesabın › Abonelikler bölümünden. Dönem sonuna kadar plan açık kalır, kayıtların silinmez.'], ['Android sürümü var mı?', 'Şimdilik iPhone ve web (bilgisayar, tablet, Android tarayıcı) var. Android’de web uygulamasını ana ekrana ekleyebilirsin.']],
+  eH: "Cumartesi kaç pasta var? Paket’e sor.", eP: 'Kayıt bir dakika sürer. Kredi kartı gerekmez.', fDev: 'Geliştirici:', fIos: 'iPhone uygulaması', fAnd: 'Android: ana ekrana ekle',
+  legal: [['yasal.html#tr-sozlesme', 'Kullanıcı Sözleşmesi'], ['yasal.html#tr-kvkk', 'KVKK Aydınlatma Metni'], ['gizlilik.html#tr-privacy', 'Gizlilik Politikası'], ['gizlilik.html#tr-terms', 'Kullanım Koşulları'], ['yasal.html#tr-cerez', 'Çerez Politikası'], ['yasal.html#tr-veri', 'Veri İşleme Sözleşmesi'], ['yasal.html#tr-onbilgi', 'Ön Bilgilendirme Formu'], ['yasal.html#tr-mesafeli', 'Mesafeli Satış Sözleşmesi'], ['yasal.html#tr-iade', 'İptal ve İade Koşulları'], ['yasal.html#tr-basvuru', 'Başvuru ve iletişim']]},
+en: {nF: 'Features', nP: 'Customer page', nPl: 'Plans', nQ: 'FAQ', login: 'Sign in', signup: 'Sign up',
+  pill: "For made-to-order businesses", h1: "Take orders in Paket, not in a notebook.", lead: "Cakes, bakes, handmade jewellery, tailoring, flowers… Take the order with all its options, log the deposit, send it to production and tell the customer it’s ready on WhatsApp with one tap.",
+  cta1: 'Start free', cta2: 'Download on the App Store', note: 'Works without an account: the iPhone app runs offline. With the Online plan it syncs with the web, your staff and other devices.',
+  fH: "Problems everyone who takes orders knows", fP: "And how Paket solves them.",
+  feats: [["clip", "“What did the customer want? What was the message, how many people?”", "Orders with options", "Each product type has its own fields: weight, servings, flavour, colour, message, reference photo. Draw and write notes on the photo; no detail gets lost."], ["cal", "“How many orders on Saturday? Can we make it?”", "Delivery calendar and daily load", "Orders are sorted by due date and the calendar shows each day’s load. Today’s and tomorrow’s deliveries stand out on the Summary."], ["cash", "“Did we take a deposit? What’s left to pay?”", "Deposits and balances", "Every order’s deposit, payments and balance are tracked. Estimated prices are finalised with the real quantity at delivery; each customer’s balance and history on one screen."], ["users", "“Who started which order? Two people mustn’t bake the same cake.”", "Production screen and staff", "Production sees orders by due time and taps “I’m on it”; the card shows who took it. When it’s ready, the manager and front desk get notified."], ["chat", "“I’m typing ‘your order is ready’ one by one.”", "One-tap WhatsApp", "“Order received” and “Your order is ready” messages come prefilled with the order details, balance and pickup info. Receipts and order sheets share as PNG/PDF."], ["box", "“Are the display cookies sold out? How much do we owe the supplier?”", "Stock, till and suppliers", "Stock and quick sales for ready products; cash or credit purchases from suppliers; income, expenses, payments in the till. Net profit ready at month end."]],
+  sH: 'Product types ready for your trade', sP: 'Pick your trade; product types, option fields and sample products come ready. Change anything you like.',
+  sectors: ['Cakes and desserts', 'Cookies and treats', 'Food and catering', 'Tailoring and textiles', 'Jewellery and accessories', 'Home, décor and gifts', 'Print and stationery', 'Flowers and events', 'Baby and kids', 'Candles and soap', 'Repairs and services', '…and more'],
+  pH: 'Let customers order', pP: 'Your own order page at paketapp.com.tr/your-business. Customers personalise a product or describe their idea with a sample photo; it becomes an order once you approve.',
+  plist: ['Made-to-order products: options, quantity, earliest date', 'Ready products with stock; “Sold out” when gone', '“Create your own order”: description, photo, budget', 'Phone required; nothing becomes an order without approval', 'Page colour to match your logo, WhatsApp and directions', 'Manager and front desk notified on new requests'],
+  bH: 'Your whole business in one place', bP: 'Orders, sales, purchases and expenses together.', blist: ['Till: income, expenses, payments in and out', 'Quick sales and stock', 'Supplier purchases: cash or credit', 'Revenue, profit and PDF reports'],
+  hH: 'How to start', hP: 'Ready in minutes.', steps: [['Pick your trade', 'Start with sample data or empty; product types come ready.'], ['Add your products', 'Photo, price, unit, preparation time; stock for ready products.'], ['Take your first order', 'Pick the customer, fill in the options, log the deposit, send the slip on WhatsApp.']],
+  plH: 'Plans', plP: 'Monthly or yearly; change anytime. Payment through the App Store.',
+  plans: [['Free', '0', '', ['20 orders on your phone', '20 orders with an Online account', 'All core features']], ['Pro', '€4.99', '/mo', ['iPhone app only, no account', 'Unlimited orders', 'Automatic iCloud backup', 'Logo, report PDF']], ['Online', '€12.99', '/mo', ['Unlimited orders, logo, report PDF', 'Web and multiple devices, data on the server', 'Customer page and order requests', 'Order tracking link for customers']], ['Online+', '€24.99', '/mo', ['Everything in Online', 'Your team: up to 10 staff for front desk and production', 'Production screen, questions and ready alerts', 'Role-based privacy: production can’t see prices, sales can’t see costs', 'Priority support']]],
+  plN: 'Yearly: Pro €39.99, Online €129.99, Online+ €249.99 (up to a third less than monthly). Prices in your local App Store currency; VAT included.',
+  qH: 'Frequently asked questions', faq: [['Does it work offline?', 'Yes. The iPhone app works fully offline. On the Online plan your records sync automatically when you’re back online.'], ['Where is my data stored?', 'On Free and Pro, only on your phone and in the backup folder you choose. On Online, on our server, linked to your account over an encrypted connection.'], ['Do orders from the customer page go straight to production?', 'No. They arrive as order requests; once you check price, date and deposit and approve, they become orders and production is notified.'], ['What does my staff see?', 'Front desk sees orders and the till, production only sees the jobs to make; cost and profit stay with the manager. Staff sign in with a username and PIN.'], ['How do I cancel?', 'App Store › your account › Subscriptions. The plan stays active until the period ends and your records are kept.'], ['Is there an Android version?', 'For now there’s iPhone and the web (computer, tablet, Android browser). On Android you can add the web app to your home screen.']],
+  eH: "How many cakes on Saturday? Ask Paket.", eP: 'Signing up takes a minute. No credit card needed.', fDev: 'Developer:', fIos: 'iPhone app', fAnd: 'Android: add to home screen',
+  legal: [['yasal.html#en-sozlesme', 'User Agreement'], ['yasal.html#en-kvkk', 'Privacy Notice (KVKK/GDPR)'], ['gizlilik.html#en-privacy', 'Privacy Policy'], ['gizlilik.html#en-terms', 'Terms of Use'], ['yasal.html#en-cerez', 'Cookie Policy'], ['yasal.html#en-veri', 'Data Processing Agreement'], ['yasal.html#en-onbilgi', 'Pre-contract Information'], ['yasal.html#en-mesafeli', 'Distance Sales Agreement'], ['yasal.html#en-iade', 'Cancellation & Refunds'], ['yasal.html#en-basvuru', 'Requests & contact']]},
+de: {nF: 'Funktionen', nP: 'Kundenseite', nPl: 'Preise', nQ: 'FAQ', login: 'Anmelden', signup: 'Registrieren',
+  pill: "Für Betriebe, die auf Bestellung arbeiten", h1: "Bestellungen in Paket statt im Notizbuch.", lead: "Torten, Gebäck, Schmuck, Schneiderei, Blumen… Nimm die Bestellung mit allen Optionen auf, notiere die Anzahlung, gib sie in die Produktion und melde per WhatsApp mit einem Tipp, dass sie fertig ist.",
+  cta1: 'Kostenlos starten', cta2: 'Im App Store laden', note: 'Auch ohne Konto: Die iPhone-App funktioniert offline. Mit dem Online-Plan synchronisiert sie mit Web, Team und weiteren Geräten.',
+  fH: "Probleme, die jeder kennt, der Bestellungen annimmt", fP: "Und wie Paket sie löst.",
+  feats: [["clip", "„Was wollte der Kunde? Welcher Text, für wie viele Personen?“", "Bestellungen mit Optionen", "Jede Produktart hat eigene Felder: Gewicht, Personen, Geschmack, Farbe, Text, Beispielfoto. Auf dem Foto zeichnen und Notizen machen; kein Detail geht verloren."], ["cal", "„Wie viele Bestellungen am Samstag? Schaffen wir das?“", "Lieferkalender und Tagesauslastung", "Bestellungen nach Liefertermin sortiert, der Kalender zeigt die Auslastung jedes Tages. Heutige und morgige Lieferungen stehen in der Übersicht oben."], ["cash", "„Gab es eine Anzahlung? Was ist noch offen?“", "Anzahlung und Restbetrag", "Anzahlung, Zahlungen und Restbetrag jeder Bestellung werden geführt. Geschätzte Preise werden bei der Lieferung mit der echten Menge festgelegt; Kundenkonto und Verlauf auf einem Bildschirm."], ["users", "„Wer hat welche Bestellung angefangen? Nicht zwei Leute an derselben Torte.“", "Produktion und Team", "Die Produktion sieht Aufträge nach Lieferzeit und tippt „Übernommen“; auf der Karte steht, wer dran ist. Ist sie fertig, werden Leitung und Verkauf benachrichtigt."], ["chat", "„Ich schreibe jedem einzeln, dass die Bestellung fertig ist.“", "WhatsApp mit einem Tipp", "„Bestellung erhalten“ und „Ihre Bestellung ist fertig“ kommen vorausgefüllt mit Details, Restbetrag und Abholort. Belege als PNG/PDF teilen."], ["box", "„Sind die Kekse aus? Wie viel schulden wir dem Lieferanten?“", "Lager, Kasse und Lieferanten", "Bestand und Schnellverkauf für fertige Produkte; Einkauf bar oder auf Rechnung; Einnahmen, Ausgaben und Zahlungen in der Kasse. Monatsgewinn auf einen Blick."]],
+  sH: 'Produktarten für deine Branche', sP: 'Branche wählen; Produktarten, Optionsfelder und Beispielprodukte sind fertig. Alles änderbar.',
+  sectors: ['Torten und Desserts', 'Kekse und Gebäck', 'Essen und Catering', 'Schneiderei und Textil', 'Schmuck und Accessoires', 'Wohnen, Deko und Geschenke', 'Druck und Papeterie', 'Blumen und Events', 'Baby und Kind', 'Kerzen und Seife', 'Reparatur und Service', '…und mehr'],
+  pH: 'Kunden bestellen selbst', pP: 'Deine eigene Bestellseite unter paketapp.com.tr/dein-betrieb. Kunden gestalten ein Produkt oder beschreiben ihre Idee mit Beispielfoto; nach deiner Bestätigung wird es zur Bestellung.',
+  plist: ['Produkte auf Bestellung: Optionen, Menge, frühester Termin', 'Fertige Produkte mit Bestand; „Ausverkauft“ wenn leer', '„Eigene Bestellung“: Beschreibung, Foto, Budget', 'Telefon Pflicht; ohne Bestätigung keine Bestellung', 'Seitenfarbe passend zum Logo, WhatsApp und Route', 'Benachrichtigung bei neuen Anfragen'],
+  bH: 'Das ganze Geschäft an einem Ort', bP: 'Bestellungen, Verkäufe, Einkäufe und Ausgaben zusammen.', blist: ['Kasse: Einnahmen, Ausgaben, Zahlungen', 'Schnellverkauf und Lager', 'Lieferanten: bar oder auf Rechnung', 'Umsatz, Gewinn und PDF-Berichte'],
+  hH: 'So startest du', hP: 'In wenigen Minuten bereit.', steps: [['Branche wählen', 'Mit Beispieldaten oder leer starten; Produktarten sind fertig.'], ['Produkte anlegen', 'Foto, Preis, Einheit, Vorlaufzeit; Bestand für fertige Produkte.'], ['Erste Bestellung', 'Kunde wählen, Optionen ausfüllen, Anzahlung notieren, Beleg per WhatsApp senden.']],
+  plH: 'Preise', plP: 'Monatlich oder jährlich; jederzeit wechseln. Zahlung über den App Store.',
+  plans: [['Kostenlos', '0', '', ['20 Bestellungen auf dem Telefon', '20 Bestellungen mit Online-Konto', 'Alle Grundfunktionen']], ['Pro', '4,99 €', '/Monat', ['Nur in der iPhone-App, ohne Konto', 'Unbegrenzte Bestellungen', 'Automatisches iCloud-Backup', 'Logo, PDF-Bericht']], ['Online', '12,99 €', '/Monat', ['Unbegrenzte Bestellungen, Logo, PDF-Bericht', 'Web und mehrere Geräte, Daten auf dem Server', 'Kundenseite und Bestellanfragen', 'Bestellverfolgung per Link für Kunden']], ['Online+', '24,99 €', '/Monat', ['Alles aus Online', 'Ihr Team: bis zu 10 Personen für Verkauf und Produktion', 'Produktionsansicht, Rückfragen und Fertig-Meldungen', 'Rollenbasiert: Produktion sieht keine Preise, Verkauf keine Kosten', 'Bevorzugter Support']]],
+  plN: 'Jährlich: Pro 39,99 €, Online 129,99 €, Online+ 249,99 € (bis zu einem Drittel günstiger als monatlich). Inkl. MwSt.',
+  qH: 'Häufige Fragen', faq: [['Funktioniert es offline?', 'Ja. Die iPhone-App funktioniert komplett offline. Im Online-Plan wird automatisch synchronisiert, sobald Internet da ist.'], ['Wo werden meine Daten gespeichert?', 'Bei Kostenlos und Pro nur auf dem Telefon und im gewählten Backup-Ordner. Bei Online auf unserem Server, an dein Konto gebunden, verschlüsselt übertragen.'], ['Gehen Bestellungen von der Kundenseite direkt in die Produktion?', 'Nein. Sie kommen als Anfrage an; erst nach deiner Prüfung und Bestätigung werden sie zur Bestellung und die Produktion wird benachrichtigt.'], ['Was sieht mein Team?', 'Verkauf sieht Bestellungen und Kasse, Produktion nur die Aufträge; Kosten und Gewinn sieht nur die Leitung. Anmeldung mit Benutzername und PIN.'], ['Wie kündige ich?', 'App Store › dein Konto › Abonnements. Der Plan bleibt bis zum Periodenende aktiv, Daten bleiben erhalten.'], ['Gibt es eine Android-Version?', 'Derzeit iPhone und Web (Computer, Tablet, Android-Browser). Auf Android kannst du die Web-App zum Startbildschirm hinzufügen.']],
+  eH: "Wie viele Torten am Samstag? Frag Paket.", eP: 'Registrierung in einer Minute. Keine Kreditkarte nötig.', fDev: 'Entwickler:', fIos: 'iPhone-App', fAnd: 'Android: zum Startbildschirm',
+  legal: [['yasal.html#de-sozlesme', 'Nutzervertrag'], ['yasal.html#de-kvkk', 'Datenschutzhinweis (KVKK/DSGVO)'], ['gizlilik.html#de-privacy', 'Datenschutzerklärung'], ['gizlilik.html#de-terms', 'Nutzungsbedingungen'], ['yasal.html#de-cerez', 'Cookie-Richtlinie'], ['yasal.html#de-veri', 'Auftragsverarbeitung'], ['yasal.html#de-onbilgi', 'Vorvertragliche Informationen'], ['yasal.html#de-mesafeli', 'Fernabsatzvertrag'], ['yasal.html#de-iade', 'Kündigung & Erstattung'], ['yasal.html#de-basvuru', 'Anfragen und Kontakt']]},
+fr: {nF: 'Fonctions', nP: 'Page client', nPl: 'Formules', nQ: 'FAQ', login: 'Connexion', signup: 'Inscription',
+  pill: "Pour les artisans qui travaillent sur commande", h1: "Vos commandes dans Paket, pas dans un carnet.", lead: "Gâteaux, pâtisseries, bijoux, couture, fleurs… Prenez la commande avec toutes ses options, notez l’acompte, envoyez-la en fabrication et prévenez le client sur WhatsApp en un geste.",
+  cta1: 'Commencer gratuitement', cta2: 'Télécharger dans l’App Store', note: 'Sans compte aussi : l’app iPhone fonctionne hors ligne. Avec la formule Online, elle se synchronise avec le web, votre équipe et vos autres appareils.',
+  fH: "Les soucis de tous ceux qui prennent des commandes", fP: "Et comment Paket les règle.",
+  feats: [["clip", "« Qu’avait demandé le client ? Quel message, pour combien ? »", "Commandes avec options", "Chaque type de produit a ses champs : poids, parts, parfum, couleur, message, photo d’exemple. Dessinez et annotez la photo ; aucun détail ne se perd."], ["cal", "« Combien de commandes samedi ? On y arrive ? »", "Calendrier et charge du jour", "Les commandes sont triées par date de remise ; le calendrier montre la charge de chaque jour. Les remises du jour et du lendemain ressortent dans le Résumé."], ["cash", "« L’acompte a-t-il été pris ? Il reste combien ? »", "Acompte et reste à payer", "Acompte, paiements et reste de chaque commande suivis. Le prix estimé se finalise avec la quantité réelle ; solde et historique du client sur un écran."], ["users", "« Qui a commencé quelle commande ? Pas deux personnes sur le même gâteau. »", "Atelier et équipe", "L’atelier voit les commandes par heure de remise et touche « Je m’en occupe » ; la carte indique qui. Quand c’est prêt, le responsable et la caisse sont avertis."], ["chat", "« J’écris un à un que la commande est prête. »", "WhatsApp en un geste", "« Commande reçue » et « Votre commande est prête » arrivent pré-remplis avec détails, reste à payer et lieu de retrait. Bons et fiches en PNG/PDF."], ["box", "« Les biscuits en vitrine sont épuisés ? Combien doit-on au fournisseur ? »", "Stock, caisse et fournisseurs", "Stock et vente rapide pour les produits prêts ; achats comptant ou à crédit ; recettes, dépenses et paiements en caisse. Bénéfice du mois prêt."]],
+  sH: 'Des types de produits pour votre métier', sP: 'Choisissez votre métier ; types de produits, champs d’options et exemples sont prêts. Tout est modifiable.',
+  sectors: ['Gâteaux et desserts', 'Biscuits et douceurs', 'Traiteur', 'Couture et textile', 'Bijoux et accessoires', 'Maison, déco et cadeaux', 'Impression et papeterie', 'Fleurs et événements', 'Bébé et enfant', 'Bougies et savons', 'Réparations et services', '…et plus'],
+  pH: 'Vos clients commandent eux-mêmes', pP: 'Votre page de commande sur paketapp.com.tr/votre-boutique. Le client personnalise un produit ou décrit son idée avec une photo ; cela devient une commande après votre validation.',
+  plist: ['Produits sur commande : options, quantité, date au plus tôt', 'Produits prêts avec stock ; « Épuisé » quand il n’y en a plus', '« Créer sa commande » : description, photo, budget', 'Téléphone obligatoire ; rien sans votre validation', 'Couleur assortie au logo, WhatsApp et itinéraire', 'Notification à chaque nouvelle demande'],
+  bH: 'Toute votre activité au même endroit', bP: 'Commandes, ventes, achats et dépenses ensemble.', blist: ['Caisse : recettes, dépenses, paiements', 'Vente rapide et stock', 'Achats fournisseurs : comptant ou à crédit', 'Chiffre d’affaires, bénéfice et rapports PDF'],
+  hH: 'Pour commencer', hP: 'Prêt en quelques minutes.', steps: [['Choisissez votre métier', 'Avec exemples ou à vide ; les types de produits sont prêts.'], ['Ajoutez vos produits', 'Photo, prix, unité, délai ; stock pour les produits prêts.'], ['Première commande', 'Choisissez le client, remplissez les options, notez l’acompte, envoyez le bon sur WhatsApp.']],
+  plH: 'Formules', plP: 'Mensuelle ou annuelle ; changez quand vous voulez. Paiement via l’App Store.',
+  plans: [['Gratuit', '0', '', ['20 commandes sur le téléphone', '20 commandes avec un compte Online', 'Toutes les fonctions de base']], ['Pro', '4,99 €', '/mois', ['App iPhone uniquement, sans compte', 'Commandes illimitées', 'Sauvegarde iCloud automatique', 'Logo, rapport PDF']], ['Online', '12,99 €', '/mois', ['Commandes illimitées, logo, rapport PDF', 'Web et plusieurs appareils, données sur le serveur', 'Page client et demandes de commande', 'Lien de suivi de commande pour le client']], ['Online+', '24,99 €', '/mois', ['Tout Online', 'Votre équipe : jusqu’à 10 membres caisse et atelier', 'Écran atelier, questions et alertes « prêt »', 'Confidentialité par rôle : l’atelier ne voit pas les prix, la caisse pas les coûts', 'Support prioritaire']]],
+  plN: 'Annuel : Pro 39,99 €, Online 129,99 €, Online+ 249,99 € (jusqu’à un tiers de moins qu’au mois). TVA incluse.',
+  qH: 'Questions fréquentes', faq: [['Ça marche hors ligne ?', 'Oui. L’app iPhone fonctionne entièrement hors ligne. Avec Online, tout se synchronise au retour d’internet.'], ['Où sont mes données ?', 'En Gratuit et Pro, uniquement sur votre téléphone et dans le dossier de sauvegarde choisi. En Online, sur notre serveur, liées à votre compte, connexion chiffrée.'], ['Les commandes de la page client partent-elles directement en fabrication ?', 'Non. Elles arrivent comme demandes ; après vérification et validation, elles deviennent des commandes et l’atelier est averti.'], ['Que voit mon équipe ?', 'La caisse voit commandes et caisse, l’atelier seulement les travaux ; coûts et bénéfices restent au responsable. Connexion par nom d’utilisateur et PIN.'], ['Comment résilier ?', 'App Store › votre compte › Abonnements. La formule reste active jusqu’à la fin de la période, vos données sont conservées.'], ['Version Android ?', 'Pour l’instant iPhone et web (ordinateur, tablette, navigateur Android). Sur Android, ajoutez l’app web à l’écran d’accueil.']],
+  eH: "Combien de gâteaux samedi ? Demandez à Paket.", eP: 'Inscription en une minute. Sans carte bancaire.', fDev: 'Développeur :', fIos: 'App iPhone', fAnd: 'Android : écran d’accueil',
+  legal: [['yasal.html#fr-sozlesme', 'Contrat d’utilisateur'], ['yasal.html#fr-kvkk', 'Avis de confidentialité (KVKK/RGPD)'], ['gizlilik.html#fr-privacy', 'Politique de confidentialité'], ['gizlilik.html#fr-terms', 'Conditions d’utilisation'], ['yasal.html#fr-cerez', 'Politique de cookies'], ['yasal.html#fr-veri', 'Accord de traitement des données'], ['yasal.html#fr-onbilgi', 'Informations précontractuelles'], ['yasal.html#fr-mesafeli', 'Contrat de vente à distance'], ['yasal.html#fr-iade', 'Résiliation et remboursement'], ['yasal.html#fr-basvuru', 'Demandes et contact']]},
+it: {nF: 'Funzioni', nP: 'Pagina clienti', nPl: 'Piani', nQ: 'FAQ', login: 'Accedi', signup: 'Registrati',
+  pill: "Per chi lavora su ordinazione", h1: "Gli ordini in Paket, non sul quaderno.", lead: "Torte, dolci, bigiotteria, sartoria, fiori… Prendi l’ordine con tutte le opzioni, segna l’acconto, mandalo in produzione e avvisa il cliente su WhatsApp con un tocco.",
+  cta1: 'Inizia gratis', cta2: 'Scarica dall’App Store', note: 'Anche senza account: l’app per iPhone funziona offline. Con il piano Online si sincronizza con web, personale e altri dispositivi.',
+  fH: "I problemi di chi prende ordini", fP: "E come li risolve Paket.",
+  feats: [["clip", "“Cosa voleva il cliente? Quale scritta, per quante persone?”", "Ordini con opzioni", "Ogni tipo di prodotto ha i suoi campi: peso, porzioni, gusto, colore, scritta, foto di esempio. Disegna e annota sulla foto; nessun dettaglio si perde."], ["cal", "“Quanti ordini sabato? Ce la facciamo?”", "Calendario e carico del giorno", "Ordini per data di consegna; il calendario mostra il carico di ogni giorno. Le consegne di oggi e domani sono in evidenza nel Riepilogo."], ["cash", "“Abbiamo preso l’acconto? Quanto manca?”", "Acconto e saldo", "Acconto, pagamenti e saldo di ogni ordine. Il prezzo stimato si definisce alla consegna con la quantità reale; saldo e storico del cliente in una schermata."], ["users", "“Chi ha iniziato quale ordine? Non due persone sulla stessa torta.”", "Produzione e personale", "La produzione vede gli ordini per orario e tocca “Ci penso io”; sulla scheda c’è chi lo ha preso. Quando è pronto, responsabile e cassa ricevono una notifica."], ["chat", "“Scrivo a uno a uno che l’ordine è pronto.”", "WhatsApp con un tocco", "“Ordine ricevuto” e “Il tuo ordine è pronto” arrivano precompilati con dettagli, saldo e ritiro. Ricevute e schede in PNG/PDF."], ["box", "“I biscotti in vetrina sono finiti? Quanto dobbiamo al fornitore?”", "Magazzino, cassa e fornitori", "Scorte e vendita rapida per i prodotti pronti; acquisti in contanti o a credito; entrate, uscite e pagamenti in cassa. Utile del mese pronto."]],
+  sH: 'Tipi di prodotto per il tuo settore', sP: 'Scegli il settore; tipi di prodotto, campi e prodotti di esempio sono pronti. Tutto modificabile.',
+  sectors: ['Torte e dolci', 'Biscotti e pasticceria', 'Cucina e catering', 'Sartoria e tessile', 'Gioielli e accessori', 'Casa, decorazioni e regali', 'Stampa e cartoleria', 'Fiori ed eventi', 'Bambini', 'Candele e saponi', 'Riparazioni e servizi', '…e altro'],
+  pH: 'I clienti ordinano da soli', pP: 'La tua pagina ordini su paketapp.com.tr/la-tua-attivita. Il cliente personalizza un prodotto o descrive la sua idea con una foto; diventa un ordine dopo la tua approvazione.',
+  plist: ['Prodotti su ordinazione: opzioni, quantità, data più vicina', 'Prodotti pronti con scorte; “Esaurito” quando finiscono', '“Crea il tuo ordine”: descrizione, foto, budget', 'Telefono obbligatorio; niente ordini senza approvazione', 'Colore abbinato al logo, WhatsApp e indicazioni', 'Notifica a ogni nuova richiesta'],
+  bH: 'Tutta l’attività in un posto', bP: 'Ordini, vendite, acquisti e spese insieme.', blist: ['Cassa: entrate, uscite, pagamenti', 'Vendita rapida e scorte', 'Fornitori: contanti o a credito', 'Fatturato, utile e report PDF'],
+  hH: 'Come iniziare', hP: 'Pronto in pochi minuti.', steps: [['Scegli il settore', 'Con dati di esempio o vuoto; i tipi di prodotto sono pronti.'], ['Aggiungi i prodotti', 'Foto, prezzo, unità, tempi; scorte per i prodotti pronti.'], ['Primo ordine', 'Scegli il cliente, compila le opzioni, segna l’acconto, invia la ricevuta su WhatsApp.']],
+  plH: 'Piani', plP: 'Mensile o annuale; cambia quando vuoi. Pagamento tramite App Store.',
+  plans: [['Gratis', '0', '', ['20 ordini sul telefono', '20 ordini con un account Online', 'Tutte le funzioni di base']], ['Pro', '4,99 €', '/mese', ['Solo app iPhone, senza account', 'Ordini illimitati', 'Backup iCloud automatico', 'Logo, report PDF']], ['Online', '12,99 €', '/mese', ['Ordini illimitati, logo, report PDF', 'Web e più dispositivi, dati sul server', 'Pagina clienti e richieste d’ordine', 'Link di tracciamento ordine per il cliente']], ['Online+', '24,99 €', '/mese', ['Tutto di Online', 'Il tuo team: fino a 10 persone per cassa e produzione', 'Schermata produzione, domande e avvisi «pronto»', 'Privacy per ruolo: la produzione non vede i prezzi, la cassa non vede i costi', 'Supporto prioritario']]],
+  plN: 'Annuale: Pro 39,99 €, Online 129,99 €, Online+ 249,99 € (fino a un terzo in meno rispetto al mensile). IVA inclusa.',
+  qH: 'Domande frequenti', faq: [['Funziona offline?', 'Sì. L’app per iPhone funziona completamente offline. Con Online i dati si sincronizzano appena torna internet.'], ['Dove sono i miei dati?', 'Con Gratis e Pro solo sul telefono e nella cartella di backup scelta. Con Online sul nostro server, legati al tuo account, connessione cifrata.'], ['Gli ordini dalla pagina clienti vanno subito in produzione?', 'No. Arrivano come richieste; dopo controllo e approvazione diventano ordini e la produzione viene avvisata.'], ['Cosa vede il personale?', 'La cassa vede ordini e cassa, la produzione solo i lavori; costi e utili solo il responsabile. Accesso con nome utente e PIN.'], ['Come disdico?', 'App Store › il tuo account › Abbonamenti. Il piano resta attivo fino a fine periodo e i dati restano.'], ['C’è la versione Android?', 'Per ora iPhone e web (computer, tablet, browser Android). Su Android puoi aggiungere la web app alla schermata Home.']],
+  eH: "Quante torte sabato? Chiedi a Paket.", eP: 'Registrazione in un minuto. Nessuna carta di credito.', fDev: 'Sviluppatore:', fIos: 'App per iPhone', fAnd: 'Android: schermata Home',
+  legal: [['yasal.html#it-sozlesme', 'Contratto utente'], ['yasal.html#it-kvkk', 'Informativa (KVKK/GDPR)'], ['gizlilik.html#it-privacy', 'Informativa sulla privacy'], ['gizlilik.html#it-terms', 'Termini di utilizzo'], ['yasal.html#it-cerez', 'Cookie policy'], ['yasal.html#it-veri', 'Accordo sul trattamento dei dati'], ['yasal.html#it-onbilgi', 'Informazioni precontrattuali'], ['yasal.html#it-mesafeli', 'Contratto di vendita a distanza'], ['yasal.html#it-iade', 'Disdetta e rimborsi'], ['yasal.html#it-basvuru', 'Richieste e contatti']]}
+};
+for (const k in (window.TX3 || {})) T[k] = Object.assign({}, T.en, window.TX3[k]);
+const LANGS = {tr: 'Türkçe', en: 'English', de: 'Deutsch', fr: 'Français', it: 'Italiano', es: 'Español', nl: 'Nederlands', pl: 'Polski'};
+let L = (() => { try { const q = new URLSearchParams(location.search).get('lang'); if (T[q]) return q; } catch (e) {} try { const s = localStorage.getItem('paket-online-lang'); if (T[s]) return s; } catch (e) {} for (const x of (navigator.languages || [navigator.language || 'en'])) { const n = String(x).slice(0, 2).toLowerCase(); if (T[n]) return n; } return 'en'; })();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+function $(id) { return document.getElementById(id); }
+const SIG = '<svg viewBox="0 0 120 38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 28c8-14 14-22 18-20s-6 22-2 22 10-16 14-16-2 14 2 14 8-10 12-10 0 8 4 8 10-8 16-12 4 6 10 4 12-6 20-8"/></svg>';
+const phone = (src, alt) => `<div class="ph"><i class="a"></i><i class="v1"></i><i class="v2"></i><i class="pw"></i><i class="cc"></i><div class="bz"><div class="sc"><img src="${src}" alt="${esc(alt)}" loading="lazy"><div class="di"></div><div class="hb"></div></div></div></div>`;
+const shot = s => `assets/shots/${L}/${s}.webp?v=120`;
+const TI = ['ozet', 'siparis', 'pub', 'fin'], TP = ['sabah', 'siparis', 'talep', 'aksam'];
+let cur = -1;
+function show(i, force) { const n = N[L] || N.en; if (i === cur && !force) return; cur = i; const st = n.s[i], tabs = $('tabs'), tp = $('tp');
+  [...tabs.children].forEach((b, j) => b.setAttribute('aria-selected', j == i)); [...$('prog').children].forEach((b, j) => b.classList.toggle('on', j <= i));
+  tp.style.opacity = 0; clearTimeout(show.t); show.t = setTimeout(() => { tp.innerHTML = `<div><div class="dim"><img src="assets/v2/p/${TP[i]}.webp" alt=""></div><h3>${esc(st[1])}</h3><p>${esc(st[2])}</p></div>${phone(shot(TI[i]), 'Paket · ' + st[0])}`; tp.style.opacity = 1; }, 160); }
+function draw() { const t = T[L], n = N[L] || N.en; document.documentElement.lang = L;
+  document.querySelectorAll('[data-t]').forEach(el => { if (el.closest('footer')) return; const v = t[el.dataset.t]; if (typeof v === 'string') { const sp = el.id === 'appstore' ? el.querySelector('span') : null; (sp || el).textContent = v; } });
+  document.querySelectorAll('footer [data-t]').forEach(el => { const v = t[el.dataset.t]; if (typeof v === 'string') { const sp = el.querySelector('svg') ? el.querySelector('span') : null; (sp || el).textContent = v; } });
+  document.querySelectorAll('[data-n]').forEach(el => { const v = n[el.dataset.n]; if (typeof v === 'string') el.textContent = v; });
+  document.querySelectorAll('.pos').forEach(d => { d.innerHTML = phone(shot(d.dataset.s), 'Paket'); });
+  $('trust').innerHTML = n.trust.map(([a, b]) => `<div><strong>${esc(a)}</strong>${esc(b)}</div>`).join('');
+  $('mqt').innerHTML = (x => x + x)(n.mq.map(x => `<span>${esc(x)}</span>`).join(''));
+  $('old').innerHTML = n.old.map(x => `<li>${esc(x)}</li>`).join(''); $('nw').innerHTML = n.nw.map(x => `<li>${esc(x)}</li>`).join('');
+  const f = t.feats, cell = (x, cls, viz) => `<div class="b ${cls}"><div class="ic">${ic(x[0])}</div><p class="q">${esc(x[1])}</p><h3>${esc(x[2])}</h3><p>${esc(x[3])}</p>${viz ? `<div class="viz">${viz}</div>` : ''}</div>`;
+  const WA = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.6-.1 1.2z"/></svg>';
+  $('bento').innerHTML = cell(f[0], 'w4 dk', `<div class="doc"><b>${esc(n.ord)} · P-0142</b>${n.orw.map(([a, b]) => `<div class="rw"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join('')}</div>`)
+    + cell(f[2], 'w2 gd', `<div class="big"><small>${esc(n.kal)}</small>${esc(n.kalV)}</div>`)
+    + cell(f[1], 'w3', `<div class="tl">${n.tl.map((r, i) => `<div>${esc(r[0])} <span${i === 1 ? ' class="f"' : ''}>${esc(r[1])}</span></div>`).join('')}</div>`)
+    + cell(f[3], 'w3', `<div class="chs">${n.st.map(s => `<span>${esc(s)}</span>`).join('')}</div>`)
+    + cell(f[4], 'w3', `<div class="wa"><span class="wi">${WA}</span><p>${esc(n.wa)}</p></div>`) + cell(f[5], 'w3');
+  $('tabs').innerHTML = n.s.map((s, i) => `<button role="tab" id="t${i}" aria-selected="false">${esc(s[0])}</button>`).join('');
+  $('prog').innerHTML = n.s.map(() => '<i></i>').join(''); show(cur < 0 ? 0 : cur, true);
+  const KP = ['pasta', 'atolye', 'cicek'];
+  $('kinds').innerHTML = n.k.map((k, i) => `<div class="k"><div class="kim"><img src="assets/v2/p/${KP[i]}.webp" alt="" loading="lazy"></div><div class="kt"><h3>${esc(k[0])}</h3><p>${esc(k[1])}</p></div></div>`).join('');
+  $('sectors').innerHTML = t.sectors.map(s => `<span>${esc(s)}</span>`).join('');
+  $('plist').innerHTML = t.plist.map(s => `<li>${esc(s)}</li>`).join(''); $('blist').innerHTML = t.blist.map(s => `<li>${esc(s)}</li>`).join('');
+  $('steps').innerHTML = t.steps.map(([h, p], i) => `<div class="stp"><em>${i + 1}</em><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+  $('plans').innerHTML = t.plans.map(([nn, p, per, xs], i) => `<div class="pl${i === 2 ? ' pop' : ''}"><h3>${esc(nn)}</h3><div class="pr">${esc(p)} <small>${esc(per)}</small></div><ul>${xs.map(x => `<li>${esc(x)}</li>`).join('')}</ul><a class="btn ${i === 2 ? 'pri' : 'out'}" href="kayit.html">${esc(t.cta1)}</a></div>`).join('');
+  $('faq').innerHTML = t.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  const lg = (T[L].legal || T.en.legal).map(([h, l]) => [h.replace(/#(tr|en)-/, '#' + (L === 'tr' ? 'tr' : 'en') + '-'), l]);
+  if (L !== 'tr' && L !== 'en') lg.forEach(x => { if (x[0].startsWith('gizlilik')) x[0] = x[0].replace('#en-', '#' + L + '-'); });
+  const BU = L === 'tr' ? '/blog' : '/' + (['en', 'de', 'fr', 'it'].includes(L) ? L : 'en') + '/blog';
+  const PAY = {tr: 'Kartla ödemeler <b>iyzico</b> güvencesiyle · Visa · Mastercard · Troy', en: 'Card payments secured by <b>iyzico</b> · Visa · Mastercard · Troy', de: 'Kartenzahlungen sicher über <b>iyzico</b> · Visa · Mastercard · Troy', fr: 'Paiements par carte sécurisés par <b>iyzico</b> · Visa · Mastercard · Troy', it: 'Pagamenti con carta protetti da <b>iyzico</b> · Visa · Mastercard · Troy', es: 'Pagos con tarjeta protegidos por <b>iyzico</b> · Visa · Mastercard · Troy', nl: 'Kaartbetalingen beveiligd door <b>iyzico</b> · Visa · Mastercard · Troy', pl: 'Płatności kartą zabezpiecza <b>iyzico</b> · Visa · Mastercard · Troy'};
+  $('fpayt').innerHTML = PAY[L] || PAY.en;
+  $('legal').innerHTML = lg.map(([h, l]) => `<a href="${h}">${esc(l)}</a>`).join('') + `<a href="${BU}">Blog</a>`;
+  document.querySelectorAll('a[href="/blog"],a[data-blog]').forEach(a => { a.dataset.blog = 1; a.href = BU; });
+  $('lang').innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${k === L ? ' selected' : ''}>${v}</option>`).join('');
+  if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 300); }
+$('lang').addEventListener('change', e => { L = e.target.value; try { localStorage.setItem('paket-online-lang', L); } catch (x) {} draw(); });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.id.slice(1)); });
+$('tabs').addEventListener('keydown', e => { const k = (N[L] || N.en).s.length; if (e.key == 'ArrowRight' || e.key == 'ArrowLeft') { const nx = (cur + (e.key == 'ArrowRight' ? 1 : k - 1)) % k; show(nx); $('tabs').children[nx].focus(); } });
+try { const s = JSON.parse(localStorage.getItem('paket-online') || 'null'); if (s && s.token) { const a = document.querySelector('.nav .btn.pri'); a.href = 'app/'; a.dataset.t = 'openApp'; T.tr.openApp = 'Uygulamayı aç'; T.en.openApp = T.de.openApp = T.fr.openApp = T.it.openApp = 'Open app'; T.de.openApp = 'App öffnen'; T.fr.openApp = 'Ouvrir l’app'; T.it.openApp = 'Apri l’app'; if (T.es) { T.es.openApp = 'Abrir la app'; T.nl.openApp = 'App openen'; T.pl.openApp = 'Otwórz aplikację'; } } } catch (e) {}
+draw();
+const nav = $('nav'), hero = document.querySelector('.hero');
+const ns = () => nav.classList.toggle('sol', innerWidth <= 700 ? scrollY > 40 : hero.getBoundingClientRect().bottom < 80); addEventListener('scroll', ns, {passive: true}); ns();
+
+</script>
+<script>
+(() => { const AT = {"tr": {"ios": "Paket iPhone uygulaması", "iosS": "App Store’dan ücretsiz indir", "and": "Paket Android uygulaması", "andS": "Telefonuna uygulama olarak yükle", "get": "İndir", "inst": "Yükle", "how": "Ana ekrana nasıl eklenir?", "h1": "Tarayıcının menüsünü (⋮) aç.", "h2": "“Uygulamayı yükle” ya da “Ana ekrana ekle”ye dokun.", "h3": "Paket simgesi ana ekranına gelir; uygulama gibi açılır.", "ok": "Tamam", "pc": "Uygulamayı yükle", "close": "Kapat"}, "en": {"ios": "Paket for iPhone", "iosS": "Free on the App Store", "and": "Paket for Android", "andS": "Install it on your phone as an app", "get": "Get", "inst": "Install", "how": "How to add it to your home screen", "h1": "Open the browser menu (⋮).", "h2": "Tap “Install app” or “Add to Home screen”.", "h3": "The Paket icon appears on your home screen and opens like an app.", "ok": "OK", "pc": "Install app", "close": "Close"}, "de": {"ios": "Paket für iPhone", "iosS": "Kostenlos im App Store", "and": "Paket für Android", "andS": "Als App auf dem Handy installieren", "get": "Laden", "inst": "Installieren", "how": "So kommt die App auf den Startbildschirm", "h1": "Browsermenü (⋮) öffnen.", "h2": "„App installieren“ oder „Zum Startbildschirm hinzufügen“ antippen.", "h3": "Das Paket-Symbol erscheint auf dem Startbildschirm und öffnet sich wie eine App.", "ok": "OK", "pc": "App installieren", "close": "Schließen"}, "fr": {"ios": "Paket pour iPhone", "iosS": "Gratuit sur l’App Store", "and": "Paket pour Android", "andS": "Installez-la comme une app sur votre téléphone", "get": "Obtenir", "inst": "Installer", "how": "Ajouter à l’écran d’accueil", "h1": "Ouvrez le menu du navigateur (⋮).", "h2": "Touchez « Installer l’application » ou « Ajouter à l’écran d’accueil ».", "h3": "L’icône Paket apparaît sur l’écran d’accueil et s’ouvre comme une app.", "ok": "OK", "pc": "Installer l’app", "close": "Fermer"}, "it": {"ios": "Paket per iPhone", "iosS": "Gratis su App Store", "and": "Paket per Android", "andS": "Installala sul telefono come un’app", "get": "Scarica", "inst": "Installa", "how": "Come aggiungerla alla schermata Home", "h1": "Apri il menu del browser (⋮).", "h2": "Tocca “Installa app” o “Aggiungi a schermata Home”.", "h3": "L’icona di Paket compare nella schermata Home e si apre come un’app.", "ok": "OK", "pc": "Installa app", "close": "Chiudi"}}, KEY = 'paket-ab', STORE = 'https://apps.apple.com/app/id6831117417';
+  const ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/i.test(ua);
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let dp = null; const t = k => (AT[(typeof L !== 'undefined' && AT[L]) ? L : 'en'] || AT.en)[k];
+  const bar = document.createElement('div'); bar.id = 'ab'; document.body.appendChild(bar);
+  const help = document.createElement('div'); help.id = 'abh'; document.body.appendChild(help);
+  const closed = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+  function showHelp() { help.innerHTML = `<div class="bx"><h3>${t('how')}</h3><ol><li>${t('h1')}</li><li>${t('h2')}</li><li>${t('h3')}</li></ol><button class="btn pri" style="width:100%" id="abok">${t('ok')}</button></div>`; help.classList.add('on'); help.querySelector('#abok').onclick = () => help.classList.remove('on'); }
+  help.addEventListener('click', e => { if (e.target === help) help.classList.remove('on'); });
+  async function install() { if (window.kurInstall) return window.kurInstall(); if (dp) { dp.prompt(); try { await dp.userChoice; } catch (e) {} dp = null; draw(); } else showHelp(); }
+  window.appInstall = install;
+  function hero() { const h = document.getElementById('appstore'); if (!h || !android) return; h.removeAttribute('target'); h.setAttribute('data-install', ''); h.href = '/app/'; const sv = h.querySelector('svg'); if (sv && !sv.dataset.and) { sv.outerHTML = '<svg data-and="1" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5l1.8-3.1a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10 10 0 0 0 1 18h22a10 10 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>'; } const sp = h.querySelector('span'); if (sp) sp.textContent = t('pc'); }
+  function draw() { hero(); const nb = document.querySelector('.nav .inst'); if (nb) { nb.textContent = t('pc'); nb.classList.toggle('on', !!dp && !ios && !android); }
+    if (standalone || closed() || !(ios || android)) { bar.classList.remove('on'); return; }
+    bar.innerHTML = `<img src="/assets/icon-192.png" alt=""><div class="tx"><b>${ios ? t('ios') : t('and')}</b><span>${ios ? t('iosS') : t('andS')}</span></div>`
+      + (ios ? `<a class="go" href="${STORE}" target="_blank" rel="noopener">${t('get')}</a>` : `<button class="go" id="abgo">${t('inst')}</button>`) + `<button class="x" id="abx" aria-label="${t('close')}">×</button>`;
+    bar.classList.add('on'); const g = bar.querySelector('#abgo'); if (g) g.onclick = install;
+    bar.querySelector('#abx').onclick = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} bar.classList.remove('on'); }; }
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; draw(); });
+  window.addEventListener('appinstalled', () => { dp = null; try { localStorage.setItem(KEY, '1'); } catch (e) {} bar.classList.remove('on'); draw(); });
+  document.addEventListener('click', e => { const a = e.target.closest('[data-install]'); if (a) { e.preventDefault(); if (ios) location.href = STORE; else install(); } });
+  const sel = document.getElementById('lang'); if (sel) sel.addEventListener('change', () => setTimeout(draw, 0));
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw-site.js').catch(() => {});
+  draw(); })();
+</script>
+<script>/* çerezsiz ziyaret sayacı */setTimeout(function(){try{var b=JSON.stringify({p:'home',r:document.referrer||'',l:document.documentElement.lang||''});if(navigator.sendBeacon)navigator.sendBeacon('/api.php?r=hit',new Blob([b],{type:'application/json'}));else fetch('/api.php?r=hit',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true});}catch(e){}},400);</script>
+<script src="assets/v2/js/gsap.min.js"></script>
+<script src="assets/v2/js/ScrollTrigger.min.js"></script>
+<script src="assets/v2/js/lenis.min.js"></script>
+<script>
+(function(){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!window.gsap||!window.ScrollTrigger||RM)return;
+gsap.registerPlugin(ScrollTrigger);
+if(window.Lenis){const ln=new Lenis({lerp:.085});ln.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>ln.raf(t*1000));gsap.ticker.lagSmoothing(0);
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length<2||a.hasAttribute('data-cerez'))return;let el;try{el=document.querySelector(h)}catch(x){}if(el){e.preventDefault();ln.scrollTo(el,{offset:-70})}}))}
+gsap.timeline({defaults:{ease:'power3.out'}})
+ .fromTo('.hbg img',{scale:1.15},{scale:1,duration:2.4,ease:'power2.out'},0)
+ .from('.hero .pill',{y:20,opacity:0,duration:.7},.2)
+ .from('.hero h1>span',{yPercent:40,opacity:0,duration:.9,stagger:.15},.35)
+ .from('.hero .lede,.hero .cta,.hn',{y:24,opacity:0,duration:.7,stagger:.12},.8);
+const hs={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
+gsap.to('.hbg img',{yPercent:10,scrollTrigger:hs});if(innerWidth>700)gsap.to('.hc',{y:-90,opacity:0,scrollTrigger:hs});gsap.to('.cue',{opacity:0,scrollTrigger:{...hs,end:'20% top'}});
+const tr={trigger:'.show',start:'top 75%',end:'bottom 70%',scrub:1};
+gsap.fromTo('.t1',{yPercent:30},{yPercent:0,ease:'none',scrollTrigger:tr});
+gsap.fromTo('.t0',{xPercent:55,yPercent:30,opacity:.3},{xPercent:0,yPercent:0,opacity:1,ease:'none',scrollTrigger:tr});
+gsap.fromTo('.t2',{xPercent:-55,yPercent:30,opacity:.3},{xPercent:0,yPercent:0,opacity:1,ease:'none',scrollTrigger:tr});
+gsap.fromTo('.t0,.t2',{'--p':0},{'--p':1,ease:'none',scrollTrigger:tr});
+gsap.from('.show h2,.show .lede',{y:40,opacity:0,stagger:.12,duration:.9,scrollTrigger:{trigger:'.show',start:'top 80%'}});
+gsap.from('.old',{x:-60,opacity:0,duration:.9,scrollTrigger:{trigger:'.split',start:'top 80%'}});
+gsap.from('.new',{x:60,opacity:0,duration:.9,scrollTrigger:{trigger:'.split',start:'top 80%'}});
+gsap.from('.b',{y:50,opacity:0,stagger:.08,duration:.8,scrollTrigger:{trigger:'.bento',start:'top 82%'}});
+gsap.fromTo('.pband img',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'.pband',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.from('.pband',{clipPath:'inset(10% 7% 10% 7% round 32px)',ease:'none',scrollTrigger:{trigger:'.pband',start:'top bottom',end:'top 25%',scrub:true}});
+gsap.from('.pcap>*',{y:60,opacity:0,stagger:.15,duration:1,scrollTrigger:{trigger:'.pband',start:'top 55%'}});
+ScrollTrigger.matchMedia({'(min-width:821px)':()=>{const k=()=>(N[L]||N.en).s.length;ScrollTrigger.create({trigger:'#gun',start:'top top',end:()=>'+='+(k()*65)+'%',pin:true,scrub:true,invalidateOnRefresh:true,onUpdate:s=>show(Math.min(k()-1,Math.floor(s.progress*k())))})}});
+gsap.from('.kinds',{y:60,opacity:0,duration:.9,scrollTrigger:{trigger:'.kinds',start:'top 82%'}});
+gsap.from('.steps',{y:40,opacity:0,duration:.8,scrollTrigger:{trigger:'.steps',start:'top 85%'}});
+gsap.from('.dual',{y:40,opacity:0,duration:.8,scrollTrigger:{trigger:'.dual',start:'top 82%'}});
+gsap.from('.plans',{y:60,opacity:0,duration:.8,scrollTrigger:{trigger:'.plans',start:'top 85%'}});
+gsap.fromTo('.final>img',{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:'.final',start:'top bottom',end:'bottom bottom',scrub:true}});
+gsap.from('.final h2,.final p,.final .cta',{y:40,opacity:0,stagger:.15,duration:.9,scrollTrigger:{trigger:'.final',start:'top 70%'}});
+let rt;const rf=()=>{clearTimeout(rt);rt=setTimeout(()=>ScrollTrigger.refresh(),200)};
+if(window.ResizeObserver)new ResizeObserver(rf).observe(document.body);addEventListener('load',rf);
+})();
+
+</script>
+<style>#ab,#abh,.nav .inst{display:none!important}</style>
+<script src="assets/kur.js?v=1" defer></script>
+<script src="/assets/altlik.js?v=2" defer></script>
+<script src="assets/canli.js?v=1" defer></script>
+</body>
+</html>
