@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Blok – Site ve apartman yönetimi</title>
+<meta name="description" content="Site ve apartman yönetimi için tek uygulama: aidat, kasa, makbuz ve rapor; daire sahibi, kiracı, görevli ve güvenlik kendi hesabıyla. Ödeme bildirimi, duyuru, anket, sorun ve güvenlik bildirimi.">
+<meta property="og:title" content="Blok – Site ve apartman yönetimi"><meta property="og:description" content="Yönetim, sakinler, görevli ve güvenlik aynı uygulamada."><meta property="og:image" content="assets/icon-512.png"><meta property="og:type" content="website">
+<meta name="apple-itunes-app" content="app-id=6831947190"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="assets/apple-touch.png"><meta name="theme-color" content="#C2410C"><link rel="preload" href="assets/v2/f/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="manifest" href="/manifest.webmanifest">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF8F5,#140C08);--ink:light-dark(#1C120C,#F6EFEA);--mut:light-dark(#6B5A4E,#BBA99C);
+--card:light-dark(#fff,#20140E);--chip:light-dark(#F7EBE2,#2A1A12);--line:light-dark(#EDE0D6,#3A271C);
+--pri:#C2410C;--acc:#EA580C;--gold:linear-gradient(135deg,#FB923C 0%,#EA580C 45%,#9A3412 100%);--gt:linear-gradient(120deg,#FFEDD5 0%,#FDBA74 45%,#FB923C 100%);--esp:#1A0E08}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+section,header{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,-apple-system,"Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}
+h1,h2,h3{line-height:1.05;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(40px,6vw,76px);font-weight:800}
+h2{font-size:clamp(32px,4.4vw,56px);font-weight:800}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.in{max-width:1200px;margin:0 auto}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mut);max-width:58ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 26px;border-radius:14px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:16px}
+.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.pri{background:var(--gold);color:#fff;box-shadow:0 10px 30px -10px rgba(194,65,12,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);backdrop-filter:blur(8px)}
+.out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.gt{background:var(--gt);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+header.nav{position:fixed;top:0;left:0;right:0;z-index:30;transition:background .3s,box-shadow .3s;color:#fff}
+header.nav.sol{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+header.nav .in{display:flex;align-items:center;gap:30px;height:70px;padding-inline:max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:23px;text-decoration:none;letter-spacing:-.02em}
+.logo img{width:36px;height:36px;border-radius:10px;box-shadow:0 4px 14px -4px rgba(194,65,12,.7)}
+.links{display:flex;gap:26px;font-weight:500;opacity:.85}
+.links a{text-decoration:none}
+.nr{margin-left:auto;display:flex;gap:14px;align-items:center}
+.nr .btn{min-height:44px;padding:0 18px}
+@media(max-width:900px){.links,.nr .lg{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(100vh,940px);display:flex;align-items:center;color:#fff;overflow:hidden;background:#120905;padding-top:120px}
+.hbg{position:absolute;inset:0}
+.hbg img{width:100%;height:115%;object-fit:cover;object-position:50% 60%}
+.hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,9,5,.9) 0%,rgba(18,9,5,.55) 42%,rgba(18,9,5,0) 75%),linear-gradient(0deg,#120905 0%,rgba(20,10,6,0) 35%)}
+.hero .in{position:relative;width:100%}
+.hc{max-width:640px}
+.pill{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:7px 16px 7px 7px;font-size:14px;font-weight:600;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);backdrop-filter:blur(8px);margin-bottom:26px}
+.pill b{background:var(--gold);border-radius:99px;padding:3px 11px;font-size:13px}
+.hero h1{margin-bottom:22px}
+.hero .lede{color:#F1E4DA}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 22px}
+.hn{font-size:14px;color:#C9B3A3;max-width:52ch}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border-radius:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s infinite}
+@keyframes cue{to{transform:translateY(12px);opacity:0}}
+
+/* telefon: iPhone Pro Max */
+.ph{position:relative;container-type:inline-size;aspect-ratio:77.6/163;border-radius:15.5%/7.4%;padding:1.5%;
+background:linear-gradient(90deg,#5f6366 0%,#e3e5e7 3%,#a5a9ac 9%,#cfd2d4 30%,#c6c9cc 70%,#a5a9ac 91%,#eceef0 97%,#5f6366 100%);
+box-shadow:0 60px 100px -40px rgba(40,16,6,.6),0 25px 40px -25px rgba(40,16,6,.45),0 0 0 .5px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.7),inset 0 -1px 1px rgba(0,0,0,.35)}
+.ph i{position:absolute;width:1.1%;border-radius:3px;background:linear-gradient(90deg,#5f6366,#d4d7d9 60%,#989c9f)}
+.ph .a{left:-.9%;top:17%;height:4.4%}.ph .v1{left:-.9%;top:24.5%;height:7%}.ph .v2{left:-.9%;top:33%;height:7%}
+.ph .pw{right:-.9%;top:26%;height:10.5%;background:linear-gradient(270deg,#5f6366,#d4d7d9 60%,#989c9f)}
+.ph .cc{right:-.5%;top:57%;height:6.5%;width:.8%;background:linear-gradient(270deg,#53575a,#b3b7ba)}
+.bz{height:100%;background:#030303;border-radius:14.2cqw;padding:2.9cqw;box-shadow:inset 0 0 0 .35cqw #222,inset 0 0 0 .8cqw #0a0a0a}
+.sc{position:relative;height:100%;border-radius:11.6cqw;overflow:hidden;background:var(--sb,#fbf6ec)}
+.sc img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.sb{position:absolute;left:0;right:0;top:0;height:13cqw;display:flex;align-items:center;justify-content:space-between;padding:1.2cqw 7.5cqw 0 10.5cqw;font:600 4.3cqw/1 -apple-system,"SF Pro Text",Figtree,sans-serif;color:#000;letter-spacing:-.02em}
+.sb.dk{color:#fff}
+.sb svg{height:3.5cqw;width:auto;display:block}
+.sb .ic{display:flex;gap:1.4cqw;align-items:center}
+.di{position:absolute;top:3cqw;left:50%;width:30cqw;height:8.8cqw;margin-left:-15cqw;background:#000;border-radius:99px;z-index:2;box-shadow:inset 0 0 0 .3cqw #111}
+.di::after{content:"";position:absolute;right:3.2cqw;top:50%;width:3.2cqw;height:3.2cqw;margin-top:-1.6cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2b3a55,#05070c 60%)}
+.sc::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,0) 28%);pointer-events:none;z-index:3}
+.hb{position:absolute;bottom:1.6%;left:50%;width:36%;height:.55%;margin-left:-18%;border-radius:99px;background:rgba(0,0,0,.8);z-index:3}
+.hb.dk{background:rgba(255,255,255,.85)}
+
+/* vitrin */
+.show{text-align:center;overflow:hidden;padding-bottom:0}
+.show .lede{margin:18px auto 0}
+.trio{position:relative;height:clamp(430px,58vw,720px);margin-top:56px}
+.trio{--w:clamp(150px,22vw,300px)}
+.trio{perspective:1600px}.trio .pos{position:absolute;bottom:-16%;width:var(--w)}
+.t1{left:calc(50% - var(--w)/2);z-index:2}.trio .pos .ph{width:100%}
+.t0{left:calc(50% - var(--w)*1.08)}.t0 .ph{transform:rotateY(calc(var(--p,1)*26deg)) rotate(calc(var(--p,1)*-3deg)) scale(calc(1 - var(--p,1)*.1));transform-origin:right bottom}
+.t2{left:calc(50% + var(--w)*.08)}.t2 .ph{transform:rotateY(calc(var(--p,1)*-26deg)) rotate(calc(var(--p,1)*3deg)) scale(calc(1 - var(--p,1)*.1));transform-origin:left bottom}
+.glow{position:absolute;left:50%;bottom:0;width:70%;height:70%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(234,88,12,.35),transparent);pointer-events:none}
+
+/* güven */
+.trust{border-block:1px solid var(--line);padding:30px max(5vw,16px);background:var(--card)}
+.trust .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.trust div{font-size:14px;color:var(--mut)}
+.trust strong{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+@media(max-width:860px){.trust .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.mq{overflow:hidden;background:var(--esp);color:#FED7AA;padding:16px 0;font-weight:700;font-size:18px;white-space:nowrap}
+.mqt{display:inline-flex;gap:44px;animation:mq 45s linear infinite;padding-left:44px}
+.mqt span::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-left:44px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* önce sonra */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:44px}
+.sp{border-radius:26px;padding:clamp(24px,3vw,40px)}
+.sp ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px;font-size:17px}
+.sp li{display:flex;gap:12px}
+.old{background:var(--chip)}.old li::before{content:"✕";color:#B4432F;font-weight:800}
+.new{background:var(--esp);color:#F6EFEA;position:relative;overflow:hidden}
+.new::after{content:"";position:absolute;right:-30%;top:-40%;width:80%;height:120%;background:radial-gradient(closest-side,rgba(234,88,12,.35),transparent)}
+.new li::before{content:"✓";color:#FDBA74;font-weight:800}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:48px}
+.b{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:10px;overflow:hidden;position:relative}
+.b p{color:var(--mut)}
+.w4{grid-column:span 4}.w2{grid-column:span 2}.w3{grid-column:span 3}
+.b.dk{background:var(--esp);color:#F6EFEA;border:0}.b.dk p{color:#BFA899}
+.b.gd{background:var(--gold);color:#fff;border:0}.b.gd p{color:#FFEDD5}
+.viz{margin-top:auto;padding-top:16px}
+.bars{display:flex;align-items:flex-end;gap:7px;height:120px}
+.bars div{flex:1;border-radius:7px 7px 3px 3px;background:#F5DCCB}
+.bars div:last-child{background:var(--gold)}
+.cd{display:flex;gap:10px;flex-wrap:wrap}
+.cd div{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 16px;font-size:13px;color:#E3D2C6}
+.cd b{display:block;font-size:30px;line-height:1.1;color:#FDBA74}
+.tl{display:grid;gap:8px}
+.tl div{display:flex;justify-content:space-between;gap:10px;background:var(--chip);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+.tl span{color:var(--mut);font-weight:500}
+.crop{margin:6px -26px -26px;height:220px;overflow:hidden;position:relative}
+.crop .ph{width:62%;margin:0 auto;transform:translateY(8%)}
+@media(max-width:900px){.w4,.w2,.w3{grid-column:span 6}}
+
+/* fotoğraf bandı */
+.pband{position:relative;height:min(88vh,780px);overflow:hidden;color:#fff;background:#120905}
+.pband img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover}
+.pband::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,9,5,.85),rgba(18,9,5,0) 60%)}
+.pcap{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(32px,6vw,80px);z-index:1}
+.pcap h2{font-size:clamp(40px,7vw,96px)}
+.pcap p{font-size:clamp(17px,1.8vw,22px);color:#F1E4DA;margin-top:12px;max-width:44ch}
+
+/* bir gün */
+.day{background:var(--esp);color:#F6EFEA;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:110px;padding-bottom:40px}
+.day .lede{color:#BFA899}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.tabs button{min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid #3A261B;background:transparent;color:#F6EFEA;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:transparent}
+.tp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,64px);align-items:center;transition:opacity .35s}
+.dim{height:clamp(200px,36vh,420px);border-radius:22px;overflow:hidden;margin-bottom:22px}
+.dim img{width:100%;height:100%;object-fit:cover}
+.tp h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:12px}
+.tp p{color:#D6C2B4;font-size:17px;max-width:52ch}
+.tp .ph{width:min(280px,calc(60vh * .476));margin-inline:auto}
+.prog{display:flex;gap:6px;margin-top:22px}
+.prog i{flex:1;height:4px;border-radius:4px;background:#3A261B}
+.prog i.on{background:var(--acc)}
+@media(max-width:820px){.tp{grid-template-columns:minmax(0,1fr)}.tp .ph{width:62%}.day{padding-top:clamp(56px,8vw,120px)}}
+
+/* işletmeler */
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.k{border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.kim{aspect-ratio:4/3;overflow:hidden}
+.kim img{width:100%;height:120%;object-fit:cover}
+.kt{padding:22px 24px 26px}
+.kt p{color:var(--mut);margin-top:6px}
+@media(max-width:760px){.kinds{grid-template-columns:minmax(0,1fr)}}
+
+/* her yerde */
+.dual{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:44px}
+.dc{border-radius:26px;padding:clamp(24px,3vw,40px);background:var(--card);border:1px solid var(--line)}
+.dc p{color:var(--mut);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips span{background:var(--chip);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600}
+.dc ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.dc li{display:flex;gap:10px}.dc li::before{content:"✓";color:var(--acc);font-weight:800}
+@media(max-width:760px){.dual{grid-template-columns:minmax(0,1fr)}}
+
+
+/* fiyat */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.pl{border:1px solid var(--line);border-radius:26px;padding:26px;display:flex;flex-direction:column;gap:14px;background:var(--card)}
+.pl.pop{background:var(--esp);color:#F6EFEA;border:0;box-shadow:0 30px 60px -30px rgba(194,65,12,.8)}
+.pl.pop ul{color:#D6C2B4}
+.pr{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.pr small{font-size:15px;font-weight:500;opacity:.7}
+.pl ul{margin:0;padding-left:18px;color:var(--mut);display:grid;gap:7px}
+.pl .btn{margin-top:auto}
+.tag{align-self:flex-start;background:var(--gold);color:#fff;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700}
+.sm{font-size:14px;color:var(--mut);margin-top:18px;max-width:80ch}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px)}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--acc)}
+details[open] summary::after{content:"–"}
+details p{color:var(--mut);margin-top:10px}
+@media(max-width:820px){.faq{grid-template-columns:minmax(0,1fr)}}
+
+.final{position:relative;overflow:hidden;color:#fff;text-align:center;background:#120905;padding-block:clamp(90px,12vw,170px)}
+.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.final::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(18,9,5,.35),rgba(18,9,5,.85))}
+.final .in{position:relative;z-index:1}
+.final h2{max-width:18ch;margin:0 auto}
+.final p{color:#F1E4DA;margin:18px auto 34px;font-size:19px}
+.final .cta{justify-content:center;margin:0}
+
+footer{background:#0E0704;color:#BFA899;font-size:15px}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
+footer h4{color:#fff;margin:0 0 12px;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.fb{border-top:1px solid #2A1A12;margin-top:44px;padding-top:22px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+.iyz{height:26px;width:auto;opacity:.9}
+@media(max-width:760px){.fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fg>div:first-child{grid-column:1/-1}}
+@media(max-width:700px){
+.hero{display:block;min-height:0;padding:0}
+.hbg{position:relative;inset:auto;aspect-ratio:1/1.02;overflow:hidden}
+.hbg img{height:112%;object-position:50% 45%}
+.hbg::after{background:linear-gradient(180deg,rgba(18,9,5,.6) 0%,rgba(18,9,5,0) 28%,rgba(18,9,5,0) 62%,#120905 100%)}
+.hero .in{padding:0 max(5vw,16px) 52px;margin-top:-56px;position:relative}
+.hero h1{font-size:clamp(40px,11vw,52px)}
+.cue{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/v2/f/figtree-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/v2/f/figtree.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.lang{min-height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:inherit;font:inherit;font-size:14px;padding:0 8px;cursor:pointer}
+header.nav.sol .lang{border-color:var(--line);background:var(--card)}
+.lang option{color:#1C120C}
+.nr .lg2{text-decoration:none;font-weight:600}
+@media(max-width:700px){.nr .lg2{display:none}.lang{max-width:96px}}
+.logo img{box-shadow:0 4px 14px -4px rgba(194,65,12,.7)}
+footer[data-altlik-eski]{display:none}
+/* bento: dertler */
+.b .q{font-size:15px;font-style:italic;line-height:1.45;color:var(--mut);padding-left:12px;border-left:3px solid var(--acc)}
+.b.dk .q,.b.gd .q{color:inherit;opacity:.8;border-color:rgba(255,255,255,.45)}
+.b .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--chip);color:var(--pri)}
+.b.dk .ic,.b.gd .ic{background:rgba(255,255,255,.12);color:#fff}
+.doc{background:#fff;color:#1C120C;border-radius:14px;padding:16px 18px;display:grid;gap:8px;max-width:420px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);transform:rotate(-1.5deg)}
+.doc b{font-size:13px;letter-spacing:.02em}
+.doc i{display:block;height:7px;border-radius:4px;background:#F0E5DD}
+.doc i:nth-child(3){width:82%}.doc i:nth-child(4){width:64%}
+.doc .sg{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-top:1px solid #EADBD0;padding-top:8px;font-size:12px;color:#6B5A4E}
+.doc svg{width:120px;height:38px;color:#C2410C}
+.big{font-size:clamp(34px,4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.big small{display:block;font-size:13px;font-weight:600;opacity:.8;letter-spacing:0;margin-bottom:6px}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
+.chs span{border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700;background:var(--chip)}
+.chs span:nth-child(1){background:#E0F2FE;color:#075985}.chs span:nth-child(2){background:#D1FAE5;color:#065F46}.chs span:nth-child(3){background:#FEF3C7;color:#92400E}.chs span:nth-child(4){background:#EDE9FE;color:#5B21B6}.chs span:nth-child(5){background:#F1F5F9;color:#334155}
+.tl span.f{color:var(--pri);font-weight:700}
+/* sektörler + adımlar */
+.secs{margin-top:44px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.secs p{color:var(--mut);margin-top:10px}
+.secs .chips{margin-top:0}
+@media(max-width:760px){.secs{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.stp{border-radius:22px;padding:24px;background:var(--card);border:1px solid var(--line)}
+.stp em{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--gold);color:#fff;font-style:normal;font-weight:800;margin-bottom:14px}
+.stp p{color:var(--mut);margin-top:6px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.pl .tag{margin-bottom:-4px}
+.nr .btn{white-space:nowrap}
+@media(max-width:700px){.nr{gap:8px}.nr .btn{padding:0 14px;min-height:40px;font-size:15px}.logo{font-size:21px}}
+@media(max-width:360px){.lang{max-width:78px}}
+
+/* Blok ekleri */
+.hn{display:flex;flex-wrap:wrap;gap:8px 18px}.hn span{display:inline-flex;gap:7px;align-items:center}.hn svg{color:#FDBA74}
+.chs span{background:var(--chip)!important;color:var(--ink)!important;display:inline-flex;gap:7px;align-items:center}
+.chs i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.doc .rw{display:flex;justify-content:space-between;font-size:14px;gap:10px}.doc .rw b{font-size:15px}
+.doc .ok{align-self:flex-start;background:#DCFCE7;color:#166534;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:800}
+.big .ring{display:flex;align-items:center;gap:16px}
+.big svg{width:76px;height:76px;transform:rotate(-90deg)}
+/* gizlilik şeridi */
+.priv{background:var(--esp);color:#F6EFEA;padding:clamp(36px,5vw,64px) max(5vw,16px)}
+.priv .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.priv div div{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:#E3D2C6}
+.priv svg{flex:0 0 auto;color:#FDBA74;margin-top:2px}
+@media(max-width:860px){.priv .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.priv .in{grid-template-columns:minmax(0,1fr)}}
+/* roller */
+.roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:44px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.role::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.role .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.role .tg{font-size:14px;color:var(--mut);font-weight:600}
+.role ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.role li{display:flex;gap:8px}.role li svg{flex:0 0 auto;color:var(--c);margin-top:2px}
+.role .ex{margin-top:auto;display:flex;align-items:center;gap:10px;background:var(--chip);border-radius:14px;padding:10px 12px;font-size:13px}
+.role .ex .mi{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--c);color:#fff;flex:0 0 auto}
+.role .ex div{flex:1;display:grid}.role .ex small{color:var(--mut)}
+.role .ex em{font-style:normal;font-weight:800;color:var(--c);white-space:nowrap}
+@media(max-width:1100px){.roles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.roles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.roles{grid-template-columns:minmax(0,1fr)}}
+/* galeri */
+.gchips{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 8px}
+.gchips button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.gchips button.on{background:var(--gold);border-color:transparent;color:#fff}
+.gtrack{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px max(5vw,16px) 30px;margin:0 calc(-1*max(5vw,16px));scrollbar-width:none}
+.gtrack::-webkit-scrollbar{display:none}
+.gitem{flex:0 0 clamp(200px,22vw,250px);margin:0;scroll-snap-align:start}
+.gitem figcaption{padding:16px 4px 0;display:grid;gap:4px}
+.gitem figcaption b{font-size:17px}.gitem figcaption span{font-size:14px;color:var(--mut);line-height:1.45}
+.gnavs{display:flex;gap:10px;justify-content:flex-end;margin-top:-6px}
+.gnavs button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+/* video */
+.vbox{position:relative;display:block;width:100%;max-width:980px;margin:36px auto 0;aspect-ratio:16/9;border-radius:26px;overflow:hidden;background:#1c1917;border:0;box-shadow:0 40px 80px -40px rgba(154,52,18,.6);cursor:pointer;padding:0}
+.vbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.vbox:hover img{transform:scale(1.03)}
+.vbox .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s,opacity .25s}
+.vbox .play svg{margin-left:6px}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .35s}
+.vbox iframe.in{opacity:1}.vbox.on .play{opacity:0;pointer-events:none}
+.vbox.ld .play{opacity:1}.vbox.ld .play svg{display:none}
+.vbox.ld .play::after{content:"";width:34px;height:34px;border:4px solid rgba(194,65,12,.25);border-top-color:#C2410C;border-radius:50%;animation:vsp .8s linear infinite}
+@keyframes vsp{to{transform:rotate(360deg)}}
+/* fiyat */
+.soon{display:inline-flex;gap:8px;align-items:center;background:var(--chip);color:var(--pri);font-weight:800;font-size:14px;padding:7px 14px;border-radius:99px;margin-bottom:18px}
+.seg{display:inline-flex;background:var(--chip);border-radius:99px;padding:4px;margin-top:28px}
+.seg button{border:0;background:none;font:inherit;font-weight:700;min-height:42px;padding:0 20px;border-radius:99px;color:var(--mut);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.seg small{color:#16A34A;font-weight:800}
+.pl .rg{color:var(--mut);font-weight:600;margin-top:-8px}
+.pl.pop .rg{color:#D6C2B4}
+.pl .pp{font-size:13px;color:var(--mut)}.pl.pop .pp{color:#BFA899}
+.pl ul{list-style:none;padding:0}.pl li{display:flex;gap:8px}.pl li::before{content:"✓";color:var(--acc);font-weight:800}
+.pnote{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:22px;color:var(--mut);font-size:15px;font-weight:600}
+.pnote span::before{content:"✓ ";color:var(--acc);font-weight:800}
+.kinds .ic{display:none}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="in">
+  <a class="logo" href="./"><img src="assets/icon-192.png" alt="">Blok</a>
+  <div class="links" id="links"></div>
+  <div class="nr"><select class="lang" id="lang" aria-label="Language"></select><a class="lg2" id="navin" href="giris.html"></a><a class="btn pri" href="https://apps.apple.com/app/id6831947190" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span>App Store</span></a></div>
+</div></header>
+
+<main id="top">
+<header class="hero band">
+  <div class="hbg"><picture><source media="(max-width:700px)" srcset="assets/v2/p/hero-m.webp"><img src="assets/v2/p/hero.webp" alt="" fetchpriority="high"></picture></div>
+  <div class="in"><div class="hc">
+    <span class="pill"><b>Blok</b><span data-n="pill"></span></span>
+    <h1><span data-n="h1a"></span> <span class="gt" data-n="h1b"></span></h1>
+    <p class="lede" data-n="lead"></p>
+    <div class="cta"><a class="btn pri" id="appstore" href="https://apps.apple.com/app/id6831947190" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span></span></a><a class="btn ghost" href="#fiyatlar" id="seep"></a></div>
+    <p class="hn" id="ticks"></p>
+  </div></div>
+  <div class="cue" aria-hidden="true"></div>
+</header>
+
+<section class="band show"><div class="in">
+  <h2 data-n="showH"></h2>
+  <p class="lede" data-n="showP"></p>
+  <div class="trio"><div class="glow"></div>
+    <div class="pos t0" data-s="sakin"></div>
+    <div class="pos t1" data-s="oz"></div>
+    <div class="pos t2" data-s="kapi"></div>
+  </div>
+</div></section>
+
+<section class="trust"><div class="in" id="trust"></div></section>
+<div class="mq" aria-hidden="true"><div class="mqt" id="mqt"></div></div>
+
+<section class="band"><div class="in">
+  <h2 data-n="fH"></h2>
+  <p class="lede" style="margin-top:16px" data-n="fP"></p>
+  <div class="split">
+    <div class="sp old"><h3 data-n="oldT"></h3><ul id="old"></ul></div>
+    <div class="sp new"><h3 data-n="newT"></h3><ul id="nw"></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="ozellikler" style="padding-top:0"><div class="in">
+  <h2 id="featH"></h2>
+  <div class="bento" id="bento"></div>
+  <p class="sm" id="featP"></p>
+</div></section>
+
+<section class="pband"><img src="assets/v2/p/band.webp" alt="" loading="lazy"><div class="pcap"><h2 id="privH"></h2><p id="privP"></p></div></section>
+<section class="priv"><div class="in" id="privs"></div></section>
+
+<section class="band day" id="gun"><div class="in" style="width:100%">
+  <h2 data-n="dH"></h2>
+  <p class="lede" style="margin-top:14px" data-n="dP"></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="tp" id="tp"></div>
+  <div class="prog" id="prog"></div>
+</div></section>
+
+<section class="band" id="roller"><div class="in">
+  <h2 id="rolesH"></h2>
+  <p class="lede" style="margin-top:16px" id="rolesP"></p>
+  <div class="roles" id="roles"></div>
+</div></section>
+
+<section class="band" id="ekranlar" style="background:var(--chip);overflow:hidden"><div class="in">
+  <h2 id="gH"></h2>
+  <p class="lede" style="margin-top:16px" id="gP"></p>
+  <div class="gchips" id="gchips"></div>
+  <div class="gtrack" id="gtrack"></div>
+  <div class="gnavs"><button type="button" id="gprev">‹</button><button type="button" id="gnext">›</button></div>
+</div></section>
+
+<section class="band" id="video" hidden><div class="in" style="text-align:center">
+  <h2>Blok nasıl çalışır?</h2>
+  <p class="lede" style="margin:16px auto 0">Aidattan kasaya, sakinlerden güvenliğe kadar Blok'u birkaç dakikada izle.</p>
+  <button class="vbox" id="vbox" type="button" aria-label="Tanıtım videosunu oynat"><picture><source srcset="assets/video-kapak.webp" type="image/webp"><img src="assets/video-kapak.jpg" alt="Blok nasıl çalışır? Tanıtım videosu" loading="lazy" width="1280" height="720"></picture><span class="play"><svg width="34" height="34" viewBox="0 0 24 24" fill="#C2410C" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>
+</div></section>
+
+<section class="band" id="yapilar"><div class="in">
+  <h2 id="typesH"></h2>
+  <div class="kinds" id="kinds"></div>
+</div></section>
+
+<section class="band" id="basla" style="padding-top:0"><div class="in">
+  <h2 id="stepsH"></h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="fiyatlar" style="padding-top:0"><div class="in">
+  <span class="soon" id="soon"></span>
+  <h2 id="priceH"></h2>
+  <p class="lede" style="margin-top:16px" id="priceP"></p>
+  <div class="seg" id="seg"></div>
+  <div class="plans" id="plans"></div>
+  <div class="pnote" id="pnote"></div>
+</div></section>
+
+<section class="band" id="sss" style="background:var(--chip)"><div class="in faq">
+  <div><h2 id="faqH"></h2></div>
+  <div id="faq"></div>
+</div></section>
+
+<section class="final band"><img src="assets/v2/p/final.webp" alt="" loading="lazy"><div class="in">
+  <h2 id="finH"></h2>
+  <p id="finP"></p>
+  <div class="cta"><a class="btn pri" id="appstore2" href="https://apps.apple.com/app/id6831947190" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.3.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM13.9 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span></span></a></div>
+</div></section>
+</main>
+
+<footer><div class="in"><a href="#cerez" data-cerez>Çerez ayarları</a></div></footer>
+<script src="assets/v2/n.js?v=1"></script>
+<script>
+const APP='https://apps.apple.com/app/id6831947190', LEGAL='/gizlilik.html', MAIL='info@blokapp.com.tr';
+const IC={
+ check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',apple:'<path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6ZM14.2 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3Z" fill="currentColor" stroke="none"/>',
+ building:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M3 21h18M8 7h4M8 11h4M8 15h4"/>',
+ key:'<circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M17 6l2 2M14.5 8.5l2 2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/>',
+ wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2Z"/><circle cx="16" cy="14.5" r="1.2" fill="currentColor"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',bell:'<path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4l2-2ZM10 21h4"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3ZM9 8h6M9 12h6"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',coins:'<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7M9 15v2c0 1.7 2.7 3 6 3s6-1.3 6-3v-5c0-1.7-2.7-3-6-3"/>',
+ mega:'<path d="M3 10v4h3l7 5V5L6 10H3ZM17 8a5 5 0 0 1 0 8"/>',swap:'<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
+ home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/>',tree:'<path d="M12 22v-6M12 3 5 13h4l-3 4h12l-3-4h4L12 3Z"/>',
+ alert:'<path d="M12 3 2 20h20L12 3ZM12 10v4M12 17h.01"/>',phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const ROLEC={yonetim:'#C2410C',malik:'#7C3AED',kiraci:'#0284C7',gorevli:'#0D9488',guvenlik:'#475569'};
+const ROLEI={yonetim:'building',malik:'key',kiraci:'user',gorevli:'list',guvenlik:'shield'};
+const PRICES={TRY:{sym:(v)=>v.toLocaleString('tr-TR')+' ₺',m:[149,399,799,1499],y:[1490,3990,7990,14990]},EUR:{sym:(v)=>v.toLocaleString(document.documentElement.lang,{minimumFractionDigits:2})+' €',m:[4.99,9.99,19.99,39.99],y:[49.9,99.9,199.9,399.9]},USD:{sym:(v)=>'$'+v.toFixed(2),m:[4.99,9.99,19.99,39.99],y:[49.9,99.9,199.9,399.9]}};
+
+const T={
+tr:{cur:'TRY',title:'Blok – Site ve apartman yönetimi',nav:['Roller','Özellikler','Fiyatlar','Sorular'],cta:'App Store',
+ hero:{k:'Site ve apartman yönetimi',h:'Siteniz tek uygulamada buluşsun',p:'Aidat, kasa, makbuz ve rapor yönetimin elinde; daire sahibi, kiracı, görevli ve güvenlik kendi hesabıyla bağlı. Ödeme bildirimi, sorun, duyuru, anket ve güvenlik bildirimi yazışma gruplarından çıkar, kayda geçer.',b1:'App Store’dan indir',b2:'Fiyatları gör',t:['Sakinler ücretsiz','Reklam yok','5 dil']},
+ roleNames:{yonetim:'Yönetim',malik:'Daire sahibi',kiraci:'Kiracı',gorevli:'Görevli',guvenlik:'Güvenlik'},
+ m1:{h:'Yeşilvadi Sitesi',t:'Yönetim',sum:'Toplam alacak',sub:'16 borçlu daire · Kasım %63',n:'₺35.700',st:['Onay bekleyen ödeme','Açık sorun','Süren anket'],c1:['A3 · Ödeme bildirimi','1.250 ₺ havale · dekont ekli','Onayla','Dekontu gör'],c2:['Asansör arızası · B Blok','Kiracı bildirdi · 2 saat önce']},
+ m2:{h:'A Blok · Daire 3 · Kiracı',t:'Merhaba Mustafa',c1:['Kargonuz geldi · Güvenlikte','Güvenlik · 11:42','Alıyorum','Güvenlikte kalsın'],debt:'Aidat borcu',n:'₺3.750',sub:'Ekim aidat, Kasım aidat',pay:'Ödeme bildir',c2:['Otopark kapısı yenilensin mi?','Gizli oy · 3 gün kaldı','Oy ver']},
+ probK:'Neden Blok?',probH:'WhatsApp grubu, defter ve Excel yerine',probP:'Apartman yönetiminin en çok zaman alan işleri tek yerde, herkesin kendi ekranında.',
+ probs:[['wallet','“Dekontu gruba attım, gördünüz mü?”','Sakin ödemeyi dekontuyla bildirir, yönetim tek dokunuşla onaylar; makbuz kendiliğinden kesilir ve kasaya işlenir.'],['alert','“Asansör yine bozuk, kime söyleyeyim?”','Sorun fotoğrafla bildirilir, yönetime ya da görevliye düşer; çözülene kadar durumu takip edilir.'],['lock','“Borç listesini gruba atmayın.”','Her daire yalnız kendi borcunu görür. Borçlu listesi kimseyle paylaşılmaz.']],
+ rolesK:'Herkes kendi ekranında',rolesH:'Beş rol, tek uygulama',rolesP:'Yönetim ödemeyi yalnız bir kez yapar. Daire sahibi, kiracı, görevli ve güvenlik ücretsiz katılır.',
+ roles:{yonetim:{tg:'Ödemeleri onaylar, duyuru ve anket yapar, raporu yayınlar',m:['Aidat ve giderleri yazar; kasa ve banka tek yerde','Dekontlu ödeme bildirimlerini onaylar, makbuz kendiliğinden kesilir','Gizli ya da açık oylamalı anket açar','Görevli ve güvenliğe iş atar, maaş ve avansı izler','Aylık raporu yayınlar, yönetim devrini tek adımda yapar'],ex:['A3 · Ödeme bildirimi','1.250 ₺ · dekont ekli','Onayla']},
+  malik:{tg:'Borcunu ve makbuzlarını görür, dekontla ödeme bildirir',m:['Dairesinin borcunu, ödemelerini ve makbuzlarını görür','Kamera, çatı gibi demirbaş giderleri yalnız malike yazılır','Anketlerde oyu esas alınır','Kiracılı dairesinin duyuru ve raporlarını izler'],ex:['Otopark kamerası','Gizli oy · 3 gün','Oy ver']},
+  kiraci:{tg:'Aidatını öder, sorun bildirir, oy kullanır',m:['Aidat ve işletme giderlerini görür, ödemesini bildirir','Sorunları fotoğrafla bildirir, durumunu izler','Duyuruları alır, anketlerde oy kullanır','Güvenliğin kargo, misafir, kurye bildirimine tek dokunuşla yanıt verir'],ex:['Misafiriniz geldi','2 kişi · giriş kapısı','Kabul']},
+  gorevli:{tg:'Rutin işleri ve görevleri telefondan işaretler',m:['Günlük, haftalık ve aylık rutin işleri görür','Yönetimin atadığı görevi fotoğrafla kapatır','Kendisine gelen sorunları çözer','Mesai ve izin kaydı tutulur'],ex:['Bugünkü rutin · 4/6','Merdiven temizliği','Bitti']},
+  guvenlik:{tg:'Kargo, misafir, kurye bildirir; giriş-çıkış ve olay kaydı tutar',m:['Hazır şablonla bildirim: kargo, kurye, misafir, servis, taksi','Daireyle serbest yazışma yok, sakinin gizliliği korunur','Giriş-çıkış kaydı, olay bildirimi ve tutanak','“Tanımıyorum” yanıtı anında güvenliğe düşer'],ex:['A3 · Kargonuz geldi','Güvenlikte bekliyor','Alıyorum']}},
+ featK:'Yönetim için',featH:'Yöneticinin bütün defteri',featP:'Bugün telefonda ücretsiz kullanılan Blok’un tamamı Online’da da var; üstüne sakinler ve görevliler bağlanıyor.',
+ feats:[['coins','Aidat ve tahakkuk','Eşit pay, arsa payı ya da m²; kiracıya ve malike ayrı yazılan kalemler.'],['receipt','Makbuz ve ekstre','Her tahsilata makbuz; daire ekstresi PDF olarak paylaşılır.'],['chart','Aylık rapor','Gelir-gider, kasa ve banka; yayınlanınca her daire kendi telefonunda görür.'],['user','Görevliler','İşe giriş, aylık maaş, avans, ödenecek tutar ve işten çıkış.'],['swap','Borç / alacak','Firmalara borç ve kaporalar; ödeme yapılınca kasaya işlenir.'],['alert','Kasa uyarısı','Kasa eksiye düşecekse uyarır; karar yine yöneticinin.'],['mega','Duyuru ve anket','Site, blok ya da daire seçerek; gizli ya da açık oylama.'],['building','Yönetim devri','Bütün kayıtlar yeni yöneticiye geçer, eski yönetici özet alır.']],
+ privK:'Gizlilik',privH:'Borç gruba atılmaz',privP:'Kat Mülkiyeti ve KVKK’ya uygun bir düzen için borç bilgisi yalnız ilgili daireye gösterilir.',privs:['Her daire yalnız kendi borcunu ve makbuzunu görür.','Güvenlik daireye yalnız hazır bildirim gönderir, mesajlaşamaz.','Telefon numaraları ve kişisel bilgiler yalnız yönetimde kalır.','Karar defteri ve anket sonuçlarının paylaşımı yönetimin seçimidir.'],
+ stepsK:'Nasıl başlar?',stepsH:'Önce telefonda ücretsiz, sonra herkesle',steps:[['Telefonda ücretsiz kur','Blok’u indir; bloklar, daireler, kişiler ve aidatlar. Hesap gerekmez, örnek siteyle her şeyi dene.'],['Online’a geç','Plan daire sayına göre önerilir. Telefondaki bütün kayıtlar olduğu gibi taşınır.'],['Davet kodlarını paylaş','Her daireye ayrı kod. Sakinler kendi telefonundan, görevli ve güvenlik PIN ile girer.']],
+ typesK:'Her yapıya uygun',typesH:'Apartman, site, villa sitesi',types:[['home','Apartman','Tek bina, 4–40 daire. Kapıcı dairesi, asansör ve yakıt giderleri hazır.'],['building','Çok bloklu site','Blok blok raporlar, bloğa özel duyuru ve gider, blok yöneticileri (Online-L).'],['tree','Villa sitesi','Villa ve ada adlandırması, arsa payına göre aidat; havuz, peyzaj ve çevre güvenliği.']],
+ priceK:'Fiyatlar',priceH:'Daire sayına göre sabit fiyat',priceP:'Ücreti yalnız yönetim öder; sakinler, görevli ve güvenlik ücretsizdir. Telefondaki Blok tamamen ücretsiz kalır.',soon:'Blok Online çok yakında',mo:'Aylık',yr:'Yıllık',yrS:'2 ay bedava',per:['/ ay','/ yıl'],perD:'daire başı ≈ {0} / ay',best:'En çok seçilen',
+ plans:[['Online-XS','1–10 daire',['Sakin uygulaması','Ödeme bildirimi ve makbuz','Duyuru, sorun, anket']],['Online-S','11–40 daire',['XS’teki her şey','2 görevli / güvenlik hesabı','Görev ve rutin işler']],['Online-M','41–120 daire',['S’teki her şey','5 görevli / güvenlik hesabı','Güvenlik bildirimleri ve tutanak']],['Online-L','121 daire ve üstü',['M’deki her şey','Sınırsız görevli / güvenlik','Blok yöneticileri, öncelikli destek']]],
+ pnote:['Sakinler için ücretsiz','Kurulum ücreti yok','İstediğin zaman iptal','Reklam yok'],
+ faqH:'Sık sorulanlar',faq:[['Sakinler ücret öder mi?','Hayır. Ücreti yalnız yönetim öder. Daire sahibi, kiracı, görevli ve güvenlik ücretsiz katılır.'],['Telefondaki ücretsiz Blok’a ne olacak?','Ücretsiz kalır. Online’a geçtiğinde telefondaki bütün kayıtlar sunucuya olduğu gibi taşınır.'],['Daire sayım plan sınırını aşarsa?','Yeni daire eklerken üst plana geçmen istenir. Mevcut kayıtların hiçbir zaman kilitlenmez.'],['Hem malik hem kiracı girebilir mi?','Evet. Aidat ve işletme giderleri oturana, demirbaş giderleri malike yazılır. Ankette malik oy verirse onun oyu geçer.'],['Borçlar başkalarına görünür mü?','Hayır. Her daire yalnız kendi borcunu görür; borçlu listesi paylaşılmaz.'],['Yönetim değişince ne olur?','Yönetim devriyle bütün kayıtlar yeni yöneticiye geçer; eski yönetici bir özet PDF alır.']],
+ finH:'Bugün telefonda ücretsiz başla',finP:'Blok’u indir, siteni kur. Hazır olduğunda herkesi bağla.',
+ foot:{legal:[['tr-sozlesme','Kullanıcı Sözleşmesi'],['tr-kvkk','KVKK Aydınlatma Metni'],['P','Gizlilik Politikası'],['T','Kullanım Koşulları'],['tr-cerez','Çerez Politikası'],['tr-veri','Veri İşleme Sözleşmesi'],['tr-onbilgi','Ön Bilgilendirme Formu'],['tr-mesafeli','Mesafeli Satış Sözleşmesi'],['tr-iade','İptal ve İade Koşulları'],['tr-basvuru','Başvuru ve iletişim']],pay:'Kartla ödemeler <b>iyzico</b> güvencesiyle · Visa · Mastercard · Troy',seller:'Satıcı',dev:'Geliştirici: <a href="https://www.bmusoft.com" target="_blank" rel="noopener">BMUsoft</a>',priv:'Gizlilik',terms:'Kullanım koşulları',sup:'Destek'}},
+
+en:{cur:'USD',title:'Blok – HOA & building management',nav:['Roles','Features','Pricing','FAQ'],cta:'App Store',
+ hero:{k:'HOA & building management',h:'Your whole community, in one app',p:'Dues, cash, receipts and reports stay with the board; owners, tenants, staff and security each sign in with their own account. Payment notices, issues, announcements, polls and front-desk alerts leave the group chat and land on the record.',b1:'Download on the App Store',b2:'See pricing',t:['Free for residents','No ads','5 languages']},
+ roleNames:{yonetim:'Board',malik:'Owner',kiraci:'Tenant',gorevli:'Staff',guvenlik:'Security'},
+ m1:{h:'Greenvale Residences',t:'Management',sum:'Total outstanding',sub:'16 units behind · November 63%',n:'$7,140',st:['Payments to approve','Open issues','Active polls'],c1:['A3 · Payment notice','$250 transfer · receipt attached','Approve','View receipt'],c2:['Elevator out · Building B','Reported by tenant · 2 h ago']},
+ m2:{h:'Building A · Unit 3 · Tenant',t:'Hi Michael',c1:['Package arrived · At front desk','Security · 11:42','Picking up','Keep it there'],debt:'Dues balance',n:'$750',sub:'October dues, November dues',pay:'Report payment',c2:['Replace the garage gate?','Secret ballot · 3 days left','Vote']},
+ probK:'Why Blok?',probH:'Instead of group chats, notebooks and spreadsheets',probP:'The most time-consuming parts of running a building, in one place, on everyone’s own screen.',
+ probs:[['wallet','“I posted the receipt in the group, did anyone see?”','Residents report payments with a receipt photo; the board approves with one tap, the receipt is issued and booked automatically.'],['alert','“The elevator is broken again, who do I tell?”','Issues are reported with a photo, routed to the board or staff, and tracked until resolved.'],['lock','“Please don’t post the arrears list.”','Each unit sees only its own balance. The list of who owes what is never shared.']],
+ rolesK:'Everyone on their own screen',rolesH:'Five roles, one app',rolesP:'Only the board pays. Owners, tenants, staff and security join for free.',
+ roles:{yonetim:{tg:'Approves payments, posts announcements and polls, publishes reports',m:['Bills dues and records expenses; cash and bank in one place','Approves payment notices with receipts; receipts are issued automatically','Runs secret or open-ballot polls','Assigns tasks to staff and security, tracks wages and advances','Publishes the monthly report and hands over to a new board in one step'],ex:['A3 · Payment notice','$250 · receipt attached','Approve']},
+  malik:{tg:'Sees balance and receipts, reports payments with a receipt photo',m:['Sees the unit’s balance, payments and receipts','Capital expenses like cameras or roofing are billed to owners only','Owner’s vote takes precedence in polls','Follows announcements and reports for a rented unit'],ex:['Garage camera','Secret ballot · 3 days','Vote']},
+  kiraci:{tg:'Pays dues, reports issues, votes',m:['Sees dues and operating costs, reports payments','Reports issues with a photo and follows their status','Gets announcements and votes in polls','Answers front-desk alerts for packages, guests and couriers in one tap'],ex:['Your guest has arrived','2 people · main gate','Let in']},
+  gorevli:{tg:'Checks off routines and tasks from the phone',m:['Sees daily, weekly and monthly routines','Closes tasks from the board with a photo','Resolves issues routed to them','Shift and leave records are kept'],ex:['Today’s routine · 4/6','Stairwell cleaning','Done']},
+  guvenlik:{tg:'Sends package, guest and courier alerts; keeps entry and incident logs',m:['Template alerts: package, courier, guest, service, taxi','No free chat with units, so residents’ privacy is kept','Entry-exit log, incident reports and written records','“I don’t know them” replies reach security instantly'],ex:['A3 · Package arrived','At front desk','Picking up']}},
+ featK:'For the board',featH:'The manager’s complete ledger',featP:'Everything in the free on-phone Blok is in Online too, with residents and staff connected on top.',
+ feats:[['coins','Dues & billing','Equal shares, ownership share or floor area; items billed separately to tenants and owners.'],['receipt','Receipts & statements','A receipt for every payment; unit statements shared as PDF.'],['chart','Monthly report','Income, expenses, cash and bank; once published every unit sees it on their phone.'],['user','Staff','Start date, monthly wage, advances, amount due and termination.'],['swap','Payables & receivables','Vendor balances and deposits; payments are booked to cash.'],['alert','Cash warning','Warns before cash goes negative; the decision stays with the manager.'],['mega','Announcements & polls','Target the whole community, a building or units; secret or open ballot.'],['building','Board handover','All records move to the new manager; the outgoing one gets a summary.']],
+ privK:'Privacy',privH:'Arrears never go to the group',privP:'Balance information is shown only to the unit it belongs to.',privs:['Each unit sees only its own balance and receipts.','Security can only send template alerts to units, not chat.','Phone numbers and personal details stay with the board.','Sharing meeting minutes and poll results is the board’s choice.'],
+ stepsK:'Getting started',stepsH:'Free on your phone first, then with everyone',steps:[['Set up for free on your phone','Download Blok: buildings, units, people and dues. No account needed; try everything with the sample community.'],['Switch to Online','We suggest a plan based on your unit count. Everything on your phone moves over as it is.'],['Share invite codes','A separate code per unit. Residents join from their own phones; staff and security sign in with a PIN.']],
+ typesK:'Fits every property',typesH:'Buildings, communities, villa estates',types:[['home','Apartment building','One building, 4–40 units. Superintendent unit, elevator and heating costs built in.'],['building','Multi-building community','Reports per building, building-specific notices and costs, building managers (Online-L).'],['tree','Villa estate','Villa and street naming, dues by ownership share; pool, landscaping and perimeter security.']],
+ priceK:'Pricing',priceH:'A flat price by number of units',priceP:'Only the board pays; residents, staff and security are free. Blok on your phone stays completely free.',soon:'Blok Online is coming soon',mo:'Monthly',yr:'Yearly',yrS:'2 months free',per:['/ mo','/ yr'],perD:'≈ {0} per unit / mo',best:'Most popular',
+ plans:[['Online-XS','1–10 units',['Resident app','Payment notices & receipts','Announcements, issues, polls']],['Online-S','11–40 units',['Everything in XS','2 staff / security accounts','Tasks and routines']],['Online-M','41–120 units',['Everything in S','5 staff / security accounts','Front-desk alerts & incident records']],['Online-L','121+ units',['Everything in M','Unlimited staff / security','Building managers, priority support']]],
+ pnote:['Free for residents','No setup fee','Cancel anytime','No ads'],
+ faqH:'Questions',faq:[['Do residents pay?','No. Only the board pays. Owners, tenants, staff and security join for free.'],['What happens to the free Blok on my phone?','It stays free. When you switch to Online, everything on your phone moves to the server as it is.'],['What if we outgrow our plan?','You’ll be asked to upgrade when adding a new unit. Your existing records are never locked.'],['Can both owner and tenant join?','Yes. Dues and operating costs go to the occupant, capital costs to the owner. If the owner votes, their vote counts.'],['Can others see our balance?','No. Each unit sees only its own balance; the arrears list is never shared.'],['What if the board changes?','A handover moves every record to the new manager; the outgoing one gets a summary PDF.']],
+ finH:'Start free on your phone today',finP:'Download Blok and set up your community. Connect everyone when you’re ready.',
+ foot:{legal:[['en-sozlesme','User Agreement'],['en-kvkk','Privacy Notice (KVKK/GDPR)'],['P','Privacy Policy'],['T','Terms of Use'],['en-cerez','Cookie Policy'],['en-veri','Data Processing Agreement'],['en-onbilgi','Pre-contract Information'],['en-mesafeli','Distance Sales Agreement'],['en-iade','Cancellation & Refunds'],['en-basvuru','Requests & contact']],pay:'Card payments secured by <b>iyzico</b> · Visa · Mastercard · Troy',seller:'Seller',dev:'Developer: <a href="https://www.bmusoft.com" target="_blank" rel="noopener">BMUsoft</a>',priv:'Privacy',terms:'Terms of use',sup:'Support'}},
+
+de:{cur:'EUR',title:'Blok – WEG- und Hausverwaltung',nav:['Rollen','Funktionen','Preise','Fragen'],cta:'App Store',
+ hero:{k:'WEG- und Hausverwaltung',h:'Ihre ganze Wohnanlage in einer App',p:'Hausgeld, Kasse, Quittungen und Berichte bleiben bei der Verwaltung; Eigentümer, Mieter, Hausmeister und Sicherheitsdienst melden sich mit eigenem Konto an. Zahlungsmeldungen, Schäden, Aushänge, Umfragen und Pförtner-Hinweise verlassen den Gruppenchat und werden dokumentiert.',b1:'Im App Store laden',b2:'Preise ansehen',t:['Für Bewohner kostenlos','Keine Werbung','5 Sprachen']},
+ roleNames:{yonetim:'Verwaltung',malik:'Eigentümer',kiraci:'Mieter',gorevli:'Hausmeister',guvenlik:'Sicherheit'},
+ m1:{h:'Wohnanlage Grüntal',t:'Verwaltung',sum:'Offene Forderungen',sub:'16 Einheiten im Rückstand · November 63 %',n:'6.420 €',st:['Zahlungen prüfen','Offene Schäden','Laufende Umfragen'],c1:['A3 · Zahlungsmeldung','225 € Überweisung · Beleg','Bestätigen','Beleg ansehen'],c2:['Aufzug defekt · Haus B','Von Mieter gemeldet · vor 2 Std.']},
+ m2:{h:'Haus A · Wohnung 3 · Mieter',t:'Hallo Lukas',c1:['Paket angekommen · beim Pförtner','Sicherheit · 11:42','Hole ich ab','Dort lassen'],debt:'Offenes Hausgeld',n:'675 €',sub:'Hausgeld Oktober, November',pay:'Zahlung melden',c2:['Garagentor erneuern?','Geheime Abstimmung · noch 3 Tage','Abstimmen']},
+ probK:'Warum Blok?',probH:'Statt Gruppenchat, Heft und Excel',probP:'Die zeitraubendsten Aufgaben der Verwaltung an einem Ort, für jeden auf dem eigenen Bildschirm.',
+ probs:[['wallet','„Ich habe den Beleg in die Gruppe gestellt, gesehen?“','Bewohner melden Zahlungen mit Belegfoto; die Verwaltung bestätigt mit einem Tipp, die Quittung wird automatisch erstellt und gebucht.'],['alert','„Der Aufzug ist schon wieder kaputt, wem sage ich das?“','Schäden werden mit Foto gemeldet, an Verwaltung oder Hausmeister geleitet und bis zur Erledigung verfolgt.'],['lock','„Bitte keine Schuldnerliste in die Gruppe.“','Jede Einheit sieht nur ihren eigenen Saldo. Eine Rückstandsliste wird nie geteilt.']],
+ rolesK:'Jeder auf seinem Bildschirm',rolesH:'Fünf Rollen, eine App',rolesP:'Nur die Verwaltung zahlt. Eigentümer, Mieter, Hausmeister und Sicherheit sind kostenlos.',
+ roles:{yonetim:{tg:'Bestätigt Zahlungen, erstellt Aushänge und Umfragen, veröffentlicht Berichte',m:['Bucht Hausgeld und Ausgaben; Kasse und Bank an einem Ort','Bestätigt Zahlungsmeldungen mit Beleg; Quittungen entstehen automatisch','Startet geheime oder offene Abstimmungen','Vergibt Aufgaben, verfolgt Lohn und Vorschüsse','Veröffentlicht den Monatsbericht, Verwalterwechsel in einem Schritt'],ex:['A3 · Zahlungsmeldung','225 € · Beleg','Bestätigen']},
+  malik:{tg:'Sieht Saldo und Quittungen, meldet Zahlungen mit Beleg',m:['Sieht Saldo, Zahlungen und Quittungen der Einheit','Investitionen wie Kamera oder Dach gehen nur an Eigentümer','Die Stimme des Eigentümers hat Vorrang','Verfolgt Aushänge und Berichte der vermieteten Einheit'],ex:['Garagenkamera','Geheim · 3 Tage','Abstimmen']},
+  kiraci:{tg:'Zahlt Hausgeld, meldet Schäden, stimmt ab',m:['Sieht Hausgeld und Betriebskosten, meldet Zahlungen','Meldet Schäden mit Foto und verfolgt den Status','Erhält Aushänge und stimmt ab','Antwortet auf Paket-, Besuch- und Kurier-Hinweise mit einem Tipp'],ex:['Ihr Besuch ist da','2 Personen · Haupttor','Einlassen']},
+  gorevli:{tg:'Hakt Routinen und Aufgaben am Handy ab',m:['Sieht tägliche, wöchentliche und monatliche Routinen','Schließt Aufgaben mit Foto ab','Erledigt zugewiesene Schäden','Arbeitszeit und Urlaub werden erfasst'],ex:['Routine heute · 4/6','Treppenhausreinigung','Erledigt']},
+  guvenlik:{tg:'Meldet Pakete, Besuch und Kuriere; führt Zutritts- und Vorfallprotokoll',m:['Vorlagen: Paket, Kurier, Besuch, Service, Taxi','Kein freier Chat mit Wohnungen, Privatsphäre bleibt gewahrt','Zutrittsprotokoll, Vorfallmeldungen und Protokolle','„Kenne ich nicht“-Antworten erreichen die Sicherheit sofort'],ex:['A3 · Paket angekommen','Beim Pförtner','Hole ich ab']}},
+ featK:'Für die Verwaltung',featH:'Das komplette Kassenbuch',featP:'Alles aus dem kostenlosen Blok auf dem Handy gibt es auch in Online, dazu verbundene Bewohner und Mitarbeiter.',
+ feats:[['coins','Hausgeld & Umlagen','Gleiche Anteile, Miteigentumsanteil oder m²; getrennte Posten für Mieter und Eigentümer.'],['receipt','Quittungen & Auszüge','Quittung für jede Zahlung; Kontoauszug je Einheit als PDF.'],['chart','Monatsbericht','Einnahmen, Ausgaben, Kasse und Bank; veröffentlicht sieht ihn jede Einheit.'],['user','Mitarbeiter','Eintritt, Monatslohn, Vorschuss, offener Betrag und Austritt.'],['swap','Verbindlichkeiten','Lieferanten und Anzahlungen; Zahlungen werden in der Kasse gebucht.'],['alert','Kassenwarnung','Warnt, bevor die Kasse ins Minus geht; die Entscheidung bleibt beim Verwalter.'],['mega','Aushänge & Umfragen','Für Anlage, Haus oder Einheiten; geheim oder offen.'],['building','Verwalterwechsel','Alle Daten gehen an den neuen Verwalter; der alte erhält eine Übersicht.']],
+ privK:'Datenschutz',privH:'Rückstände gehören nicht in die Gruppe',privP:'Saldo-Informationen sieht nur die jeweilige Einheit, im Sinne der DSGVO.',privs:['Jede Einheit sieht nur eigenen Saldo und Quittungen.','Die Sicherheit sendet nur Vorlagen, kein Chat.','Telefonnummern und persönliche Daten bleiben bei der Verwaltung.','Ob Protokolle und Umfrageergebnisse geteilt werden, entscheidet die Verwaltung.'],
+ stepsK:'So starten Sie',stepsH:'Erst kostenlos auf dem Handy, dann mit allen',steps:[['Kostenlos auf dem Handy einrichten','Blok laden: Häuser, Einheiten, Personen, Hausgeld. Kein Konto nötig; alles mit der Beispielanlage testen.'],['Zu Online wechseln','Der Tarif richtet sich nach der Zahl der Einheiten. Alle Daten vom Handy werden übernommen.'],['Einladungscodes teilen','Ein Code pro Einheit. Bewohner treten mit eigenem Handy bei, Mitarbeiter mit PIN.']],
+ typesK:'Für jede Anlage',typesH:'Mehrfamilienhaus, Wohnanlage, Villensiedlung',types:[['home','Mehrfamilienhaus','Ein Haus, 4–40 Einheiten. Hausmeisterwohnung, Aufzug und Heizung vorbereitet.'],['building','Wohnanlage mit mehreren Häusern','Berichte je Haus, hausbezogene Aushänge und Kosten, Hausverwalter (Online-L).'],['tree','Villensiedlung','Villa- und Straßenbenennung, Umlage nach Anteil; Pool, Garten und Wachdienst.']],
+ priceK:'Preise',priceH:'Fester Preis nach Anzahl der Einheiten',priceP:'Nur die Verwaltung zahlt; Bewohner, Hausmeister und Sicherheit sind kostenlos. Blok auf dem Handy bleibt komplett kostenlos.',soon:'Blok Online kommt bald',mo:'Monatlich',yr:'Jährlich',yrS:'2 Monate gratis',per:['/ Monat','/ Jahr'],perD:'≈ {0} pro Einheit / Monat',best:'Am beliebtesten',
+ plans:[['Online-XS','1–10 Einheiten',['Bewohner-App','Zahlungsmeldung & Quittung','Aushänge, Schäden, Umfragen']],['Online-S','11–40 Einheiten',['Alles aus XS','2 Mitarbeiterkonten','Aufgaben und Routinen']],['Online-M','41–120 Einheiten',['Alles aus S','5 Mitarbeiterkonten','Pförtner-Hinweise & Protokolle']],['Online-L','ab 121 Einheiten',['Alles aus M','Unbegrenzt Mitarbeiter','Hausverwalter, bevorzugter Support']]],
+ pnote:['Für Bewohner kostenlos','Keine Einrichtungsgebühr','Jederzeit kündbar','Keine Werbung'],
+ faqH:'Häufige Fragen',faq:[['Zahlen die Bewohner?','Nein. Nur die Verwaltung zahlt. Eigentümer, Mieter, Hausmeister und Sicherheit sind kostenlos.'],['Was passiert mit dem kostenlosen Blok auf dem Handy?','Es bleibt kostenlos. Beim Wechsel zu Online werden alle Daten unverändert übernommen.'],['Was, wenn wir die Grenze überschreiten?','Beim Anlegen einer neuen Einheit werden Sie um ein Upgrade gebeten. Bestehende Daten werden nie gesperrt.'],['Können Eigentümer und Mieter beitreten?','Ja. Hausgeld und Betriebskosten gehen an den Bewohner, Investitionen an den Eigentümer. Stimmt der Eigentümer ab, zählt seine Stimme.'],['Sehen andere unseren Saldo?','Nein. Jede Einheit sieht nur ihren eigenen Saldo.'],['Was passiert beim Verwalterwechsel?','Alle Daten gehen an den neuen Verwalter; der bisherige erhält eine PDF-Übersicht.']],
+ finH:'Heute kostenlos auf dem Handy starten',finP:'Blok laden, Anlage einrichten. Alle verbinden, wenn Sie bereit sind.',
+ foot:{legal:[['en-sozlesme','Nutzervertrag'],['en-kvkk','Datenschutzhinweis (KVKK/DSGVO)'],['P','Datenschutzerklärung'],['T','Nutzungsbedingungen'],['en-cerez','Cookie-Richtlinie'],['en-veri','Auftragsverarbeitung'],['en-onbilgi','Vorvertragliche Informationen'],['en-mesafeli','Fernabsatzvertrag'],['en-iade','Kündigung und Erstattung'],['en-basvuru','Anfragen und Kontakt']],pay:'Kartenzahlungen sicher über <b>iyzico</b> · Visa · Mastercard · Troy',seller:'Anbieter',dev:'Entwickler: <a href="https://www.bmusoft.com" target="_blank" rel="noopener">BMUsoft</a>',priv:'Datenschutz',terms:'Nutzungsbedingungen',sup:'Support'}},
+
+fr:{cur:'EUR',title:'Blok – Gestion de copropriété',nav:['Rôles','Fonctions','Tarifs','Questions'],cta:'App Store',
+ hero:{k:'Gestion de copropriété et d’immeuble',h:'Toute votre résidence dans une seule app',p:'Charges, caisse, reçus et rapports restent au syndic ; propriétaires, locataires, gardien et sécurité se connectent avec leur propre compte. Avis de paiement, incidents, annonces, sondages et alertes de l’accueil quittent le groupe de discussion et sont enregistrés.',b1:'Télécharger sur l’App Store',b2:'Voir les tarifs',t:['Gratuit pour les résidents','Sans publicité','5 langues']},
+ roleNames:{yonetim:'Syndic',malik:'Propriétaire',kiraci:'Locataire',gorevli:'Gardien',guvenlik:'Sécurité'},
+ m1:{h:'Résidence Les Tilleuls',t:'Syndic',sum:'Total à encaisser',sub:'16 lots en retard · novembre 63 %',n:'6 420 €',st:['Paiements à valider','Incidents ouverts','Sondages en cours'],c1:['A3 · Avis de paiement','225 € virement · justificatif','Valider','Voir le justificatif'],c2:['Ascenseur en panne · Bât. B','Signalé par un locataire · il y a 2 h']},
+ m2:{h:'Bât. A · Lot 3 · Locataire',t:'Bonjour Léa',c1:['Colis arrivé · à l’accueil','Sécurité · 11:42','Je viens','Laissez-le'],debt:'Charges dues',n:'675 €',sub:'Charges octobre, novembre',pay:'Signaler un paiement',c2:['Remplacer la porte du parking ?','Vote secret · encore 3 jours','Voter']},
+ probK:'Pourquoi Blok ?',probH:'À la place du groupe WhatsApp, du cahier et d’Excel',probP:'Les tâches les plus chronophages de la gestion, au même endroit, sur l’écran de chacun.',
+ probs:[['wallet','« J’ai mis le reçu dans le groupe, vous l’avez vu ? »','Le résident signale son paiement avec une photo du justificatif ; le syndic valide d’un geste, le reçu est émis et comptabilisé.'],['alert','« L’ascenseur est encore en panne, je préviens qui ? »','L’incident est signalé avec photo, transmis au syndic ou au gardien, et suivi jusqu’à sa résolution.'],['lock','« Ne publiez pas la liste des impayés. »','Chaque lot ne voit que son propre solde. La liste des impayés n’est jamais partagée.']],
+ rolesK:'Chacun sur son écran',rolesH:'Cinq rôles, une app',rolesP:'Seul le syndic paie. Propriétaires, locataires, gardien et sécurité rejoignent gratuitement.',
+ roles:{yonetim:{tg:'Valide les paiements, publie annonces et sondages, diffuse les rapports',m:['Appelle les charges et saisit les dépenses ; caisse et banque au même endroit','Valide les avis de paiement ; les reçus sont émis automatiquement','Lance des votes secrets ou à main levée','Confie des tâches, suit salaires et avances','Publie le rapport mensuel, passation en une étape'],ex:['A3 · Avis de paiement','225 € · justificatif','Valider']},
+  malik:{tg:'Voit son solde et ses reçus, signale ses paiements',m:['Voit solde, paiements et reçus du lot','Les travaux (caméra, toiture) sont imputés au seul propriétaire','Le vote du propriétaire prévaut','Suit annonces et rapports du lot loué'],ex:['Caméra du parking','Vote secret · 3 jours','Voter']},
+  kiraci:{tg:'Paie ses charges, signale un incident, vote',m:['Voit charges et frais de fonctionnement, signale ses paiements','Signale les incidents avec photo et suit leur état','Reçoit les annonces et vote','Répond d’un geste aux alertes colis, visiteur, livreur'],ex:['Votre visiteur est arrivé','2 personnes · entrée','Accepter']},
+  gorevli:{tg:'Coche les tâches et routines depuis son téléphone',m:['Voit les routines quotidiennes, hebdomadaires et mensuelles','Clôture les tâches avec une photo','Traite les incidents qui lui sont confiés','Horaires et congés enregistrés'],ex:['Routine du jour · 4/6','Nettoyage escalier','Fait']},
+  guvenlik:{tg:'Signale colis, visiteurs, livreurs ; tient registre des entrées et incidents',m:['Alertes modèles : colis, livreur, visiteur, technicien, taxi','Pas de discussion libre avec les lots, vie privée préservée','Registre des entrées, incidents et procès-verbaux','Les réponses « Je ne connais pas » arrivent aussitôt'],ex:['A3 · Colis arrivé','À l’accueil','Je viens']}},
+ featK:'Pour le syndic',featH:'Toute la comptabilité de la résidence',featP:'Tout ce que fait Blok gratuit sur le téléphone existe dans Online, avec résidents et personnel connectés en plus.',
+ feats:[['coins','Charges et appels','Parts égales, tantièmes ou m² ; postes distincts locataire et propriétaire.'],['receipt','Reçus et relevés','Un reçu par paiement ; relevé du lot en PDF.'],['chart','Rapport mensuel','Recettes, dépenses, caisse et banque ; publié, chaque lot le voit.'],['user','Personnel','Embauche, salaire, avances, montant dû et départ.'],['swap','Dettes et créances','Fournisseurs et acomptes ; les paiements passent en caisse.'],['alert','Alerte de caisse','Prévient avant que la caisse passe en négatif ; la décision reste au syndic.'],['mega','Annonces et sondages','Pour la résidence, un bâtiment ou des lots ; vote secret ou ouvert.'],['building','Passation','Tous les dossiers passent au nouveau syndic ; l’ancien reçoit un résumé.']],
+ privK:'Confidentialité',privH:'Les impayés ne vont pas dans le groupe',privP:'Le solde n’est montré qu’au lot concerné, dans l’esprit du RGPD.',privs:['Chaque lot ne voit que son solde et ses reçus.','La sécurité n’envoie que des alertes modèles, sans discussion.','Numéros et données personnelles restent au syndic.','Le partage des PV et résultats de vote est au choix du syndic.'],
+ stepsK:'Pour commencer',stepsH:'Gratuit sur le téléphone, puis avec tous',steps:[['Configurez gratuitement','Téléchargez Blok : bâtiments, lots, personnes, charges. Sans compte ; testez tout avec la résidence exemple.'],['Passez à Online','La formule est proposée selon le nombre de lots. Toutes vos données sont reprises telles quelles.'],['Partagez les codes','Un code par lot. Les résidents rejoignent avec leur téléphone, le personnel avec un code PIN.']],
+ typesK:'Pour chaque résidence',typesH:'Immeuble, résidence, lotissement de villas',types:[['home','Immeuble','Un bâtiment, 4–40 lots. Loge du gardien, ascenseur et chauffage prévus.'],['building','Résidence multi-bâtiments','Rapports par bâtiment, annonces et frais ciblés, responsables de bâtiment (Online-L).'],['tree','Lotissement de villas','Noms de villas et d’allées, charges aux tantièmes ; piscine, espaces verts, gardiennage.']],
+ priceK:'Tarifs',priceH:'Un prix fixe selon le nombre de lots',priceP:'Seul le syndic paie ; résidents, gardien et sécurité sont gratuits. Blok sur le téléphone reste entièrement gratuit.',soon:'Blok Online arrive bientôt',mo:'Mensuel',yr:'Annuel',yrS:'2 mois offerts',per:['/ mois','/ an'],perD:'≈ {0} par lot / mois',best:'Le plus choisi',
+ plans:[['Online-XS','1–10 lots',['App résidents','Avis de paiement et reçus','Annonces, incidents, sondages']],['Online-S','11–40 lots',['Tout XS','2 comptes personnel','Tâches et routines']],['Online-M','41–120 lots',['Tout S','5 comptes personnel','Alertes accueil et procès-verbaux']],['Online-L','121 lots et plus',['Tout M','Personnel illimité','Responsables de bâtiment, support prioritaire']]],
+ pnote:['Gratuit pour les résidents','Sans frais d’installation','Résiliable à tout moment','Sans publicité'],
+ faqH:'Questions fréquentes',faq:[['Les résidents paient-ils ?','Non. Seul le syndic paie. Propriétaires, locataires, gardien et sécurité sont gratuits.'],['Que devient Blok gratuit sur mon téléphone ?','Il reste gratuit. En passant à Online, toutes vos données sont transférées telles quelles.'],['Et si nous dépassons la limite ?','Une mise à niveau est demandée lors de l’ajout d’un lot. Vos données ne sont jamais bloquées.'],['Propriétaire et locataire peuvent-ils rejoindre ?','Oui. Les charges courantes vont à l’occupant, les travaux au propriétaire. Si le propriétaire vote, son vote compte.'],['Les autres voient-ils notre solde ?','Non. Chaque lot ne voit que le sien.'],['Et si le syndic change ?','La passation transfère tout au nouveau syndic ; l’ancien reçoit un PDF récapitulatif.']],
+ finH:'Commencez gratuitement aujourd’hui',finP:'Téléchargez Blok et configurez votre résidence. Connectez tout le monde quand vous êtes prêt.',
+ foot:{legal:[['en-sozlesme','Contrat d’utilisateur'],['en-kvkk','Avis de confidentialité (KVKK/RGPD)'],['P','Politique de confidentialité'],['T','Conditions d’utilisation'],['en-cerez','Politique de cookies'],['en-veri','Accord de traitement des données'],['en-onbilgi','Informations précontractuelles'],['en-mesafeli','Contrat de vente à distance'],['en-iade','Annulation et remboursement'],['en-basvuru','Demandes et contact']],pay:'Paiements par carte sécurisés par <b>iyzico</b> · Visa · Mastercard · Troy',seller:'Vendeur',dev:'Développeur : <a href="https://www.bmusoft.com" target="_blank" rel="noopener">BMUsoft</a>',priv:'Confidentialité',terms:'Conditions d’utilisation',sup:'Assistance'}},
+
+it:{cur:'EUR',title:'Blok – Gestione condominio',nav:['Ruoli','Funzioni','Prezzi','Domande'],cta:'App Store',
+ hero:{k:'Gestione di condominio e residence',h:'Tutto il condominio in un’unica app',p:'Quote, cassa, ricevute e rendiconti restano all’amministrazione; proprietari, inquilini, custode e vigilanza accedono con il proprio account. Avvisi di pagamento, guasti, avvisi, sondaggi e segnalazioni della portineria escono dalla chat di gruppo e restano registrati.',b1:'Scarica dall’App Store',b2:'Vedi i prezzi',t:['Gratis per i residenti','Senza pubblicità','5 lingue']},
+ roleNames:{yonetim:'Amministrazione',malik:'Proprietario',kiraci:'Inquilino',gorevli:'Custode',guvenlik:'Vigilanza'},
+ m1:{h:'Residence Le Querce',t:'Amministrazione',sum:'Totale da incassare',sub:'16 unità morose · novembre 63%',n:'6.420 €',st:['Pagamenti da confermare','Guasti aperti','Sondaggi attivi'],c1:['A3 · Avviso di pagamento','225 € bonifico · ricevuta','Conferma','Vedi ricevuta'],c2:['Ascensore guasto · Scala B','Segnalato da inquilino · 2 ore fa']},
+ m2:{h:'Scala A · Interno 3 · Inquilino',t:'Ciao Giulia',c1:['Pacco arrivato · in portineria','Vigilanza · 11:42','Vengo a prenderlo','Lasciatelo lì'],debt:'Quote da pagare',n:'675 €',sub:'Quote ottobre, novembre',pay:'Segnala pagamento',c2:['Rinnovare il cancello del garage?','Voto segreto · ancora 3 giorni','Vota']},
+ probK:'Perché Blok?',probH:'Al posto di chat di gruppo, quaderno ed Excel',probP:'I compiti più lunghi dell’amministrazione in un unico posto, sullo schermo di ciascuno.',
+ probs:[['wallet','«Ho messo la ricevuta nel gruppo, l’avete vista?»','Il residente segnala il pagamento con la foto della ricevuta; l’amministrazione conferma con un tocco, la quietanza viene emessa e registrata.'],['alert','«L’ascensore è di nuovo guasto, a chi lo dico?»','Il guasto si segnala con una foto, arriva all’amministrazione o al custode e si segue fino alla soluzione.'],['lock','«Non pubblicate l’elenco dei morosi.»','Ogni unità vede solo il proprio saldo. L’elenco dei morosi non viene mai condiviso.']],
+ rolesK:'Ognuno sul proprio schermo',rolesH:'Cinque ruoli, un’app',rolesP:'Paga solo l’amministrazione. Proprietari, inquilini, custode e vigilanza accedono gratis.',
+ roles:{yonetim:{tg:'Conferma i pagamenti, pubblica avvisi e sondaggi, rendiconti',m:['Emette le quote e registra le spese; cassa e banca insieme','Conferma gli avvisi di pagamento; le quietanze sono automatiche','Avvia votazioni segrete o palesi','Assegna compiti, segue stipendi e anticipi','Pubblica il rendiconto mensile, passaggio di consegne in un passo'],ex:['A3 · Avviso di pagamento','225 € · ricevuta','Conferma']},
+  malik:{tg:'Vede saldo e quietanze, segnala i pagamenti',m:['Vede saldo, pagamenti e quietanze dell’unità','Le spese straordinarie (telecamere, tetto) vanno solo al proprietario','Il voto del proprietario prevale','Segue avvisi e rendiconti dell’unità affittata'],ex:['Telecamera garage','Voto segreto · 3 giorni','Vota']},
+  kiraci:{tg:'Paga le quote, segnala guasti, vota',m:['Vede quote e spese di gestione, segnala i pagamenti','Segnala i guasti con foto e ne segue lo stato','Riceve gli avvisi e vota nei sondaggi','Risponde con un tocco a pacchi, ospiti e corrieri'],ex:['È arrivato il tuo ospite','2 persone · ingresso','Fai entrare']},
+  gorevli:{tg:'Spunta routine e compiti dal telefono',m:['Vede le routine giornaliere, settimanali e mensili','Chiude i compiti con una foto','Risolve i guasti assegnati','Orari e ferie registrati'],ex:['Routine di oggi · 4/6','Pulizia scale','Fatto']},
+  guvenlik:{tg:'Segnala pacchi, ospiti e corrieri; registro accessi ed eventi',m:['Avvisi modello: pacco, corriere, ospite, tecnico, taxi','Nessuna chat libera con le unità, privacy tutelata','Registro accessi, segnalazioni e verbali','Le risposte «Non lo conosco» arrivano subito'],ex:['A3 · Pacco arrivato','In portineria','Vengo']}},
+ featK:'Per l’amministrazione',featH:'Tutta la contabilità del condominio',featP:'Tutto ciò che fa Blok gratuito sul telefono c’è anche in Online, con residenti e personale collegati.',
+ feats:[['coins','Quote e riparti','Parti uguali, millesimi o m²; voci separate per inquilini e proprietari.'],['receipt','Quietanze ed estratti','Una quietanza per ogni pagamento; estratto dell’unità in PDF.'],['chart','Rendiconto mensile','Entrate, uscite, cassa e banca; pubblicato, ogni unità lo vede.'],['user','Personale','Assunzione, stipendio, anticipi, importo dovuto e cessazione.'],['swap','Debiti e crediti','Fornitori e acconti; i pagamenti vanno in cassa.'],['alert','Avviso di cassa','Avvisa prima che la cassa vada in negativo; la decisione resta all’amministratore.'],['mega','Avvisi e sondaggi','Per tutto il condominio, una scala o alcune unità; voto segreto o palese.'],['building','Passaggio di consegne','Tutti i dati passano al nuovo amministratore; l’uscente riceve un riepilogo.']],
+ privK:'Privacy',privH:'I morosi non finiscono nel gruppo',privP:'Il saldo è visibile solo all’unità interessata, nello spirito del GDPR.',privs:['Ogni unità vede solo il proprio saldo e le quietanze.','La vigilanza invia solo avvisi modello, niente chat.','Numeri di telefono e dati personali restano all’amministrazione.','La condivisione di verbali e risultati è scelta dell’amministrazione.'],
+ stepsK:'Come iniziare',stepsH:'Prima gratis sul telefono, poi con tutti',steps:[['Configura gratis sul telefono','Scarica Blok: scale, unità, persone e quote. Nessun account; prova tutto con il condominio d’esempio.'],['Passa a Online','Il piano è suggerito in base al numero di unità. Tutti i dati del telefono vengono trasferiti.'],['Condividi i codici','Un codice per unità. I residenti entrano dal proprio telefono, il personale con un PIN.']],
+ typesK:'Per ogni struttura',typesH:'Palazzina, residence, complesso di ville',types:[['home','Palazzina','Un edificio, 4–40 unità. Alloggio del custode, ascensore e riscaldamento già previsti.'],['building','Residence con più scale','Rendiconti per scala, avvisi e spese mirate, responsabili di scala (Online-L).'],['tree','Complesso di ville','Nomi di ville e vie, quote a millesimi; piscina, verde e vigilanza perimetrale.']],
+ priceK:'Prezzi',priceH:'Un prezzo fisso in base alle unità',priceP:'Paga solo l’amministrazione; residenti, custode e vigilanza sono gratis. Blok sul telefono resta completamente gratuito.',soon:'Blok Online arriva presto',mo:'Mensile',yr:'Annuale',yrS:'2 mesi gratis',per:['/ mese','/ anno'],perD:'≈ {0} per unità / mese',best:'Il più scelto',
+ plans:[['Online-XS','1–10 unità',['App residenti','Avvisi di pagamento e quietanze','Avvisi, guasti, sondaggi']],['Online-S','11–40 unità',['Tutto di XS','2 account personale','Compiti e routine']],['Online-M','41–120 unità',['Tutto di S','5 account personale','Avvisi portineria e verbali']],['Online-L','121 unità e oltre',['Tutto di M','Personale illimitato','Responsabili di scala, supporto prioritario']]],
+ pnote:['Gratis per i residenti','Nessun costo di attivazione','Disdici quando vuoi','Senza pubblicità'],
+ faqH:'Domande frequenti',faq:[['I residenti pagano?','No. Paga solo l’amministrazione. Proprietari, inquilini, custode e vigilanza sono gratis.'],['Che fine fa Blok gratuito sul telefono?','Resta gratuito. Passando a Online tutti i dati vengono trasferiti così come sono.'],['E se superiamo il limite?','Aggiungendo una nuova unità ti verrà chiesto di passare al piano superiore. I dati esistenti non vengono mai bloccati.'],['Possono entrare proprietario e inquilino?','Sì. Le spese di gestione vanno all’occupante, le straordinarie al proprietario. Se vota il proprietario, conta il suo voto.'],['Gli altri vedono il nostro saldo?','No. Ogni unità vede solo il proprio.'],['E se cambia l’amministratore?','Il passaggio di consegne trasferisce tutto; l’uscente riceve un PDF di riepilogo.']],
+ finH:'Inizia gratis oggi sul telefono',finP:'Scarica Blok e configura il tuo condominio. Collega tutti quando sei pronto.',
+ foot:{legal:[['en-sozlesme','Contratto utente'],['en-kvkk','Informativa (KVKK/GDPR)'],['P','Informativa sulla privacy'],['T','Termini di utilizzo'],['en-cerez','Cookie policy'],['en-veri','Accordo sul trattamento dei dati'],['en-onbilgi','Informazioni precontrattuali'],['en-mesafeli','Contratto di vendita a distanza'],['en-iade','Annullamento e rimborsi'],['en-basvuru','Richieste e contatti']],pay:'Pagamenti con carta protetti da <b>iyzico</b> · Visa · Mastercard · Troy',seller:'Venditore',dev:'Sviluppatore: <a href="https://www.bmusoft.com" target="_blank" rel="noopener">BMUsoft</a>',priv:'Privacy',terms:'Termini d’uso',sup:'Assistenza'}}};
+
+T['en-GB']=(()=>{const R=[[/HOA & building management/g,'Block & estate management'],[/HOA/g,'block management'],[/\$7,140/g,'£7,140'],[/\$250/g,'£250'],[/\$750/g,'£750'],[/\bElevator/g,'Lift'],[/\belevator/g,'lift'],[/Dues balance/g,'Service charge due'],[/October dues, November dues/g,'October and November service charge'],[/Dues & billing/g,'Service charge & billing'],[/\bdues\b/g,'service charge'],[/\bDues\b/g,'Service charge'],[/Greenvale Residences/g,'Greenfield Court'],[/Michael/g,'Oliver'],[/front desk/g,'concierge'],[/Front-desk/g,'Concierge'],[/front-desk/g,'concierge'],[/Garage/g,'Car park'],[/garage/g,'car park'],[/Package/g,'Parcel'],[/package/g,'parcel'],[/Superintendent unit/g,'Caretaker’s flat'],[/heating costs/g,'heating costs'],[/Board/g,'Committee'],[/board/g,'committee'],[/Owner/g,'Leaseholder'],[/owners/g,'leaseholders'],[/owner/g,'leaseholder']];
+ const walk=v=>typeof v==='string'?R.reduce((x,[re,r])=>x.replace(re,r),v):Array.isArray(v)?v.map(walk):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,walk(x)])):v;
+ const o=walk(JSON.parse(JSON.stringify(T.en)));o.cur='GBP';o.title='Blok – Block & estate management';return o})();
+PRICES.GBP={sym:(v)=>'£'+v.toFixed(2),m:[4.99,9.99,19.99,39.99],y:[49.9,99.9,199.9,399.9]};
+const SHOT_DIR={tr:'tr',en:'us','en-GB':'en',de:'de',fr:'fr',it:'it'};
+const SHOT_ORD=['oz','daireler','daire','aidat','kasa','yonetim','akis','sakin','bina','kapi','kargo'];
+const SHOT_GRP={oz:0,daireler:0,daire:0,aidat:0,kasa:0,yonetim:0,akis:0,sakin:1,bina:1,kapi:2,kargo:2};
+const SHOT_T={
+tr:{k:'Gerçek ekranlar',h:'Uygulamanın içinden',p:'Aşağıdakiler Blok’un kendi ekranları; örnek bir siteyle dolduruldu.',g:['Yönetici','Sakin','Güvenlik'],prev:'Önceki',next:'Sonraki',
+ i:{oz:['Özet','Toplam alacak, bu ayın aidatı ve tahsilat tek bakışta.'],daireler:['Daireler','Her dairenin borcu, sakinleri ve telefonu.'],daire:['Daire kartı','Borç, hareketler ve WhatsApp’tan hatırlatma.'],aidat:['Aidat','Aidat her ay kendiliğinden yazılır; gecikme tazminatı dahil.'],kasa:['Kasa ve banka','Tahsilat, gelir ve gider hareketleri ay ay.'],yonetim:['Yönetim','Ödeme bildirimleri, sorunlar ve anket talepleri tek yerde.'],akis:['Site akışı','Yapılan işler fotoğraflı paylaşılır; sakinler görür ve yorumlar.'],sakin:['Sakin ekranı','Sakin borcunu görür, ödemesini dekontla bildirir.'],bina:['Bina bilgileri','IBAN, yönetim, görevliler ve kurallar herkesin cebinde.'],kapi:['Güvenlik','Plaka sorgu, ziyaretçi kaydı ve nöbet devri.'],kargo:['Kargo','Gelen kargo kaydedilir, sakine bildirim gider.']}},
+en:{k:'Real screens',h:'Inside the app',p:'These are Blok’s own screens, filled with a sample HOA.',g:['Manager','Resident','Security'],prev:'Previous',next:'Next',
+ i:{oz:['Overview','Total receivable, this month’s dues and collections at a glance.'],daireler:['Units','Every unit’s balance, residents and phone number.'],daire:['Unit card','Balance, history and a WhatsApp reminder.'],aidat:['Dues','Dues are posted automatically every month, late fees included.'],kasa:['Cash and bank','Collections, income and expenses month by month.'],yonetim:['Management','Payment notices, issues and poll requests in one place.'],akis:['Community feed','Completed work is shared with photos; residents see it and comment.'],sakin:['Resident view','Residents see what they owe and report payments with a receipt.'],bina:['Building info','Bank details, management, staff and rules in everyone’s pocket.'],kapi:['Security','Plate lookup, visitor log and shift handover.'],kargo:['Packages','Incoming packages are logged and the resident is notified.']}},
+'en-GB':{k:'Real screens',h:'Inside the app',p:'These are Blok’s own screens, filled with a sample building.',g:['Manager','Resident','Security'],prev:'Previous',next:'Next',
+ i:{oz:['Overview','Total owed, this month’s service charge and collections at a glance.'],daireler:['Flats','Every flat’s balance, residents and phone number.'],daire:['Flat card','Balance, history and a WhatsApp reminder.'],aidat:['Service charge','Charges are posted automatically every month, late fees included.'],kasa:['Cash and bank','Collections, income and expenses month by month.'],yonetim:['Management','Payment notices, issues and poll requests in one place.'],akis:['Building feed','Completed work is shared with photos; residents see it and comment.'],sakin:['Resident view','Residents see what they owe and report payments with a receipt.'],bina:['Building info','Bank details, management, staff and rules in everyone’s pocket.'],kapi:['Security','Number plate lookup, visitor log and shift handover.'],kargo:['Parcels','Incoming parcels are logged and the resident is notified.']}},
+de:{k:'Echte Bildschirme',h:'Ein Blick in die App',p:'Das sind Bloks eigene Bildschirme, gefüllt mit einer Beispiel-Wohnanlage.',g:['Verwaltung','Bewohner','Sicherheit'],prev:'Zurück',next:'Weiter',
+ i:{oz:['Übersicht','Offene Forderungen, Hausgeld des Monats und Eingänge auf einen Blick.'],daireler:['Wohnungen','Saldo, Bewohner und Telefon jeder Wohnung.'],daire:['Wohnungskarte','Saldo, Buchungen und Erinnerung per WhatsApp.'],aidat:['Hausgeld','Das Hausgeld wird jeden Monat automatisch gebucht, inklusive Verzugszinsen.'],kasa:['Kasse und Bank','Eingänge, Einnahmen und Ausgaben Monat für Monat.'],yonetim:['Verwaltung','Zahlungsmeldungen, Störungen und Umfragewünsche an einem Ort.'],akis:['Anlagen-Feed','Erledigte Arbeiten werden mit Fotos geteilt; Bewohner sehen und kommentieren sie.'],sakin:['Bewohneransicht','Bewohner sehen ihren Saldo und melden Zahlungen mit Beleg.'],bina:['Gebäudeinfos','IBAN, Verwaltung, Personal und Hausordnung für alle griffbereit.'],kapi:['Sicherheit','Kennzeichenabfrage, Besucherbuch und Schichtübergabe.'],kargo:['Pakete','Eingehende Pakete werden erfasst, der Bewohner wird benachrichtigt.']}},
+fr:{k:'Vrais écrans',h:'L’application de l’intérieur',p:'Voici les écrans de Blok, remplis avec une résidence d’exemple.',g:['Syndic','Résident','Sécurité'],prev:'Précédent',next:'Suivant',
+ i:{oz:['Aperçu','Total dû, charges du mois et encaissements d’un coup d’œil.'],daireler:['Lots','Solde, résidents et téléphone de chaque lot.'],daire:['Fiche du lot','Solde, mouvements et rappel par WhatsApp.'],aidat:['Charges','Les charges sont appelées automatiquement chaque mois, pénalités de retard comprises.'],kasa:['Caisse et banque','Encaissements, recettes et dépenses mois par mois.'],yonetim:['Gestion','Avis de paiement, incidents et demandes de sondage au même endroit.'],akis:['Fil de la résidence','Les travaux faits sont partagés en photos ; les résidents les voient et commentent.'],sakin:['Vue résident','Le résident voit ce qu’il doit et signale son paiement avec un justificatif.'],bina:['Infos immeuble','IBAN, syndic, personnel et règlement dans toutes les poches.'],kapi:['Sécurité','Recherche de plaque, registre des visiteurs et relève.'],kargo:['Colis','Les colis reçus sont enregistrés et le résident est prévenu.']}},
+it:{k:'Schermate reali',h:'Dentro l’app',p:'Queste sono le schermate di Blok, riempite con un condominio di esempio.',g:['Amministratore','Condomino','Sicurezza'],prev:'Precedente',next:'Successiva',
+ i:{oz:['Riepilogo','Crediti totali, quote del mese e incassi a colpo d’occhio.'],daireler:['Unità','Saldo, residenti e telefono di ogni unità.'],daire:['Scheda unità','Saldo, movimenti e promemoria via WhatsApp.'],aidat:['Quote condominiali','Le quote si registrano da sole ogni mese, interessi di mora inclusi.'],kasa:['Cassa e banca','Incassi, entrate e uscite mese per mese.'],yonetim:['Gestione','Avvisi di pagamento, segnalazioni e richieste di sondaggio in un unico posto.'],akis:['Bacheca','I lavori fatti si condividono con foto; i condomini li vedono e commentano.'],sakin:['Vista condomino','Il condomino vede quanto deve e segnala il pagamento con la ricevuta.'],bina:['Info edificio','IBAN, amministrazione, personale e regolamento in tasca a tutti.'],kapi:['Sicurezza','Ricerca targa, registro visitatori e cambio turno.'],kargo:['Pacchi','I pacchi in arrivo vengono registrati e il condomino viene avvisato.']}}};
+
+const $ = id => document.getElementById(id);
+Object.assign(T, window.TX3 || {}); Object.assign(SHOT_T, window.SHOT3 || {});
+N['en-GB'] = (() => { const R = [[/HOA & building management/g, 'Block & estate management'], [/\$250/g, '£250'], [/\$480/g, '£480'], [/\bElevator/g, 'Lift'], [/\belevator/g, 'lift'], [/November dues/g, 'November service charge'], [/October dues/g, 'October service charge'], [/Dues billing/g, 'Service charge billing'], [/\bdues\b/g, 'service charge'], [/\bDues\b/g, 'Service charge'], [/Packages/g, 'Parcels'], [/packages/g, 'parcels'], [/Package/g, 'Parcel'], [/\bBoard\b/g, 'Committee'], [/\bboard\b/g, 'committee'], [/\bowner\b/g, 'leaseholder'], [/\bunit\b/g, 'flat'], [/\bunits\b/g, 'flats'], [/Unit 3/g, 'Flat 3'], [/Building A/g, 'Block A']];
+  const walk = v => typeof v === 'string' ? R.reduce((x, [re, r]) => x.replace(re, r), v) : Array.isArray(v) ? v.map(walk) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v;
+  return walk(JSON.parse(JSON.stringify(N.en))); })();
+PRICES.GBP = PRICES.GBP || {sym: v => '£' + v.toFixed(2), m: [4.99, 9.99, 19.99, 39.99], y: [49.9, 99.9, 199.9, 399.9]};
+const LANGS = {tr: 'Türkçe', en: 'English (US)', 'en-GB': 'English (UK)', de: 'Deutsch', fr: 'Français', it: 'Italiano', es: 'Español', nl: 'Nederlands', pl: 'Polski'};
+let L = (() => { try { const q = new URLSearchParams(location.search).get('lang'); if (T[q]) return q; } catch (e) {} try { const s = localStorage.getItem('blok-site-lang'); if (T[s]) return s; } catch (e) {} for (const x of (navigator.languages || [navigator.language || 'en'])) { const f = String(x); if (/^en-(GB|IE|AU|NZ)/i.test(f)) return 'en-GB'; const n = f.slice(0, 2).toLowerCase(); if (T[n]) return n; } return 'en'; })();
+let YR = false;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const SD = () => SHOT_DIR[L] || 'us';
+const phone = (src, alt, lazy) => `<div class="ph"><i class="a"></i><i class="v1"></i><i class="v2"></i><i class="pw"></i><i class="cc"></i><div class="bz"><div class="sc"><img src="${src}" alt="${esc(alt)}"${lazy === false ? '' : ' loading="lazy"'} width="600" height="1298"><div class="di"></div><div class="hb"></div></div></div></div>`;
+const shot = k => `assets/ekran/${SD()}/${k}.webp?v=1`;
+const TI = ['oz', 'sakin', 'akis', 'kargo', 'kasa'], TP = ['sabah', 'sakin', 'gorevli', 'kargo', 'aksam'];
+let cur = -1;
+function show(i, force) { const n = N[L] || N.en; if (i === cur && !force) return; cur = i; const st = n.s[i], tabs = $('tabs'), tp = $('tp');
+  [...tabs.children].forEach((b, j) => b.setAttribute('aria-selected', j == i)); [...$('prog').children].forEach((b, j) => b.classList.toggle('on', j <= i));
+  tp.style.opacity = 0; clearTimeout(show.t); show.t = setTimeout(() => { tp.innerHTML = `<div><div class="dim"><img src="assets/v2/p/${TP[i]}.webp" alt=""></div><h3>${esc(st[1])}</h3><p>${esc(st[2])}</p></div>${phone(shot(TI[i]), 'Blok · ' + st[0])}`; tp.style.opacity = 1; }, 160); }
+function plans() { const d = T[L], P = PRICES[d.cur] || PRICES.EUR;
+  $('seg').innerHTML = `<button type="button" class="${YR ? '' : 'on'}" data-yr="0">${esc(d.mo)}</button><button type="button" class="${YR ? 'on' : ''}" data-yr="1">${esc(d.yr)} <small>${esc(d.yrS)}</small></button>`;
+  $('plans').innerHTML = d.plans.map((p, i) => { const v = (YR ? P.y : P.m)[i], per = YR ? d.per[1] : d.per[0], u = [10, 40, 120, 200][i], pu = P.sym(d.cur === 'TRY' ? Math.round(P.m[i] / u) : Math.round(P.m[i] / u * 100) / 100);
+    return `<div class="pl${i === 2 ? ' pop' : ''}">${i === 2 ? `<span class="tag">${esc(d.best)}</span>` : ''}<h3>${esc(p[0])}</h3><div class="rg">${esc(p[1])}</div><div class="pr">${esc(P.sym(v))} <small>${esc(per)}</small></div><div class="pp">${esc(d.perD.replace('{0}', pu))}</div><ul>${p[2].map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`; }).join(''); }
+function gallery() { const t = SHOT_T[L] || SHOT_T.en;
+  $('gH').textContent = t.h; $('gP').textContent = t.p;
+  $('gchips').innerHTML = t.g.map((x, i) => `<button type="button" data-g="${i}"${i ? '' : ' class="on"'}>${esc(x)}</button>`).join('');
+  $('gtrack').innerHTML = SHOT_ORD.map(k => `<figure class="gitem" data-g="${SHOT_GRP[k]}">${phone(shot(k), t.i[k][0])}<figcaption><b>${esc(t.i[k][0])}</b><span>${esc(t.i[k][1])}</span></figcaption></figure>`).join(''); }
+function draw() { const d = T[L], n = N[L] || N.en, l2 = L.slice(0, 2);
+  document.documentElement.lang = L === 'en' ? 'en-US' : L; document.title = d.title;
+  document.querySelectorAll('[data-n]').forEach(el => { const v = n[el.dataset.n]; if (typeof v === 'string') el.textContent = v; });
+  const blog = ['tr', 'en', 'de', 'fr', 'it'].includes(l2) ? (l2 === 'tr' ? '/blog/' : '/' + l2 + '/blog/') : '/en/blog/';
+  $('links').innerHTML = ['roller', 'ozellikler', 'fiyatlar', 'sss'].map((id, i) => `<a href="#${id}">${esc(d.nav[i])}</a>`).join('') + `<a href="${blog}">Blog</a>`;
+  $('navin').href = 'giris.html?lang=' + l2; $('navin').textContent = n.login;
+  $('appstore').querySelector('span').textContent = d.hero.b1; $('appstore2').querySelector('span').textContent = d.hero.b1; $('seep').textContent = d.hero.b2;
+  $('ticks').innerHTML = d.hero.t.map(s => `<span>${ic('check', 16)}${esc(s)}</span>`).join('');
+  document.querySelectorAll('.pos').forEach(x => { x.innerHTML = phone(shot(x.dataset.s), 'Blok', x.classList.contains('t1') ? false : undefined); });
+  $('trust').innerHTML = n.trust.map(([a, b]) => `<div><strong>${esc(a)}</strong>${esc(b)}</div>`).join('');
+  $('mqt').innerHTML = (x => x + x)(n.mq.map(x => `<span>${esc(x)}</span>`).join(''));
+  $('old').innerHTML = n.old.map(x => `<li>${esc(x)}</li>`).join(''); $('nw').innerHTML = n.nw.map(x => `<li>${esc(x)}</li>`).join('');
+  $('featH').textContent = d.featH; $('featP').textContent = d.featP;
+  const f = d.feats, cell = (x, cls, viz) => `<div class="b ${cls}"><div class="ic">${ic(x[0], 22)}</div><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p>${viz ? `<div class="viz">${viz}</div>` : ''}</div>`;
+  const R = d.roleNames, ring = `<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="59.4 94.2"/></svg>`;
+  $('bento').innerHTML = cell(f[0], 'w4 dk', `<div class="doc"><b>${esc(n.rc)} · BLK-0142</b><div class="rw"><span>${esc(n.rcu)}</span><b>${esc(n.tl[0][1].replace('+', ''))}</b></div><div class="rw"><span>${esc(n.rcp)}</span><span class="ok">${esc(n.rcs)}</span></div><i></i><i></i></div>`)
+    + cell(f[2], 'w2 gd', `<div class="big"><small>${esc(n.kal)}</small><div class="ring">${ring}<span>%63</span></div></div>`)
+    + cell(f[6], 'w3', `<div class="chs">${Object.keys(R).map(k => `<span><i style="background:${ROLEC[k]}"></i>${esc(R[k])}</span>`).join('')}</div>`)
+    + cell(f[1], 'w3', `<div class="tl">${n.tl.map((r, i) => `<div>${esc(r[0])} <span${i !== 1 ? ' class="f"' : ''}>${esc(r[1])}</span></div>`).join('')}</div>`)
+    + cell(f[3], 'w2') + cell(f[5], 'w2') + cell(f[7], 'w2');
+  $('privH').textContent = d.privH; $('privP').textContent = d.privP;
+  $('privs').innerHTML = d.privs.map(s => `<div><div>${ic('lock', 18)}<span>${esc(s)}</span></div></div>`).join('');
+  $('tabs').innerHTML = n.s.map((s, i) => `<button role="tab" id="t${i}" aria-selected="false">${esc(s[0])}</button>`).join('');
+  $('prog').innerHTML = n.s.map(() => '<i></i>').join(''); show(cur < 0 ? 0 : cur, true);
+  $('rolesH').textContent = d.rolesH; $('rolesP').textContent = d.rolesP;
+  $('roles').innerHTML = Object.keys(R).map(k => { const x = d.roles[k]; return `<div class="role" style="--c:${ROLEC[k]}"><span class="ic">${ic(ROLEI[k], 22)}</span><h3>${esc(R[k])}</h3><div class="tg">${esc(x.tg)}</div><ul>${x.m.map(s => `<li>${ic('check', 16)}<span>${esc(s)}</span></li>`).join('')}</ul><div class="ex"><span class="mi">${ic(ROLEI[k], 15)}</span><div><b>${esc(x.ex[0])}</b><small>${esc(x.ex[1])}</small></div><em>${esc(x.ex[2])}</em></div></div>`; }).join('');
+  gallery();
+  $('video').hidden = L !== 'tr';
+  const KP = ['apartman', 'site', 'villa'];
+  $('typesH').textContent = d.typesH;
+  $('kinds').innerHTML = d.types.map((k, i) => `<div class="k"><div class="kim"><img src="assets/v2/p/${KP[i]}.webp" alt="" loading="lazy"></div><div class="kt"><h3>${esc(k[1])}</h3><p>${esc(k[2])}</p></div></div>`).join('');
+  $('stepsH').textContent = d.stepsH;
+  $('steps').innerHTML = d.steps.map(([h, p], i) => `<div class="stp"><em>${i + 1}</em><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+  $('soon').innerHTML = ic('bell', 15) + esc(d.soon); $('priceH').textContent = d.priceH; $('priceP').textContent = d.priceP; plans();
+  $('pnote').innerHTML = d.pnote.map(s => `<span>${esc(s)}</span>`).join('');
+  $('faqH').textContent = d.faqH; $('faq').innerHTML = d.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  $('finH').textContent = d.finH; $('finP').textContent = d.finP;
+  $('lang').innerHTML = Object.entries(LANGS).map(([k, v]) => `<option value="${k}"${k === L ? ' selected' : ''}>${v}</option>`).join('');
+  if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 300); }
+$('lang').addEventListener('change', e => { L = e.target.value; try { localStorage.setItem('blok-site-lang', L); localStorage.setItem('blok-online-lang', L.slice(0, 2)); } catch (x) {} try { history.replaceState(null, '', '?lang=' + L + location.hash); } catch (x) {} draw(); if (document.getElementById('blokCerez') && window.blokCerezAc) window.blokCerezAc(); });
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.id.slice(1)); });
+$('tabs').addEventListener('keydown', e => { const k = (N[L] || N.en).s.length; if (e.key == 'ArrowRight' || e.key == 'ArrowLeft') { const nx = (cur + (e.key == 'ArrowRight' ? 1 : k - 1)) % k; show(nx); $('tabs').children[nx].focus(); } });
+$('seg').addEventListener('click', e => { const b = e.target.closest('[data-yr]'); if (b) { YR = b.dataset.yr === '1'; plans(); } });
+const gt = $('gtrack'); let gHold = 0;
+const gMark = g => document.querySelectorAll('#gchips button').forEach(b => b.classList.toggle('on', b.dataset.g === String(g)));
+$('gchips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const el = gt.querySelector('.gitem[data-g="' + b.dataset.g + '"]'); gMark(b.dataset.g); gHold = Date.now() + 900; if (el) gt.scrollBy({left: el.getBoundingClientRect().left - gt.getBoundingClientRect().left - parseFloat(getComputedStyle(gt).paddingLeft), behavior: 'smooth'}); });
+const gStep = d => { const it = gt.querySelector('.gitem'); gt.scrollBy({left: d * ((it ? it.offsetWidth : 240) + 26) * 2, behavior: 'smooth'}); };
+$('gprev').onclick = () => gStep(-1); $('gnext').onclick = () => gStep(1);
+gt.addEventListener('scroll', () => { if (Date.now() < gHold) return; const items = [...gt.querySelectorAll('.gitem')], L0 = gt.getBoundingClientRect().left; let g = items[0].dataset.g; if (gt.scrollLeft >= gt.scrollWidth - gt.clientWidth - 6) g = items[items.length - 1].dataset.g; else for (const it of items) { if (it.getBoundingClientRect().right > L0 + 80) { g = it.dataset.g; break; } } gMark(g); }, {passive: true});
+draw();
+const nav = $('nav'), hero = document.querySelector('.hero');
+const ns = () => nav.classList.toggle('sol', innerWidth <= 700 ? scrollY > 40 : hero.getBoundingClientRect().bottom < 80); addEventListener('scroll', ns, {passive: true}); ns();
+
+</script>
+<script>
+/* tanıtım videosu (yalnız Türkçe): oynat'a basılınca youtube-nocookie yüklenir; render() sayfayı yeniden çizdiği için tıklama belgeye bağlı */
+document.addEventListener('click',e=>{const box=e.target.closest&&e.target.closest('#vbox');if(!box||box.classList.contains('on'))return;box.classList.add('on','ld');
+ const f=document.createElement('iframe');f.title='Blok tanıtım videosu';f.allow='accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';   // YouTube site adresini ister; yoksa "Hata 153"
+ f.addEventListener('load',()=>{f.classList.add('in');box.classList.remove('ld')});
+ f.src='https://www.youtube-nocookie.com/embed/6dcKCOXG5os?autoplay=1&rel=0&modestbranding=1&playsinline=1&origin='+encodeURIComponent(location.origin);box.appendChild(f);box.style.cursor='default'});
+</script>
+<script>/* çerezsiz ziyaret sayacı */setTimeout(function(){try{var b=JSON.stringify({p:'home',r:document.referrer||'',l:document.documentElement.lang||''});if(navigator.sendBeacon)navigator.sendBeacon('/api.php?r=hit',new Blob([b],{type:'application/json'}));else fetch('/api.php?r=hit',{method:'POST',headers:{'Content-Type':'application/json'},body:b,keepalive:true});}catch(e){}},400);</script>
+<script src="assets/v2/js/gsap.min.js"></script>
+<script src="assets/v2/js/ScrollTrigger.min.js"></script>
+<script src="assets/v2/js/lenis.min.js"></script>
+<script>
+(function(){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!window.gsap||!window.ScrollTrigger||RM)return;
+gsap.registerPlugin(ScrollTrigger);
+if(window.Lenis){const ln=new Lenis({lerp:.085});ln.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>ln.raf(t*1000));gsap.ticker.lagSmoothing(0);
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length<2||a.hasAttribute('data-cerez'))return;let el;try{el=document.querySelector(h)}catch(x){}if(el){e.preventDefault();ln.scrollTo(el,{offset:-70})}}))}
+gsap.timeline({defaults:{ease:'power3.out'}})
+ .fromTo('.hbg img',{scale:1.15},{scale:1,duration:2.4,ease:'power2.out'},0)
+ .from('.hero .pill',{y:20,opacity:0,duration:.7},.2)
+ .from('.hero h1>span',{yPercent:40,opacity:0,duration:.9,stagger:.15},.35)
+ .from('.hero .lede,.hero .cta,.hn',{y:24,opacity:0,duration:.7,stagger:.12},.8);
+const hs={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
+gsap.to('.hbg img',{yPercent:10,scrollTrigger:hs});if(innerWidth>700)gsap.to('.hc',{y:-90,opacity:0,scrollTrigger:hs});gsap.to('.cue',{opacity:0,scrollTrigger:{...hs,end:'20% top'}});
+const tr={trigger:'.show',start:'top 75%',end:'bottom 70%',scrub:1};
+gsap.fromTo('.t1',{yPercent:30},{yPercent:0,ease:'none',scrollTrigger:tr});
+gsap.fromTo('.t0',{xPercent:55,yPercent:30,opacity:.3},{xPercent:0,yPercent:0,opacity:1,ease:'none',scrollTrigger:tr});
+gsap.fromTo('.t2',{xPercent:-55,yPercent:30,opacity:.3},{xPercent:0,yPercent:0,opacity:1,ease:'none',scrollTrigger:tr});
+gsap.fromTo('.t0,.t2',{'--p':0},{'--p':1,ease:'none',scrollTrigger:tr});
+gsap.from('.show h2,.show .lede',{y:40,opacity:0,stagger:.12,duration:.9,scrollTrigger:{trigger:'.show',start:'top 80%'}});
+gsap.from('.old',{x:-60,opacity:0,duration:.9,scrollTrigger:{trigger:'.split',start:'top 80%'}});
+gsap.from('.new',{x:60,opacity:0,duration:.9,scrollTrigger:{trigger:'.split',start:'top 80%'}});
+gsap.from('.b',{y:50,opacity:0,stagger:.08,duration:.8,scrollTrigger:{trigger:'.bento',start:'top 82%'}});
+gsap.fromTo('.pband img',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'.pband',start:'top bottom',end:'bottom top',scrub:true}});
+gsap.from('.pband',{clipPath:'inset(10% 7% 10% 7% round 32px)',ease:'none',scrollTrigger:{trigger:'.pband',start:'top bottom',end:'top 25%',scrub:true}});
+gsap.from('.pcap>*',{y:60,opacity:0,stagger:.15,duration:1,scrollTrigger:{trigger:'.pband',start:'top 55%'}});
+ScrollTrigger.matchMedia({'(min-width:821px)':()=>{const k=()=>(N[L]||N.en).s.length;ScrollTrigger.create({trigger:'#gun',start:'top top',end:()=>'+='+(k()*65)+'%',pin:true,scrub:true,invalidateOnRefresh:true,onUpdate:s=>show(Math.min(k()-1,Math.floor(s.progress*k())))})}});
+gsap.from('.roles',{y:50,opacity:0,duration:.9,scrollTrigger:{trigger:'.roles',start:'top 85%'}});
+gsap.from('.priv .in>div',{y:30,opacity:0,stagger:.1,duration:.7,scrollTrigger:{trigger:'.priv',start:'top 85%'}});
+gsap.from('.kinds',{y:60,opacity:0,duration:.9,scrollTrigger:{trigger:'.kinds',start:'top 82%'}});
+gsap.from('.steps',{y:40,opacity:0,duration:.8,scrollTrigger:{trigger:'.steps',start:'top 85%'}});
+gsap.from('.plans',{y:60,opacity:0,duration:.8,scrollTrigger:{trigger:'.plans',start:'top 85%'}});
+gsap.fromTo('.final>img',{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:'.final',start:'top bottom',end:'bottom bottom',scrub:true}});
+gsap.from('.final h2,.final p,.final .cta',{y:40,opacity:0,stagger:.15,duration:.9,scrollTrigger:{trigger:'.final',start:'top 70%'}});
+let rt;const rf=()=>{clearTimeout(rt);rt=setTimeout(()=>ScrollTrigger.refresh(),200)};
+if(window.ResizeObserver)new ResizeObserver(rf).observe(document.body);addEventListener('load',rf);
+})();
+
+</script>
+<script src="assets/kur.js?v=2" defer></script>
+<script src="assets/meta-px.js?v=3" defer></script>
+<script src="assets/canli.js?v=1" defer></script>
+<script src="/assets/altlik.js?v=1" defer></script>
+</body>
+</html>
