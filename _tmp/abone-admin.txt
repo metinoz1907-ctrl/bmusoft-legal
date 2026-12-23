@@ -1,0 +1,82 @@
+/* Mera Yönetim › Abonelikler: "Kim aldı, ne kazandım" kartı (Pro, Online, Online+). Veri: ../api.php?r=admin_abone */
+(function () {
+  "use strict";
+  var son = 0, kart = null, veri = null, donem = "bu", plan = "";
+  var AD = { pro: "Pro", online: "Online", plus: "Online+" };
+  var TUR = { "new": "Yeni abone", again: "Yeniden abone oldu", manual: "Havale ile başladı", renew: "Yenilendi", off: "İptal etti", on: "Yenilemeyi açtı", change: "Üst plana geçti", down: "Alt plana geçecek", fail: "Ödeme alınamadı", expire: "Sona erdi", refund: "İade edildi", remove: "Elle kaldırıldı" };
+  var RENK = { "new": "p-aktif", again: "p-aktif", manual: "p-aktif", change: "p-aktif", renew: "p-online", on: "p-online", off: "p-pasif", refund: "p-pasif", expire: "p-hic", remove: "p-hic", down: "p-az", fail: "p-az" };
+  var PER = { monthly: "aylık", yearly: "yıllık" }, YOL = { appstore: "App Store", playstore: "Google Play", iyzico: "Kart", havale: "Havale" };
+  var ULKE = { TUR: "Türkiye", USA: "ABD", DEU: "Almanya", FRA: "Fransa", ITA: "İtalya", GBR: "Birleşik Krallık", ESP: "İspanya", POL: "Polonya", NLD: "Hollanda", BEL: "Belçika", AUT: "Avusturya", CHE: "İsviçre", CAN: "Kanada", AUS: "Avustralya", NZL: "Yeni Zelanda", IRL: "İrlanda", AZE: "Azerbaycan", MEX: "Meksika" };
+  function tok() { try { return (JSON.parse(localStorage.getItem("mera-online") || "{}") || {}).token || ""; } catch (e) { return ""; } }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function gun(ms) { return new Date(ms).toLocaleDateString("tr-TR", { day: "numeric", month: "short", year: "numeric" }); }
+  function saat(ms) { return new Date(ms).toLocaleString("tr-TR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); }
+  function para(v, c, tam) { try { return (v / 1000).toLocaleString("tr-TR", { style: "currency", currency: c, minimumFractionDigits: tam ? 0 : 2, maximumFractionDigits: tam ? 0 : 2 }); } catch (e) { return v / 1000 + " " + c; } }
+  function satis(o) { var k = Object.keys(o); return k.length ? k.map(function (c) { return para(o[c], c, c === "TRY"); }).join(" + ") : "₺0"; }
+  function topla(d) {
+    var t = { yeni: 0, yenilenen: 0, iptal: 0, biten: 0, satis: {}, net: {}, tah: 0 };
+    Object.keys(AD).forEach(function (p) {
+      var r = d[p]; ["yeni", "yenilenen", "iptal", "biten"].forEach(function (k) { t[k] += r[k]; }); if (r.tah) t.tah = 1;
+      Object.keys(r.satis).forEach(function (c) { t.satis[c] = (t.satis[c] || 0) + r.satis[c]; t.net[c] = (t.net[c] || 0) + r.net[c]; });
+    });
+    return t;
+  }
+  function kur() {
+    if (kart) return kart;
+    var k = document.getElementById("subKpi"); if (!k) return null;
+    kart = el("section", "card"); kart.id = "aboneBox"; k.insertAdjacentElement("beforebegin", kart); return kart;
+  }
+  function sec(liste, deger, cb) {
+    var s = el("div", "seg"); liste.forEach(function (x) { var b = el("button", x[0] === deger ? "on" : "", x[1]); b.addEventListener("click", function () { cb(x[0]); ciz(); }); s.appendChild(b); }); return s;
+  }
+  function hata(m) { var k = kur(); if (!k || veri) return; k.textContent = ""; k.appendChild(el("h2", "", "Abonelikler ve kazanç")); k.appendChild(el("p", "note", m)); }
+  function ciz() {
+    var k = kur(), r = veri; if (!k || !r) return; k.textContent = "";
+    var d = r.donem[donem], t = topla(d), ak = r.aktif.pro + r.aktif.online + r.aktif.plus, kp = r.kapali.pro + r.kapali.online + r.kapali.plus;
+    var h = el("div", "ch wrap"); h.appendChild(el("h2", "", "Abonelikler ve kazanç")); h.appendChild(sec([["bu", "Bu ay"], ["gecen", "Geçen ay"], ["hep", "Tümü"]], donem, function (v) { donem = v; })); k.appendChild(h);
+    var g = el("div", "kpis");
+    [["Satış", satis(t.satis), "müşterinin ödediği" + (t.tah ? " · bir kısmı liste fiyatı" : ""), 1], ["Eline geçecek (tahmini)", satis(t.net), "vergi ve %15 mağaza payı düşülmüş"], ["Şu an aktif", String(ak), kp ? kp + " kişi iptal etti, süresi sürüyor" : "iptal eden yok"], ["Yeni", String(t.yeni), t.yenilenen + " yenileme"], ["İptal eden", String(t.iptal), t.biten + " abonelik bitti"]].forEach(function (x) {
+      var c = el("div", "kpi" + (x[3] ? " hl" : "")); c.appendChild(el("div", "l", x[0])); var n = el("div", "n", x[1]); if (x[1].length > 9) n.style.fontSize = "19px"; c.appendChild(n); c.appendChild(el("div", "s", x[2])); g.appendChild(c);
+    });
+    k.appendChild(g);
+    var w = el("div", "tw"), tb = el("table"), tr = el("tr"), th = el("thead"), bd = el("tbody"); w.style.margin = "14px 0";
+    ["Plan", "Aktif", "Yeni", "Yenilenen", "İptal eden", "Biten", "Satış", "Eline geçecek (tahmini)"].forEach(function (x, i) { var c = el("th", i ? "r" : "", x); c.style.cursor = "default"; tr.appendChild(c); }); th.appendChild(tr); tb.appendChild(th);
+    Object.keys(AD).forEach(function (p) {
+      var x = d[p], y = el("tr"), c = el("td"); c.appendChild(el("span", "pill p-" + p, AD[p])); y.appendChild(c);
+      [r.aktif[p], x.yeni, x.yenilenen, x.iptal, x.biten, satis(x.satis), satis(x.net)].forEach(function (v) { y.appendChild(el("td", "r", String(v))); }); bd.appendChild(y);
+    });
+    tb.appendChild(bd); w.appendChild(tb); k.appendChild(w);
+    var lh = el("div", "ch wrap"); lh.appendChild(el("h2", "", "Kim ne yaptı?")); lh.appendChild(sec([["", "Tümü"], ["pro", "Pro"], ["online", "Online"], ["plus", "Online+"]], plan, function (v) { plan = v; })); k.appendChild(lh);
+    var l = el("div", "evl"), ol = r.olay.filter(function (o) { return !plan || o.plan === plan; }); l.style.maxHeight = "460px";
+    if (!ol.length) l.appendChild(el("p", "note", "Henüz hareket yok."));
+    ol.forEach(function (o) {
+      var s = el("div", "ev"), m = el("div"), sg = el("div"), bit = ["expire", "refund", "remove"].indexOf(o.tur) >= 0, e = el("span", "pill " + (RENK[o.tur] || "p-free"), TUR[o.tur] || o.tur);
+      s.style.gridTemplateColumns = "150px 1fr auto"; e.style.justifySelf = "start"; s.appendChild(e);
+      m.appendChild(el("b", "", o.kim ? o.kim + (o.ad ? " · " + o.ad : "") : "Hesapsız kullanıcı"));
+      m.appendChild(el("small", "", [(AD[o.plan] || "") + " " + (PER[o.per] || o.per), YOL[o.via] || "", o.ulke ? ULKE[o.ulke] || o.ulke : "", o.bitis ? (bit ? "bitti " : "bitiş ") + gun(o.bitis) : ""].filter(Boolean).join(" · ")));
+      sg.style.textAlign = "right"; if (o.fiyat) sg.appendChild(el("b", "", (o.tah ? "~" : "") + para(o.fiyat, o.para))); sg.appendChild(el("small", "", saat(o.at)));
+      if (o.uid && o.kim) sg.appendChild(bag("gizle", o.uid, 1));
+      s.appendChild(m); s.appendChild(sg); l.appendChild(s);
+    });
+    k.appendChild(l);
+    k.appendChild(el("p", "note", "Pro hesapsız alındığı için kim olduğu bilinmez. Takipten önceki Pro alımları ilk yenileme ya da iptalde görünür. \"~\" işaretli tutarlar liste fiyatından tahmindir. Havale ve kartta kesinti düşülmez."));
+    if (r.gizli.length) { var gz = el("p", "note", "Gizlediğin " + r.gizli.length + " hesap hiçbir sayıya katılmıyor. "), ac = el("span", "", "Göster"); ac.style.cssText = "cursor:pointer;text-decoration:underline"; ac.addEventListener("click", function () { ac.remove(); r.gizli.forEach(function (x) { gz.appendChild(el("span", "", " " + x.kim + " ")); gz.appendChild(bag("geri getir", x.uid, 0)); }); }); gz.appendChild(ac); k.appendChild(gz); }
+  }
+  function bag(ad, uid, deneme) { var b = el("small", "", ad); b.style.cssText = "cursor:pointer;text-decoration:underline"; b.addEventListener("click", function () { cek({ uid: uid, deneme: deneme }); }); return b; }
+  function cek(govde) {
+    fetch("../api.php?r=admin_abone", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok() }, body: JSON.stringify(govde || {}), credentials: "omit", cache: "no-store" })
+      .then(function (x) { return x.json(); }).then(function (r) { if (r && r.ok) { veri = r; ciz(); } else hata(r && r.error === "too_many" ? "Çok fazla istek yapıldı. Biraz sonra yeniden dene." : "Abonelikler alınamadı."); })
+      .catch(function () { hata("Abonelikler alınamadı."); });
+  }
+  function yukle(zorla) {
+    if (location.hash.indexOf("#abonelik") !== 0 || document.hidden || (!zorla && Date.now() - son < 5 * 60 * 1000)) return;   // panelin saatlik istek sınırını harcamamak için
+    son = Date.now(); cek();
+  }
+  function bagla() {
+    window.addEventListener("hashchange", function () { yukle(false); });
+    document.addEventListener("visibilitychange", function () { yukle(false); });
+    var y = document.getElementById("refresh"); if (y) y.addEventListener("click", function () { yukle(true); });
+    yukle(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bagla); else bagla();
+})();
